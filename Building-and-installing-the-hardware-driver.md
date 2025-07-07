@@ -99,6 +99,8 @@ Next, you need to build the new overlay to go in the EEPROM:
 
 `make eeprom-v2`
 
+Then reboot and check for correct driver installation (see below).
+
 # Checking for correct driver installation
 
 After you have completed the steps above as required, reboot your machine and log in. You can see whether the kernel driver has loaded by executing the following command:
