@@ -3,37 +3,37 @@
 This documentation pertains to v2.2 and subsequent releases only. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **This is presently a placeholder whilst I learn about GitHub Wikis.**
 
 ## Installation
-  * Preparing the Raspberry Pi - Software
-  * Building the software
-  * Sample configurations
-  * Installing hardware
-  * Testing
-  * Econet library utilities
-  * Migrating from v2.1 (and prior) configuration to v2.2 JSON
+* Preparing the Raspberry Pi - Software
+* Building the software
+* Sample configurations
+* Installing hardware
+* Testing
+* Econet library utilities
+* Migrating from v2.1 (and prior) configuration to v2.2 JSON
 
-* Configuration
-  * JSON file format
-  * Migrating from v2.1 configuration to JSON
-  * Global parameters
-  * Econet devices
-  * Trunk connections
-    * UDP transport
-    * TCP transport
-    * Network address translation
-  * AUN clients and exposures
-    * Clients
-    * Exposing Econet/other devices to AUN clients
-    * The AUN-extended gateway
-  * Emulated servers
-    * File server
-    * Print server
-    * IP Gateway
-    * Teletext server
-    * Enabling *FAST functionality
-  * Pipe connections
-  * Pools
-  * Firewall chains & their application
-* Debug flags
-* System tunables
+## Configuration
+* JSON file format
+* Migrating from v2.1 configuration to JSON
+* Global parameters
+* Econet devices
+* Trunk connections
+  * UDP transport
+  * TCP transport
+  * Network address translation
+* AUN clients and exposures
+  * Clients
+  * Exposing Econet/other devices to AUN clients
+  * The AUN-extended gateway
+* Emulated servers
+  * File server
+  * Print server
+  * IP Gateway
+  * Teletext server
+  * Enabling *FAST functionality
+* Pipe connections
+* Pools
+## Firewall chains & their application
+## Debug flags
+## System tunables
 
 
