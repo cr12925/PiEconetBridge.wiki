@@ -81,7 +81,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 ## Firewall chains & their application - JSON `firewall-chains` section
 ## The *FAST server and its menu options - JSON `fast-menu` section
 ## [Technical deatil on how it works under the hood](https://github.com/cr12925/PiEconetBridge/wiki/How-it-works-under-the-hood)
-## Debug flags
+## [Debug flags](https://github.com/cr12925/PiEconetBridge/wiki/Debug-flags)
 ## System tunables
 ## [Frequently asked questions](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions)
 ## [Roadmap to v2.3](https://github.com/cr12925/PiEconetBridge/wiki/Roadmap-to-version-2.3)
