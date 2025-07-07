@@ -41,7 +41,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 
 ## Release notes
 * [v2.2 - This version](https://github.com/cr12925/PiEconetBridge/wiki/Release-notes-%E2%80%90-v2.2)
-* v2.1 - Previous version
+* [v2.1 - Previous version](https://github.com/cr12925/PiEconetBridge/wiki/Release-notes-%E2%80%90-v2.1-(previous-version))
 
 ## Installation
 * [Preparing the Raspberry Pi - Software](https://github.com/cr12925/PiEconetBridge/wiki/Preparing-the-Raspberry-Pi-%E2%80%90-Software)
