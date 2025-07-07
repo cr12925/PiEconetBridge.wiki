@@ -12,6 +12,8 @@ This documentation pertains to v2.2 and subsequent releases only. Please refer t
   * Migrating from v2.1 (and prior) configuration to v2.2 JSON
 
 * Configuration
+  * JSON file format
+  * Migrating from v2.1 configuration to JSON
   * Global parameters
   * Econet devices
   * Trunk connections
