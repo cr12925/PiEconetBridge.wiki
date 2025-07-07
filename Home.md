@@ -70,6 +70,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
   * File server
     * Configuration
     * [Built-in commands](https://github.com/cr12925/PiEconetBridge/wiki/File-server-built-in-commands)
+    * File server operations for programmatical use
   * Print server
   * IP Gateway
   * Teletext server
