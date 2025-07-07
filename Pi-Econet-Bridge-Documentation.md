@@ -20,18 +20,20 @@ This documentation pertains to v2.2 and subsequent releases only. Please refer t
     * UDP transport
     * TCP transport
     * Network address translation
-* AUN clients and exposures
-  * Clients
-  * Exposing Econet/other devices to AUN clients
-  * The AUN-extended gateway
-* Emulated servers
-  * File server
-  * Print server
-  * IP Gateway
-  * Teletext server
-  * Enabling *FAST functionality
-* Pipe connections
-* Pools
-* Firewall chains & their application
+  * AUN clients and exposures
+    * Clients
+    * Exposing Econet/other devices to AUN clients
+    * The AUN-extended gateway
+  * Emulated servers
+    * File server
+    * Print server
+    * IP Gateway
+    * Teletext server
+    * Enabling *FAST functionality
+  * Pipe connections
+  * Pools
+  * Firewall chains & their application
+* Debug flags
+* System tunables
 
 
