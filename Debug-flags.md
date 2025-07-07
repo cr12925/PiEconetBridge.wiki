@@ -20,8 +20,25 @@ For example, a common packet dump setting might be to see input and output with 
 `econet-hpbridge -zz -piO -n40`
 
 or, in JSON configuration:
-`"debug-level":2,
-"packet-dump":"iO",
-"packet-dump-bytes":40, ...`
+`"debug-level":2,`
 
-Secondly
+`"packet-dump":"iO",`
+
+`"packet-dump-bytes":40, ...`
+
+# Tuning firewall debug output
+
+The firewall implementation can generate a lot of output. You can turn it off as follows:
+
+* Command line option: `--disable-fw-debug`
+* JSON (key in `general`): `"disable-fw-debug":true`
+
+# Runing bridge announcement debug output
+
+Similarly, bridge announcements (resets, updates, keepalives) can generate a lot of output which is unnecessary if all is working well in those regards.
+
+There are two command line parameters and identically named JSON keys, but for the `--`, (in the `general` section) as follows:
+
+* `no-bridge-announce-debug` - turns off bridge reset / update packet debugging
+* `no-keepalive-debug` - turns off bridge keepalive packet debugging
+
