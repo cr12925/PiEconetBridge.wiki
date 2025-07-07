@@ -18,6 +18,6 @@ To cause the bridge to tell the kernel module to set up an Econet clock on your 
 
 # Termination
 
-There are a variety of different termination strategies for Econet networks. Termination is geared towards ensuring that signals do not echo on the data bus wiring. Depending on the sort of clock you have, you will need different sorts of termination. This topic is largely outside the scope of documentation for the bridge.
+Termination is geared towards ensuring that signals do not echo on the data bus wiring. There are a variety of different termination strategies for Econet networks. Depending on the sort of clock you have, you will need different sorts of termination. This topic is largely outside the scope of documentation for the bridge.
 
 _However_, if all you are doing is attaching a couple of stations to the built-in ports on the Econet HAT, you will probably find you do not need to worry about termination unless you are using particularly long Econet cables.
