@@ -52,7 +52,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 * Sample configurations
 * Testing
 * [Econet library utilities](https://github.com/cr12925/PiEconetBridge/wiki/Econet-Library-Utilities)
-* [Migrating from v2.X configuration to v2.2 JSON](https://github.com/cr12925/PiEconetBridge/wiki/Migrating-from-v2.1-(and-prior)-configuration-to-v2.2-JSON)
+* [Migrating from v2.X configuration to v2.2 JSON](https://github.com/cr12925/PiEconetBridge/wiki/Migrating-from-v2.X-configuration-to-v2.2-JSON)
 
 ## Configuration
 * JSON configuration file format
