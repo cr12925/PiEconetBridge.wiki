@@ -2,6 +2,29 @@
 
 This documentation pertains to **v2.2** and subsequent releases **only**. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **This is presently a placeholder whilst I learn about GitHub Wikis. Use the documentation in your repository's `docs/` directory for now.**
 
+## Introduction
+
+The Pi Econet Bridge was originally conceived as a means of "bridging" AUN clients such as BeebEm to real Acorn machines connected on a wired Econet, such as BBC B and Master 128-series computers. Since its original conception its functionality has increased significantly. It now:
+
+* Provides a bridge such as that described above
+* Allows two or more Pi Econet Bridges to be 'trunked' together and exchange network information to provide a wide-area communication path.
+* Provides file, print IP gateway and teletext services to client machines, both local (Econet, AUN) and further afield over trunks
+* Fileserver functionality optionally implements much (but not all) of the extended MDFS functionality, including virtual tape backups.
+* Allows firewalling of undesirable traffic
+* Allows control over the Bridge's functionality using the *FAST utility (part of the MDFS library suit) including:
+* * Changing file server parameters such as filename length, *INFO functionality and others
+* * Shutting down the bridge computer itself
+* Allow access to SSH, cleartext TCP and Serial connections using the *FAST utility, including viewdata mode (providing you have the *FASTV variant of the utility) to allow access from BBCs to remote Viewdata systems such as Phoenix, Telstar and the like.
+* Responds to Econet FINDSERVER requests where appropriate
+* Provides an "extended AUN" gateway which allows AUN clients with appropriate client software built in (presently just BeebEm's pre-release version) to (i) locate and (ii) use the bridge as a gateway to any unknown address, thus saving configuration
+* Enables configuration of the provision of an Econet clock onto Econets where a suitable HAT is in use
+* Provides fileserver / bridge status information over with *VIEW
+* Interoperates with Acorn/SJ Research original bridges over Econet to exchange network information
+* Provides network address translation over trunk interfaces in case of overlapping network numbers
+* Provides 'Pool NAT' (many to one) network address translation whereby several networks on one end of a trunk can have all their stations dynamically hidden behind a far smaller number of net/station pairs in the bridge when they send traffic, thus saving on address space and permitting many users to have overlapping network numbers whilst still being able to communicate with each other. This includes static mappings where desired.
+* Trunks can be UDP or TCP (SSL encrypted), and can have an undefined remote endpoint (at one end only!) to allow trunks to be established from bridges with dynamic addresses
+
+
 ## Pi hardware & OS compatibility
 
 With current Econet HAT designs, **the Pi 5 is not compatible**. Please do not attempt to try, you will be disappointed. A new hardware variant is in design to alleviate this restriction, but it will be some time before it is available.
