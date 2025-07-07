@@ -29,6 +29,8 @@ Users with system privileges are treated as owners of all files and directories.
 ## `*BYE`
 Log out
 
+Abbreviatable to `*BY.`
+
 ## `*CDIR <dirname>`
 
 Create new directory called `<dirname>`.
@@ -43,6 +45,8 @@ System users can, additionally, choose the username (`<user>`) that will own the
 Source can be wildcard. If it resolves to more than one file, then `<destination>` *must* be a directory
 This is done inside the server - does not use network time.
 
+Abbreviatable to `*COP.`
+
 ## `*DELETE <filespec>`
 Delete file specified. Note that wildcards can only be used if enabled with `*ENABLE`.
 Cannot be used to delete locked files, or directories which are not empty.
@@ -52,9 +56,13 @@ Abbreviatable to `*DEL.`
 ## `*DIR <directory>`
 Change current working directory
 
+Abbreviatable to `*DI.`
+
 ## `*I AM <username> (<password>)`
 Log in, specifying password if required. 
 NFS and ANFS will allow the use of `:` instead of a password, and will accept the password on (concealed) input before passing it to the server, but that is all done locally to the client station and not in the file server.
+
+Synonym: `*IAM`
 
 ## `*INFO <filename>`
 Show load, execute, length & system internal name for one file. Wildcards are not accepted. The output is more detailed if the FS option MDFSINFO is switched on.
@@ -66,30 +74,53 @@ Change library directory for this login session
 ## `*LOGIN`
 See `* I AM`
 
+Abbreviatable to `*LOGI.`
+
 ## `*OWNER <filename>`
 Display owner name as an error.
 
+Abbreviatable to `*OWN.`
+
 ## `*PASS <old password> <: or new password>`
 Change password. The `:` functionality is handled locally within NFS/ANFS.
+
+Abbreviatable to `*PA.`
 
 ## `*PRINTER <printer>`
 Select one of several printers on the fileserver. Note, this command only works if your print server is also a fileserver, because the `*PRINTER` command operates only on printers which are configured on the same local server as the fileserver the user is logged into. This mirrors what I understand to be the SJ Research / MDFS functionality of the command.  
 
 Prerequisite: MDFS functionality turned on (`*FSCONFIG SJFUNC`) - which is the default.
 
+Abbreviatable to `*PRINTE.`
+
+## `*PRINTOUT <file>`
+Sends `<file>` to the currently selected printer.
+
+Abbreviatable to `*PRINTO.` 
+
 ## `*RENAME <old filename> <new filename>`
 Does what it says on the tin.
 
 Can be abbreviated to *REN.
+
+## `*SAVE <file> <start> <+bytes|end> (<load> (<exec>))`
+
+Save a file from memory to the network. This is really implemented in most client stations. However, older software such as that on ATOMs requires the file server to parse the command.
+
+Abbreviatable to `*SA.`
 
 ## `*SDISC <discname>`
 Select different fileserver disc.
 
 (The library utility *DISCS should show a list)
 
+Abbreviatable to `*SDI.`
+
 ## `*SETLIB <dir>`
 Set your library directory permanently. Effective from next login.
 Setting the directory to % removes the setting and gives you the system default library.
+
+Abbreviatable to `*SETL.`
 
 # Privileged commands
 
@@ -104,106 +135,90 @@ The following commands only work for those logged in with System privileges (e.g
           and, if the bridge is setuid root, enables an administrator to shut 
           down the Pi.
 
+Abbreviatable to `*BRIDGEU.`
+
 ## `*BRIDGEVER`
 	- Display GitHub repo version (as an error)
+
+Abbreviatable to `*BRIDGEV.`
 
 ## `*CREDIT <userid> <kilobytes>`
 	- Add credit to user quota
 	- Note, quotas are not enabled by default. See *FSCONFIG +QUOTA
 
+Abbreviatable to `*CRE.`
+
 ## `*DEBIT <userid> <kilobytes>`
 	- Debit from user quota
 	- Note, quotas are not enabled by default. See *FSCONFIG +QUOTA
 
+Abbreviatable to `*DEB.`
+
 ## `*DISABLE (<userid>) <operator>`
 	- See *ENABLE
 
+Abbreviatable to `*DISA.`
+
 ## `*DISCMASK <USERNAME> <ALL | NONE | xxxx>`
 Alternative: `*DISKMASK`
-	- Hides disc availability on the server from a particular user.
-	- The system will *never* hide the user's home disc, whatever you
-	  attempt to do with this command.
-	- 'ALL' will hide everything except the home disc
-	- 'NONE' will hide nothing
-	- 'xxxx' is 4 hex digits representing a 16-bit mask with one bit per
-	  disc. So bit 0 is disc 0, bit 1 is disc 1, bit 2 is disc 2, etc.
 
-          e.g. to hide discs 4 and 9 only, set the mask to 0210 (which has 
-          bits 4 and 9 set). Remember the discs are numbered from 0. 
+Hides disc availability on the server from a particular user.
 
-	- If you have modified the code and have more than 16 discs (last
-	  number 15 therefore), you can't hide the ones beyond number 15
-          because the bitmask is only 16 bits long.
+The system will *never* hide the user's home disc, whatever you attempt to do with this command.
+
+`ALL` will hide everything except the home disc
+`NONE` will hide nothing
+`xxxx` is 4 hex digits representing a 16-bit mask with one bit per disc. So bit 0 is disc 0, bit 1 is disc 1, bit 2 is disc 2, etc.
+
+### Examples
+To hide discs 4 and 9 only, set the mask to 0210 (which has bits 4 and 9 set). Remember the discs are numbered from 0. 
+
+Abbreviatable to `*DISCM.`
 
 ## `*ENABLE (<userid>) <operator>`
 	
-	- Enable / Disable certain fileserver settings on a per-user
-	  basis. (*DISABLE with same parameters to undo *ENABLE.)
+Enable / Disable certain fileserver settings on a per-user basis. (`*DISABLE` with same parameters to undo `*ENABLE`.)
 
-	- Only System users can include the <userid> parameter in 
- 	  order to set / disable a setting for another user. When
-	  used in that way, these commands only affec the user's
-	  privilege the next time they log in. (When a user
-	  uses the command, they  affect the relevant setting
-	  for the current session only, and only from the 
-	  station from which the command was sent. Thus if a 
-	  user uses *ENABLE ... from station 1.3 and is also
-	  logged in at station 25.9, the setting will only be
-	  changed for the session at 1.3 and only temporarily,
-	  because at next login the user will be given their
-	  default settings again.)
+Only System users can include the `<userid>` parameter in order to set / disable a setting for another user. When used in that way, these commands only affect the user's privilege the next time they log in. (When a user uses the command, they  affect the relevant setting for the current session only, and only from the station from which the command was sent. Thus if a user uses `*ENABLE` ... from station 1.3 and is also logged in at station 25.9, the setting will only be changed for the session at 1.3 and only temporarily, because at next login the user will be given their default settings again.)
 
-	- These settings which are altered by these commands
-	  only operate when the FS is in MDFS mode. Also, the
-	  commands themselves only exist in MDFS mode. However
-	  the settings they change persist when MDFS mode is
-	  temporarily off. E.g. if you set the LIBRARY option,
-	  and turn off MDFS mode, clients will no longer search
-	  Library on LOAD/OPEN, but if you turn MDFS mode back
-	  on again, whatever per-FS or per-user settings you
-	  had before will come back into operation, because
-	  they are not deleted when MDFS mode is turned off,
-	  or reset when it is turned back on.
+The settings which are altered by these commands only operate when the FS is in MDFS mode. Also, the commands themselves only exist in MDFS mode. However the settings they change persist when MDFS mode is temporarily off. E.g. if you set the `LIBRARY` option, and turn off MDFS mode, clients will no longer search `Library` on LOAD/OPEN, but if you turn MDFS mode back on again, whatever per-FS or per-user settings you had before will come back into operation, because they are not deleted when MDFS mode is turned off, or reset when it is turned back on.
 
-	- There are three settings for <operator>
+A system user can set the equivalent flags for an FS globally with `*FSCONFIG <+/->` and the same operators.
 
-		- LIBRARY - which enables searching the user
-		  library on LOAD/OPENIN
-		- SAVES - which enables saving files < 16
-		  bytes long if a System user has disabled
-		  that globally.
-		- DELETE (or, where no userid is specified,
-		  no operator at all) - enables use of 
-		  wildcards with *DELETE
+System users can also add a username before the operator to set a permanent flag on the user.  E.g.:
 
-	- A system user can set the equivalent flags
-	  for an FS globally with *FSCONFIG <+/-> and the
-	  same commands.
-
-	- System users can also add a username before the
-	  operator to set a permanent flag on the user.  E.g.:
-
-    	  *ENABLE BLOGGS SAVES
+    	  `*ENABLE BLOGGS SAVES`
 
     	  To unset the override:
 
-    	  *DISABLE BLOGGS SAVES
+    	  `*DISABLE BLOGGS SAVES`
 
-    	  Note that the latter DOES NOT mean that the user
-    	  has the setting permanently disabled, only that the
-    	  permanent *enable* flag is cleared, so that the user
-    	  will be subject to the FS-wide default.
+Note that the latter DOES NOT mean that the user has the setting permanently disabled, only that the permanent *enable* flag is cleared, so that the user will be subject to the FS-wide default.
 
-## `*FLOG <station>`
-	- Force log a station off
+There are three settings for `<operator>`:
+
+### `LIBRARY`
+Enables searching the user library on `LOAD/OPENIN`
+### `SAVES`
+Enables saving files < 16 bytes long if a System user has disabled that globally.
+### `DELETE` 
+This is the default if no operator is supplied at all.
+
+Enables use of wildcards with `*DELETE`
+
+Abbreviatable to `*EN.`
 
 ## `*FNLENGTH <length>`
-	- Synonym of `*FSFNLENGTH`
-	- Now replaced by `*FSCONFIG FNLENGTH`
+
+Synonym of `*FSFNLENGTH`
+
+_Now replaced by_ `*FSCONFIG FNLENGTH`
 
 ## `*FSCONFIG (<+/->)<function>`
-	- Sets fileserver-wide parameters as follows. Requires
-	  System privileges.
+
+Sets fileserver-wide parameters as follows. Requires System privileges.
+
+There are several `<function>`s:
 
 		FNLENGTH <length> - maximum filename length
 			e.g.	*FSCONFIG FNLENGTH 30
