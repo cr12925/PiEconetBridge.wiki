@@ -12,7 +12,7 @@ Version 2 (and later) Econet HATs should work acceptably on Pi 3, Pi Zero 2 and 
 
 If you are not using an Econet HAT, any mainstream machine on which you can compile the software should be fine - including x86/x64 type architectures as well as ARM, including Pi 5. (There are some "headless" bridges running in cloud-provider environments, for example.). Nobody has so far tried less common hardware such as SPARC(R) or z/Series(R) so far as I know.
 
-As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) should be fine. The development bridge still runs 5.10.103 deliberately to make sure the system works on old releases; other boxes at PiBridge-Towers run a mix of 32 and 64 bit on Pi3 and Pi4 architectures, just to make sure.
+As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) should be fine. The development bridge still runs 5.10.103 deliberately to make sure the system works on old releases; other boxes at PiBridge-Towers run a mix of 32 and 64 bit (Linux 6.x kernel) on Pi3 and Pi4 architectures, just to make sure.
 
 ## Installation
 * [Preparing the Raspberry Pi - Software](https://github.com/cr12925/PiEconetBridge/wiki/Preparing-the-Raspberry-Pi-%E2%80%90-Software)
