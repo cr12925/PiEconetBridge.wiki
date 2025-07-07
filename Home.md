@@ -1,6 +1,6 @@
 # Pi Econet Bridge
 
-This documentation pertains to **v2.2** and subsequent releases **only**. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **This is presently a placeholder whilst I learn about GitHub Wikis.**
+This documentation pertains to **v2.2** and subsequent releases **only**. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **This is presently a placeholder whilst I learn about GitHub Wikis. Use the documentation in your repository's `docs/` directory for now.**
 
 ## Installation
 * [Preparing the Raspberry Pi - Software](https://github.com/cr12925/PiEconetBridge/wiki/Preparing-the-Raspberry-Pi-%E2%80%90-Software)
