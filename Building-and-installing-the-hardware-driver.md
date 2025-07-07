@@ -56,11 +56,21 @@ Edit your /boot/firmware/config.txt file with your favourite editor so as to inc
 
 `dtoverlay=econet-gpio-v2`
 
-
+Finally, reboot. Your kernel should load the HAT driver automatically. See the 'Checking for correct driver installation' section below.
 
 ### Version 2 boards with an EEPROM which is _blank_ unfortunately cannot be written to
 
 ### Version 2 boards with an EEPROM which is _not blank_ and cannot be written to (even by enabling a solder bridge), and for those who do not wish to attempt overwriting an existing writable EEPROM
 
 ### Version 2 boards with an EEPROM which is _not blank_ but _can_ be written to
+
+# Checking for correct driver installation
+
+After you have completed the steps above as required, reboot your machine and log in. You can see whether the kernel driver has loaded by executing the following command:
+
+`lsmod | grep econet_gpio` (note: that's an _underscore_, not a dash, even though the source files uses dashes!)
+
+If the driver is loaded, you should see output such as the following:
+
+`econet_gpio           274432  0`
 
