@@ -3,13 +3,13 @@
 This documentation pertains to v2.2 and subsequent releases only. Please refer to the docs/ directory inside the repository for v2.1 and earlier. This is presently a placeholder whilst I learn about GitHub Wikis.
 
 * Installing
-* * Preparing the Raspberry Pi - Software
-* * Building the software
-* * Sample configurations
-* * Installing hardware
-* * Testing
-* * Econet library utilities
-* * Migrating from v2.1 (and prior) configuration to v2.2 JSON
+  * Preparing the Raspberry Pi - Software
+  * Building the software
+  * Sample configurations
+  * Installing hardware
+  * Testing
+  * Econet library utilities
+  * Migrating from v2.1 (and prior) configuration to v2.2 JSON
 
 * Configuration
 > Global parameters
