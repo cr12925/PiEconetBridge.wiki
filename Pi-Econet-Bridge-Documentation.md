@@ -12,24 +12,24 @@ This documentation pertains to v2.2 and subsequent releases only. Please refer t
   * Migrating from v2.1 (and prior) configuration to v2.2 JSON
 
 * Configuration
-> Global parameters
-> Econet devices
-> Trunk connections
-> > UDP transport
-> > TCP transport
-> > Network address translation
-> AUN clients and exposures
-> > Clients
-> > Exposing Econet/other devices to AUN clients
-> > The AUN-extended gateway
-> Emulated servers
-> > File server
-> > Print server
-> > IP Gateway
-> > Teletext server
-> > Enabling *FAST functionality
-> Pipe connections
-> Pools
-> Firewall chains & their application
+  * Global parameters
+  * Econet devices
+  * Trunk connections
+    * UDP transport
+    * TCP transport
+    * Network address translation
+* AUN clients and exposures
+  * Clients
+  * Exposing Econet/other devices to AUN clients
+  * The AUN-extended gateway
+* Emulated servers
+  * File server
+  * Print server
+  * IP Gateway
+  * Teletext server
+  * Enabling *FAST functionality
+* Pipe connections
+* Pools
+* Firewall chains & their application
 
 
