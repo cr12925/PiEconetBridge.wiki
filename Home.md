@@ -39,6 +39,10 @@ If you are not using an Econet HAT, any mainstream machine on which you can comp
 
 As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) should be fine. The development bridge still runs 5.10.103 deliberately to make sure the system works on old releases; other boxes at PiBridge-Towers run a mix of 32 and 64 bit (Linux 6.x kernel) on Pi3 and Pi4 architectures, just to make sure.
 
+## Release notes
+* v2.2 - This version
+* v2.1 - Previous version
+
 ## Installation
 * [Preparing the Raspberry Pi - Software](https://github.com/cr12925/PiEconetBridge/wiki/Preparing-the-Raspberry-Pi-%E2%80%90-Software)
 * Building & installing the software
@@ -77,6 +81,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 ## System tunables
 ## [Frequently asked questions](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions)
 ## [Roadmap to v2.3](https://github.com/cr12925/PiEconetBridge/wiki/Roadmap-to-version-2.3)
+
 
 
 
