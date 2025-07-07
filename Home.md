@@ -7,6 +7,7 @@ This documentation pertains to v2.2 and subsequent releases only. Please refer t
 * Building & installing the software
   * [HAT driver (if you want to use a HAT)](https://github.com/cr12925/PiEconetBridge/wiki/Building-and-installing-the-hardware-driver)
   * [User space utilities](https://github.com/cr12925/PiEconetBridge/wiki/Building-and-installing-the-user-space-utilities)
+* [Installing the HAT, setting the clock and dealing with termination](https://github.com/cr12925/PiEconetBridge/wiki/Setting-the-Econet-clock;-Termination-issues)
 * Sample configurations
 * Testing
 * [Econet library utilities](https://github.com/cr12925/PiEconetBridge/wiki/Econet-Library-Utilities)
