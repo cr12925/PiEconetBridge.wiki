@@ -6,7 +6,7 @@ This documentation pertains to v2.2 and subsequent releases only. Please refer t
 * [Preparing the Raspberry Pi - Software](https://github.com/cr12925/PiEconetBridge/wiki/Preparing-the-Raspberry-Pi-%E2%80%90-Software)
 * Building & installing the software
   * [HAT driver (if you want to use a HAT)](https://github.com/cr12925/PiEconetBridge/wiki/Building-and-installing-the-hardware-driver)
-  * User space utilities
+  * [User space utilities](https://github.com/cr12925/PiEconetBridge/wiki/Building-and-installing-the-user-space-utilities)
 * Sample configurations
 * Testing
 * Econet library utilities
