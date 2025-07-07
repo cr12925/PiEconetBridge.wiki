@@ -82,23 +82,30 @@ servers to the wider world.
 e.g.
 
 `Server 254 @ Site A Net 1 <--------> (Trunk pool GLOBAL) Bridge`
+
                                       `^                (Not pooled)`
+
 `Station 1 @ Site B Net 1 <------------|                   ^`
+
                                                           `|`
+
 `Main Site (C) Net 2 <-------------------------------------|`
+
     `|`
+
     `|------ Server Station 254`
+
     `|`
+
     `|------ Client machine 1`
 
 In the above:
 
-Site A uses net number 1, and has a single station, a server at station 254.
+* Site A uses net number 1, and has a single station, a server at station 254.
 
-Site B also uses net number 1, and has a single station, a client at station 1.
+* Site B also uses net number 1, and has a single station, a client at station 1.
 
-Site C is the main site. Its network is not subject to pool nat.  It has two
-stations: a server at 254 (2.254) and a client at station 1 (2.1)
+* Site C is the main site. Its network is not subject to pool nat.  It has two stations: a server at 254 (2.254) and a client at station 1 (2.1)
 
 Without pooling or address translation, the Bridge will only listen to the
 announcement of network 1 at whichever of Site A or Site B announces it first.
@@ -109,7 +116,7 @@ scale to a large number of networks because it's a faff to configure, and once
 you get to 127 or so you run out of network numbers - especially if you've got
 some remote or dynamic AUN going on.
 
-Enter pools...
+_Enter pools..._
 
 Assuming the pool named GLOBAL is defined as networks 20-22 and that network 1
 at both stes A & B is pooled, then:
@@ -139,6 +146,7 @@ address. All traffic from B 1.1 is thereafter translated to 22.3. Since 22 is a
 pool network, reply traffic gets sent to the pool device, which looks up the
 source, untranslates it, and puts it on the output queue to go to the specific
 source device - here, the trunk to B.
+
 Static maps always stay configured. If no traffic is received on a dynamically
 allocated pool address, then it will become available for reallocation.
 Typically this is 30 or 60 minutes.
@@ -157,8 +165,7 @@ sites (all using any network numbers they like) all joined together using a
 small amount of network number realestate.
 
 
-TRAFFIC MOVEMENT - OUTLINE
---------------------------
+# Traffic movement - Overview
 
 Each device has a separate thread which poll()s for traffic. When traffic is
 available, it wakes up a 'despatcher' thread (again, one per device), which
@@ -167,30 +174,25 @@ reads the traffic.
 Traffic is received from a device (be it an Econet wire or an AUN remote host
 or anywhere else except a NULL device).
 
-- If it is broadcast traffic, it is siphoned off into a broadcast handler which
+* If it is broadcast traffic, it is siphoned off into a broadcast handler which
   deals with (i) bridge announcements/queries locally, and (ii) sends anything
   else on all other devices and to all other hosts.
-
-- Otherwise, it is moved under mutex lock to an outbound queue. The outbound
+* Otherwise, it is moved under mutex lock to an outbound queue. The outbound
   queue is a linked list of dynamically allocated structures, held with a
   separate queue for each distinct destination station. This allows a queue of
   traffic for a station which has gone away to be dumped efficiently.
-
-- The outbound, per station, queues are then transferred under mutex lock to an
+* The outbound, per station, queues are then transferred under mutex lock to an
   'inbound' queue for the destination device. The packet data is not copied,
   but instead the existing malloc()'d struct is moved as a pointer for
   efficiency. (The exception is broadcasts, which at present have to be
   duplicated - but there is a plan afoot to use a reference counter in future
   instead.)
-
-- Having moved the traffic to an input queue, the despatcher for the device
+* Having moved the traffic to an input queue, the despatcher for the device
   which received the traffic wakes up the despatcher for the device whose input
   queue has just been populated. That device then attempts to send the traffic by
   the correct means - viz. on a wire, via a trunk, to AUN etc.
-
-- The despatcher threads handle all matters of network translation.
-
-- Re-transmission attempts are handled by the despatcher thread for the
+* The despatcher threads handle all matters of network translation.
+* Re-transmission attempts are handled by the despatcher thread for the
   appropriate device, which goes to sleep on a threaded condition wait for the
   applicable retransmission interval. Thus if, for example, the thread is
   sleeping for retransmission of an AUN packet (see below - this actually happens
@@ -198,16 +200,14 @@ or anywhere else except a NULL device).
   listener device will wake up the despatcher (having taken the packet to be
   re-transmitted off the output queue) so that more traffic can be sent
   immediately.
-
-- When an Econet wire receives an immediate query, it will set a priority
+* When an Econet wire receives an immediate query, it will set a priority
   triple (source net, source station, sequence number) so that if a reply
   appears which matches the triple, it will be put on the head of the Econet
   input queue so that when the despatcher is woken, it sends the immediate reply
   before anything else. This is because the ADLC will, after receipt of the
   immediate query, be put into flag fill mode by the kernel, and thus a proper
   reply to the original station is sent.
-
-- In this regard, if there is an immediate query received, but *no* reply ever
+* In this regard, if there is an immediate query received, but *no* reply ever
   arrives, the kernel can get stuck waiting for such a reply to transmit,
   possibly holding the wire in flag fill for some time.  To resolve this,
   whenever an immediate request is received, the bridge starts a timer thread
@@ -227,9 +227,7 @@ matching despatcher thread so that it can process it.
 AUN-exposed hosts have a specific listener which works out what the source of
 the traffic was, and then puts it into the queueing system under mutex lock.
 
-
-TRANSMISSION DETAIL
--------------------
+# Transmission detail
 
 A. Econet wire. This uses a very similar transmission loop to write to the
 kernel as the old version did, but it is now running in a thread of its own and
@@ -239,7 +237,7 @@ up, it sends a NAK back to the source. The despatcher thread sleeps on a
 threaded condition wait for the re-transmit interval unless it gets woken up
 for some reason, thus hopefully saving CPU cycles.
 
-   The bridge (predictably) filters out any ACK or NAK packets which are headed
+The bridge (predictably) filters out any ACK or NAK packets which are headed
 towards a destination on an Econet wire since they have no meaning in that
 context. (They also confuse the heck out of the kernel module at present.)
 
@@ -250,7 +248,7 @@ end of the trunk. It is transparent to all traffic types - it does not, for
 example, track ACK / NAK or Immediate replies.  In the future, it may be that a
 TCP-based trunk is implemented for enhanced reliability.
 
-   Note that an AUN trunk is a PiBridge specific thing. Each packet has an
+Note that an AUN trunk is a PiBridge specific thing. Each packet has an
 extra four bytes preceding the normal AUN packet which contain source and
 destination network information, since AUN packets rely on IP address and port
 numbers to determine that, which is no use when you want to send traffic from
@@ -261,10 +259,10 @@ bridge code is in use (but not the network monitor code), and without the extra
 bytes it will have no idea what to put in the source/destination net/station
 bytes in a wire packet.
 
-   Bridge advertisements are sent / received on trunks just as on Econet wires,
+Bridge advertisements are sent / received on trunks just as on Econet wires,
 and processed by the broadcast handler in the same way.
 
-   There are (as yet unimplemented) hooks to allow a trunk to exist over a
+There are (as yet unimplemented) hooks to allow a trunk to exist over a
 serial link (e.g. at authentically slow speed like 38400 baud, or perhaps
 faster at 115k2 baud), with potential for automatic dial up, and disconnection
 on idle. These are not yet in place.
@@ -283,7 +281,7 @@ D. Pipe clients. These talk to the bridge over Unix named pipes. They work
 exactly as they did under the old bridge userspace code, but now they have a
 despatcher / listener thread of their own.
 
-   Pipe clients have their ACKs and NAKs dealt with on their behalf by the HPB.
+Pipe clients have their ACKs and NAKs dealt with on their behalf by the HPB.
 It will drop all ACKs & NAKs heading to a Pipe, and will ACK all data traffic
 (except immediatees) heading the same way. This behaviour can be changed if
 someone optimistic wishes to manage their own ACK/NAK tracking in a pipe
@@ -295,57 +293,27 @@ have 'diverted' stations (see above).
 
 F. AUN remote hosts. These exist only as diverts. E.g.:
 
-   Suppose net 1 is your Econet (wired). You want station 1.100 to be off the
+Suppose net 1 is your Econet (wired). You want station 1.100 to be off the
 wire and be an AUN system (e.g. a RISC PC). When you define station 1.100 as an
 AUN system:
 
-   - The bridge will cause the kernel module to listen for traffic to 1.100
+* The bridge will cause the kernel module to listen for traffic to 1.100
+* Station 100 will be created as a 'divert' on the (wired) net 1.
+* When the bridge receives traffic (from anywhere) to 1.100 (or, if off the Econet, then 0.100), it will 'divert' it to the AUN remote host.
+* Such traffic does not go into the AUN input queue (as described above). Instead, it is transmitted by the outbound despatcher for the source device, directly from its output queue. This is to make it easier to track ACK/NAK packets coming from the AUN device, because they are received by an AUN listener *connected to the source of the original traffic* * So the packets are held in that source device's output queue and (re-)transmitted from there.
+* To transmit to an AUN device, it is necessary that the source device is 'exposed' to AUN. It is no longer mandatory to expose all devices in that way - the config allows exposure of whole networks and single stations, with flexibility as to choice of port. See config manual.
 
-   - Station 100 will be created as a 'divert' on the (wired) net 1.
+Thus, when (say) station 1.1 sends traffic to 1.100:
 
-   - When the bridge receives traffic (from anywhere) to 1.100 (or, if off the
-     Econet, then 0.100), it will 'divert' it to the AUN remote host.
+* The kernel module picks up the traffic to 0.100 off the wire
+* It passes it to the userspace code where the Econet listener thread will detect it, and wake up the Econet despatcher thread, which reads the traffic and puts it on its output queue providing 1.1 is exposed to AUN.
+* The *Econet* despatcher then (re-)transmits it to the AUN device (whose details it finds in the 'divert' list). It does a threaded condition wait in between each attempt.
+* Meanwhile, if the remote AUN system sends an ACK or NAK, that will be received by the AUN listener for the exposed station (1.1). That listener  will pass the traffic back into the network (and wake up the Econet despatcher in case there is more to send), but it will ALSO remove the original outbound packet from the head of the Econet output queue so that it is not transmitted again now that an ACK/NAK has turned up.
+* A 'NAK tolerance' is built into that process because some versions of RISC OS do not open their receiving port before sending a command which  requires traffic to be sent to that port, so they will send a NAK for the first transmission, but by the time the second transmission comes along, it will be open and the packet will be accepted. So the first 'n' NAKs are just ignored.
 
-   - Such traffic does not go into the AUN input queue (as described above).
-     Instead, it is transmitted by the outbound despatcher for the source
-     device, directly from its output queue. This is to make it easier to track
-     ACK/NAK packets coming from the AUN device, because they are received by
-     an AUN listener *connected to the source of the original traffic* - so the
-     packets are held in that source device's output queue and (re-)transmitted
-     from there.
+## AUTOACK
+Next, the bridge has a facility for AUN remote stations called 'AUTOACK'.
 
-   - To transmit to an AUN device, it is necessary that the source device is
-     'exposed' to AUN. It is no longer mandatory to expose all devices in that
-     way - the config allows exposure of whole networks and single stations,
-     with flexibility as to choice of port. See config manual.
-
-  Thus, when (say) station 1.1 sends traffic to 1.100:
-
-   - The kernel module picks up the traffic to 0.100 off the wire
-
-   - It passes it to the userspace code where the Econet listener thread will
-     detect it, and wake up the Econet despatcher thread, which reads the
-     traffic and puts it on its output queue providing 1.1 is exposed to AUN.
-
-   - The *Econet* despatcher then (re-)transmits it to the AUN device (whose
-     details it finds in the 'divert' list). It does a threaded condition wait
-     in between each attempt.
-
-   - Meanwhile, if the remote AUN system sends an ACK or NAK, that will be
-     received by the AUN listener for the exposed station (1.1). That listener
-     will pass the traffic back into the network (and wake up the Econet
-     despatcher in case there is more to send), but it will ALSO remove the
-     original outbound packet from the head of the Econet output queue so that
-     it is not transmitted again now that an ACK/NAK has turned up.
-
-   - A 'NAK tolerance' is built into that process because some versions of RISC
-     OS do not open their receiving port before sending a command which
-     requires traffic to be sent to that port, so they will send a NAK for the
-     first transmission, but by the time the second transmission comes along,
-     it will be open and the packet will be accepted. So the first 'n' NAKs are
-     just ignored.
-
-  Next, the bridge has a facility for AUN remote stations called 'AUTOACK'.
 When enabled, the bridge will immediately ACK any data traffic received from
 the particular station. This is primarily for BeebEm, which will retransmit an
 AUN packet for which it has not received an ACK or NAK in fairly short order -
@@ -355,13 +323,11 @@ is difficult for BeebEm to tell what is a retransmission and what is 'just
 another packet', since the former ought to go with the same sequence number,
 but the latter should have a new one!)
 
-  When AUTOACK is set, the AUN listener will ACK data packets immediately, and
+When AUTOACK is set, the AUN listener will ACK data packets immediately, and
 the outbound depsatcher which sends to AUN devices will silently drop ACK & NAK
 packets before transmission.
 
-
-AUN EXPOSURES
--------------
+# AUN Exposures
 
 As above, before any non-AUN station can talk to an AUN station, the latter must
 be 'exposed' to AUN. This can be done host by host, or for a whole network. In
@@ -370,8 +336,9 @@ exposures are on sequential IP addresses or a single address, and whether the
 port number for the non-AUN host is fixed (e.g. 32768 to talk to RISC OS) or
 sequential. If 'AUTO' is specified then:
 
-- For fixed ports, it will be 32768
-- For sequential ports, it will be (10000 + (256 * net) + stn).
+* For fixed ports, it will be 32768
+* For sequential ports, it will be (10000 + (256 * net) + stn).
+
 But in both cases the user can specifiy a different fixed, or starting, port
 number.
 
@@ -392,46 +359,43 @@ they will be deactivated again. Thus, unlikely the previous bridge code, it is
 now possible to expose stations to AUN which are over a trunk, or which are
 beyond a distant wired Econet bridge. By way of example:
 
-- Suppose your network looks like this:
+Suppose your network looks like this:
 
-  Station 0.1 (i.e. 1.1)
-        ^
-        |
-        v
-  Econet (wired) net 1 <--> PiBridgeA <-Trunk-> PiBridgeB
-                                                    ^
-                                                    |
-                                                    v
-                                             Econet (wired) 2
-                                                    ^
-    PiBridgeC <--> Econet (wired) 3 <-Acorn Bridge--|
-        |
-   AUN Host 64.1
+`  Station 0.1 (i.e. 1.1)`
 
-- PiBridge C will advertise net 64 on Econet 3.
+        `^`
 
-- The Acorn Bridge will pick that up and advertise it on Econet 2
+        `|`
 
-- PiBridge B will pick up the Acorn Bridge advert and advertise it on the
-  trunk.
+        `v`
 
-- PiBridge A will pick up that advert (for net 64) and broadcast it on Econet
-  1.
+  `Econet (wired) net 1 <--> PiBridgeA <-Trunk-> PiBridgeB`
 
-- Station 1.1 can now be exposed to AUN on PiBridge C even though net 1 is not
-  initially known to that bridge. When PiBridge C learns of net 1, it will
-  activate the exposure for host 1.1, and traffic can then be sent to AUN Host
-  64.1.
+                                                    `^`
 
-- When PiBridge C gets a Bridge reset (e.g. over the wire or its trunk), it
-  will de-activate the exposure for 1.1. (If net 1 is then advertised afresh,
-  as is quite likely), the exposure will be re-activated fairly quickly as a
-  result.
+                                                    `|`
 
-- Reply traffic from 64.1 to 1.1 needs:
+                                                    `v`
 
-  - In the case of BeebEm, an appropriate entry pointing to Bridge 3 in the
-    econet.cfg (or for the whole network in AUNMap).
+                                             `Econet (wired) 2`
 
-  - In the case of RISC OS, an AUN Map entry and appropriate port 32768
-    exposure on PiBridge C.
+                                                    `^`
+    `PiBridgeC <--> Econet (wired) 3 <-Acorn Bridge--|`
+
+        `|`
+
+   `AUN Host 64.1`
+
+* PiBridge C will advertise net 64 on Econet 3.
+* The Acorn Bridge will pick that up and advertise it on Econet 2
+* PiBridge B will pick up the Acorn Bridge advert and advertise it on the trunk.
+* PiBridge A will pick up that advert (for net 64) and broadcast it on Econet 1.
+* Station 1.1 can now be exposed to AUN on PiBridge C even though net 1 is not initially known to that bridge. When PiBridge C learns of net 1, it will activate the exposure for host 1.1, and traffic can then be sent to AUN Host 64.1.
+* When PiBridge C gets a Bridge reset (e.g. over the wire or its trunk), it will de-activate the exposure for 1.1. (If net 1 is then advertised afresh, as is quite likely), the exposure will be re-activated fairly quickly as a result.
+* Reply traffic from 64.1 to 1.1 needs:
+  * In the case of BeebEm, an appropriate entry pointing to Bridge 3 in the econet.cfg (or for the whole network in AUNMap).
+  * In the case of RISC OS, an AUN Map entry and appropriate port 32768 exposure on PiBridge C.
+
+# TO DO
+
+This page needs updating to deal with AUN broadcasts, and the AUN extended gateway.
