@@ -56,36 +56,32 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 
 ## Configuration
 * JSON configuration file format
-* Global parameters - JSON "general" section
-* Econet devices - JSON "econets" section
-* Virtual devices - JSON "virtuals" section
-* Trunk connections - JSON "trunks" section
+* Global parameters - JSON `general` section
+* Econet devices - JSON `econets` section
+* Virtual devices - JSON `virtuals` section
+* Trunk connections - JSON `trunks` section
   * UDP transport
-  * TCP transport
+  * TCP transport - multitrunks
   * Network address translation
 * AUN clients and exposures
-  * Clients - JSON "aun" section
-  * Exposing Econet/other devices to AUN clients - JSON "exposures" section
-  * The AUN-extended gateway
+  * Clients - JSON `aun` section
+  * Exposing Econet/other devices to AUN clients - JSON `exposures` section
+  * The AUN-extended gateway - JSON `aun-gateway` setting in `general`
 * Emulated servers
   * File server
-    * Configuration - JSON "fileserver-path" option within a "diverts" station section
+    * Configuration - JSON `fileserver-path` option within a `diverts` `station` section
     * [Built-in commands](https://github.com/cr12925/PiEconetBridge/wiki/File-server-built-in-commands)
     * [File server operations for programmatical use](https://github.com/cr12925/PiEconetBridge/wiki/File-server-operations-for-programmatical-use)
-  * Print server - JSON "printers" section within a "diverts" station section
-  * IP Gateway - JSON "ipservers" section within a "diverts" station section
-  * Teletext server - JSON "teletext-dir" option within a "diverts" station section
-  * Enabling *FAST functionality - JSON "fast-menu" option within a "diverts" station section
-* Pipe connections - JSON "pipe-path" option within a "diverts" station section
-* Pools - JSON "pools" section
-## Firewall chains & their application - JSON "firewall-chains" section
-## The *FAST server and its menu options - JSON "fast-menu" section
+  * Print server - JSON `printers` section within a `diverts` `station` section
+  * IP Gateway - JSON `ipservers` section within a `diverts` `station` section
+  * Teletext server - JSON `teletext-dir` option within a `diverts` `station` section
+  * Enabling *FAST functionality - JSON `fast-menu` option within a `diverts` `station` section
+* Pipe connections - JSON `pipe-path` option within a `diverts` `station` section
+* Pools - JSON `pools` section
+## Firewall chains & their application - JSON `firewall-chains` section
+## The *FAST server and its menu options - JSON `fast-menu` section
 ## [Technical deatil on how it works under the hood](https://github.com/cr12925/PiEconetBridge/wiki/How-it-works-under-the-hood)
 ## Debug flags
 ## System tunables
 ## [Frequently asked questions](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions)
 ## [Roadmap to v2.3](https://github.com/cr12925/PiEconetBridge/wiki/Roadmap-to-version-2.3)
-
-
-
-
