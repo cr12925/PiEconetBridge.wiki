@@ -14,8 +14,7 @@ This documentation pertains to v2.2 and subsequent releases only. Please refer t
 * [Migrating from v2.1 (and prior) configuration to v2.2 JSON](https://github.com/cr12925/PiEconetBridge/wiki/Migrating-from-v2.1-(and-prior)-configuration-to-v2.2-JSON)
 
 ## Configuration
-* JSON file format
-* Migrating from v2.1 configuration to JSON
+* JSON configuration file format
 * Global parameters
 * Econet devices
 * Trunk connections
