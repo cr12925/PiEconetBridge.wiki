@@ -10,9 +10,9 @@ Having rebooted, build the driver with the following command in the top level di
 
 # Installing the device tree blob
 
-If you have a version of the Econet HAT which is marked as version 3 or later, you can skip this section.
+If you have a version of the Econet HAT which is marked as version 3 or later which has an old version of the EEPROM contents, use the procedure for a version 2 board whose EEPROM is writable (Procedure E, below). If you do not wish to modify the EEPROM but it is still out of date, use procedure D below.
 
-## Boards marked version 1
+## Boards marked version 1 (Procedure A)
 
 These are the original circuitry and have no EEPROM on board. So it is necessary to provide a device tree file so that the kernel can locate the driver you have just installed.
 
@@ -42,7 +42,7 @@ That will build the relevant device tree file. You then need to put it in the `o
 
 There are a number of variants of these boards and each requires a different approach. Please be sure which variant you have if you are unsure. The board is unlikely to work if you pick the wrong one!
 
-### Version 2 boards without an EEPROM
+### Version 2 boards without an EEPROM (Procedure B)
 
 Make the device-tree blobs:
 
@@ -58,11 +58,45 @@ Edit your /boot/firmware/config.txt file with your favourite editor so as to inc
 
 Finally, reboot. Your kernel should load the HAT driver automatically. See the 'Checking for correct driver installation' section below.
 
-### Version 2 boards with an EEPROM which is _blank_ unfortunately cannot be written to
+### Version 2 boards with an EEPROM which is _blank_ unfortunately cannot be written to (Procedure C)
 
-### Version 2 boards with an EEPROM which is _not blank_ and cannot be written to (even by enabling a solder bridge), and for those who do not wish to attempt overwriting an existing writable EEPROM
+Use the same procedure as if your Version 2 board had no EEPROM, above.
 
-### Version 2 boards with an EEPROM which is _not blank_ but _can_ be written to
+### Version 2 boards with an EEPROM which is _not blank_ and cannot be written to (even by enabling a solder bridge), and for those who do not wish to attempt overwriting an existing writable EEPROM (Procedure D)
+
+These boards have a EEPROM which the Pi can read, but it has old contents which are not compatible with the v2.2 kernel module. This is remedied by providing the kernel with an overlay ("update") to the device tree contained in the EEPROM.
+
+First make the overlays:
+
+`make eeprom-general`
+
+Then copy the v2 update overlay to `/boot/firmware/overlays` (or `/boot/overlays` on older systems):
+
+`sudo cp dts/econet-gpio-v2-overlay.dtbo /boot/firmware/overlays`
+
+Then update your `/boot/firmware/config.txt` (`/boot/config.txt` on older systems) with your favourite text editor to include the following line, and save:
+
+`dtoverlay=econet-gpio-v2-overlay`
+
+Then reboot and check the driver is loaded: see the 'Checking for correct driver installation' section below.
+
+### Version 2 boards with an EEPROM which is _not blank_ but _can_ be written to (Procedure E)
+
+The content of the EEPROMs on these HATs can be updated. Once updated, they will still be compatible with a v2.1 kernel module should you wish to downgrade for some reason later. 
+
+If you have one of these boards, but you just don't want to try updating its EEPROM, use the procedure above for an EEPROM which is not blank but cannot be written to.
+
+The upgrade procedure is as follows.
+
+First, you need to enable writing to the EEPROM.
+
+* Board revisions up to and including rev. 4c have a solder bridge on the underside labelled JP1 which will be unmade when supplied. You need to make that solder bridge in order to write to the EEPROM.
+* Board revisions 4d onwards have a DIP switch which must be set to **EAST** (ON) to enable writing to the EEPROM, and which can safely be turned off again after this procedure to avoid accidental overwriting.
+
+Next, you need to build the new overlay to go in the EEPROM:
+
+`make eep`
+`make eeprom-v2`
 
 # Checking for correct driver installation
 
