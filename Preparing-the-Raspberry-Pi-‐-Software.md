@@ -67,6 +67,12 @@ If your platform does not have libexplain (some don't), then there is no loss of
 
 `touch utilities/.noexplain`
 
+### Short cut
+
+Running the following command in the top level directory will attempt to install the necessary libraries:
+
+`make depend`
+
 
 
 
