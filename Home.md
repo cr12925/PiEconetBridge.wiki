@@ -12,8 +12,8 @@ The Pi Econet Bridge was originally conceived as a means of "bridging" AUN clien
 * Fileserver functionality optionally implements much (but not all) of the extended MDFS functionality, including virtual tape backups.
 * Allows firewalling of undesirable traffic
 * Allows control over the Bridge's functionality using the *FAST utility (part of the MDFS library suit) including:
-* * Changing file server parameters such as filename length, *INFO functionality and others
-* * Shutting down the bridge computer itself
+  * Changing file server parameters such as filename length, *INFO functionality and others
+  * Shutting down the bridge computer itself
 * Allow access to SSH, cleartext TCP and Serial connections using the *FAST utility, including viewdata mode (providing you have the *FASTV variant of the utility) to allow access from BBCs to remote Viewdata systems such as Phoenix, Telstar and the like.
 * Responds to Econet FINDSERVER requests where appropriate
 * Provides an "extended AUN" gateway which allows AUN clients with appropriate client software built in (presently just BeebEm's pre-release version) to (i) locate and (ii) use the bridge as a gateway to any unknown address, thus saving configuration
