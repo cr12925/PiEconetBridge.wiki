@@ -3,7 +3,7 @@
 This documentation pertains to v2.2 and subsequent releases only. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **This is presently a placeholder whilst I learn about GitHub Wikis.**
 
 ## Installation
-* Preparing the Raspberry Pi - Software
+* [Preparing the Raspberry Pi - Software](https://github.com/cr12925/PiEconetBridge/wiki/Preparing-the-Raspberry-Pi-%E2%80%90-Software)
 * Building the software
 * Sample configurations
 * Installing hardware
