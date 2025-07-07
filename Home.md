@@ -33,6 +33,8 @@ Version 1 Econet HATs should be used only on Pi 4-class machines for timing reas
 
 Version 2 (and later) Econet HATs should work acceptably on Pi 3, Pi Zero 2 and Pi 4 class machines. Theoretically they should also be fine on original Pi Zero (i.e. not Pi Zero _2_) machines, but they may well not and are for that reason unsupported in that environment.
 
+The more RAM the better. That said I have a headless bridge running in a cloud virtual system which seems to run quite happily in 512Mb RAM.
+
 If you are not using an Econet HAT, any mainstream machine on which you can compile the software should be fine - including x86/x64 type architectures as well as ARM, including Pi 5. (There are some "headless" bridges running in cloud-provider environments, for example.). Nobody has so far tried less common hardware such as SPARC(R) or z/Series(R) so far as I know.
 
 As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) should be fine. The development bridge still runs 5.10.103 deliberately to make sure the system works on old releases; other boxes at PiBridge-Towers run a mix of 32 and 64 bit (Linux 6.x kernel) on Pi3 and Pi4 architectures, just to make sure.
