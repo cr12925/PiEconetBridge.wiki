@@ -96,6 +96,7 @@ First, you need to enable writing to the EEPROM.
 Next, you need to build the new overlay to go in the EEPROM:
 
 `make eep`
+
 `make eeprom-v2`
 
 # Checking for correct driver installation
