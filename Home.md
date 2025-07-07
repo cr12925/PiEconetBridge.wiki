@@ -39,6 +39,8 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
   * The AUN-extended gateway
 * Emulated servers
   * File server
+    * Configuration
+    * [Built-in commands](https://github.com/cr12925/PiEconetBridge/wiki/File-server-built-in-commands)
   * Print server
   * IP Gateway
   * Teletext server
