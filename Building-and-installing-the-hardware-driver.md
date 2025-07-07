@@ -103,7 +103,9 @@ Then reboot and check for correct driver installation (see below).
 
 # Checking for correct driver installation
 
-After you have completed the steps above as required, reboot your machine and log in. You can see whether the kernel driver has loaded by executing the following command:
+After you have completed the steps above as required, shut down your machine and connect the HAT to your Pi.
+
+Then boot the Pi and log in. You can see whether the kernel driver has loaded by executing the following command:
 
 `lsmod | grep econet_gpio` (note: that's an _underscore_, not a dash, even though the source files uses dashes!)
 
@@ -111,3 +113,4 @@ If the driver is loaded, you should see output such as the following:
 
 `econet_gpio           274432  0`
 
+_Note_ The kernel driver will not load unless the HAT is connected. (On a v1 board, it will load but then exit in that scenario.)
