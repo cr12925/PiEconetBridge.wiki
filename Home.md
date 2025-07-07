@@ -36,7 +36,7 @@ This documentation pertains to v2.2 and subsequent releases only. Please refer t
 ## Firewall chains & their application
 ## Debug flags
 ## System tunables
-## Frequently asked questions
+## [Frequently asked questions](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions)
 
 
 
