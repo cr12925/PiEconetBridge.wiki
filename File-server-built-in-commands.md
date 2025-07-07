@@ -8,6 +8,8 @@ Change attributes on `<filespec>` which can be wildcard
 If no `/` provided, all `attr` letters presumed to relate to owner.
 Letters after the `/` are for non-owner (public) access.
 
+Abbreviatable to `*ACC.`
+
 ### Example
 `*ACCESS myfile WR`
 Sets permissions on `myfile` to be read/write for owner, but everyone else can see it, but not open it for reading or writing. (The same access permission on a directory will stop other users changing into that directory or otherwise accessing anything below it, regardless of access permission on the files it contains.)
@@ -29,6 +31,8 @@ Log out
 
 Create new directory called `<dirname>`.
 
+Abbreviatable to `*CD.`
+
 ## `*CHOWN <filename> (<user>)`
 Take ownership of `<filename>` if you own the directory it's in or are a system user
 System users can, additionally, choose the username (`<user>`) that will own the file
@@ -40,6 +44,8 @@ This is done inside the server - does not use network time.
 ## `*DELETE <filespec>`
 Delete file specified. Note that wildcards can only be used if enabled with `*ENABLE`.
 Cannot be used to delete locked files, or directories which are not empty.
+
+Abbreviatable to `*DEL.`
 
 ## `*DIR <directory>`
 Change current working directory
@@ -96,22 +102,22 @@ The following commands only work for those logged in with System privileges (e.g
           and, if the bridge is setuid root, enables an administrator to shut 
           down the Pi.
 
-*BRIDGEVER
+## `*BRIDGEVER`
 	- Display GitHub repo version (as an error)
 
-*CREDIT <userid> <kilobytes>
+## `*CREDIT <userid> <kilobytes>`
 	- Add credit to user quota
 	- Note, quotas are not enabled by default. See *FSCONFIG +QUOTA
 
-*DEBIT <userid> <kilobytes>
+## `*DEBIT <userid> <kilobytes>`
 	- Debit from user quota
 	- Note, quotas are not enabled by default. See *FSCONFIG +QUOTA
 
-*DISABLE (<userid>) <operator>
+## `*DISABLE (<userid>) <operator>`
 	- See *ENABLE
 
-*DISCMASK <USERNAME> <ALL | NONE | xxxx>
-*DISKMASK <USERNAME> <ALL | NONE | xxxx>
+## `*DISCMASK <USERNAME> <ALL | NONE | xxxx>`
+Alternative: `*DISKMASK`
 	- Hides disc availability on the server from a particular user.
 	- The system will *never* hide the user's home disc, whatever you
 	  attempt to do with this command.
@@ -127,7 +133,7 @@ The following commands only work for those logged in with System privileges (e.g
 	  number 15 therefore), you can't hide the ones beyond number 15
           because the bitmask is only 16 bits long.
 
-*ENABLE (<userid>) <operator>
+## `*ENABLE (<userid>) <operator>`
 	
 	- Enable / Disable certain fileserver settings on a per-user
 	  basis. (*DISABLE with same parameters to undo *ENABLE.)
@@ -186,14 +192,14 @@ The following commands only work for those logged in with System privileges (e.g
     	  permanent *enable* flag is cleared, so that the user
     	  will be subject to the FS-wide default.
 
-*FLOG <station>
+## `*FLOG <station>`
 	- Force log a station off
 
-*FNLENGTH <length>
-	- Synonym of *FSFNLENGTH
-	- Now replaced by *FSCONFIG FNLENGTH
+## `*FNLENGTH <length>`
+	- Synonym of `*FSFNLENGTH`
+	- Now replaced by `*FSCONFIG FNLENGTH`
 
-*FSCONFIG (<+/->)<function>
+## `*FSCONFIG (<+/->)<function>`
 	- Sets fileserver-wide parameters as follows. Requires
 	  System privileges.
 
@@ -293,13 +299,13 @@ The following commands only work for those logged in with System privileges (e.g
 			that they cannot save files less than 16 bytes
 			long
 
-*FSDEFPERM <access>
+## `*FSDEFPERM <access>`
 	- Now replaced by *FSCONFIG FSDEFPERM
 
-*FSFNLENGTH <length>
+## `*FSFNLENGTH <length>`
 	- Now replaced by *FSCONFIG FNLENGTH
 
-*LINK <source> <destination>
+## `*LINK <source> <destination>`
 	- Create symlink in the filesystem. <destination> will be the identical
 	  file to source.
 	- Note that the system will automatically set the L attribute on the
@@ -311,13 +317,15 @@ The following commands only work for those logged in with System privileges (e.g
 	  one user opening the original file for writing and another opening a
           link for writing.
 
-*LOGOFF <station>
+See also `*UNLINK`
+
+## `*LOGOFF <station>`
 	- Synonym of *FLOG
 
-*MKLINK <source> <destination>
+## `*MKLINK <source> <destination>`
 	- Synonym of *LINK
 
-*NETCONFIG <+/-OPTION>
+## `*NETCONFIG <+/-OPTION>`
 
 	- Alias *NETCONF
 
@@ -393,7 +401,7 @@ The following commands only work for those logged in with System privileges (e.g
              DR/R          DR/R
              DWR/WR        DWR/WR
 
-*NEWUSER <username>
+## `*NEWUSER <username>`
 	- Create new user.
 	- This now DOES create a home directory $.Username on the first disc
 	- And will set its ownership up correctly
@@ -409,7 +417,7 @@ The following commands only work for those logged in with System privileges (e.g
 
 	- To delete a user, see *PRIV
 
-*PRIV <user> <priv>
+## `*PRIV <user> <priv>`
 	- Set user privilege. 
 
           Those marked '+' can be prefixed + or - to turn on/off
@@ -456,25 +464,25 @@ The following commands only work for those logged in with System privileges (e.g
 
 	+ O - Prevent user from changing boot option
 		
-*REMUSER <username>
+## `*REMUSER <username>`
 	- Removes the user specified. 
 	- What this actually does is emulate *PRIV <username> D
 	- It does NOT remove the home directory, since they can be shared
 
-*RENUSER <old username> <new username>
+## `*RENUSER <old username> <new username>`
 	- Renames the user named 'old username' to 'new username'
 	- Will not allow renaming of the logged-in user
 
-*SETHOME (<username>) <directory>
+## `*SETHOME (<username>) <directory>`
 	- Permanently set replacement home directory (effective next login)
 	- If <username> omitted, works for the calling user.
 	- Otherwise operates on the named user if they exist.
 	- <directory> can include a :DISC prefix
 
-*SETLIB (<username>) <directory>
+## `*SETLIB (<username>) <directory>`
 	- See above. System users may specify the optional username.
 
-*SETOPT <username> <option>
+## `*SETOPT <username> <option>`
 	- Set specific user's boot option. <option> is a digit.
 	- This will change the option immediately, but will only
 	  take effect at next user logon. Further, since logged
@@ -488,30 +496,35 @@ The following commands only work for those logged in with System privileges (e.g
 	  when *SETOPT is used, because the station is not
 	  notified that the option has changed.)
 
-*SETOWNER <filename> (<user>)
+## `*SETOWNER <filename> (<user>)`
 	- Alias for *CHOWN
 
-*SETPASS <username> <password>
+## `*SETPASS <username> <password>`
 	- Set password for another user
 
-(The following tape commands are only available if the FS has MDFS functionality
- enabled.)
+## `*UNLINK <link>`
+	- Removes a symlink created with *LINK
 
-*TAPEBACKUP <discname> <partition> [<drive no.>]
+# Built in Tape backup management commands
+
+These operate only if MDFS functionality is turned on (`*FSCONFIG +SJFUNC`)
+
+## `*TAPEBACKUP <discname> <partition> [<drive no.>]`
 	- Back up FS disc "discname" onto specified partition nn of the tape
 	  in either the currently selected, or specified, drive.
-.
-*TAPEDISMOUNT [<drive no.>]
+
+## `*TAPEDISMOUNT [<drive no.>]`
 	- Dismount tape in currently selected (or optionally
  	  specified) tape drive
 
-*TAPEFORMAT <tapename>
+## `*TAPEFORMAT <tapename>`
 	- Formats <tapename> so as to be empty. Will create the tape if
  	  it does not exist.
 
-*TAPEINFO - see MDFS manual. Operates on currently selected tape drive
+## `*TAPEINFO` 
+This is not actually a built in command, and is included here only for reference. See MDFS manual. Operates on currently selected virtual tape drive.
 
-*TAPEMOUNT <tapename> [<drive no.>]
+## `*TAPEMOUNT <tapename> [<drive no.>]`
 	- Mount <tapename> in currently selected (or optionally
  	  specified) tape drive
 	- Tape drives are accessible by System users only
@@ -527,7 +540,7 @@ The following commands only work for those logged in with System privileges (e.g
   	  partition number (0-13) and DISCNAME is the name of the last
 	  disc backed up to that partition.
 
-*TAPEREPEAT <interval> <time-type>
+## `*TAPEREPEAT <interval> <time-type>`
 	- Where a backup has been set with MDFS "SETBACKUP", it will
 	  normally run once and then not run again.
 	- This command makes it a regular backup instead.
@@ -549,13 +562,11 @@ The following commands only work for those logged in with System privileges (e.g
 	  a non-zero <interval> without a time-type will generate an
  	  error
 
-*TAPESELECT <drive no.>
+## `*TAPESELECT <drive no.>`
 	- Selects the drive to use if none specified, either on cmd line
 	  or when using MDFS calls
 
-*UNLINK <link>
-	- Removes a symlink created with *LINK
 
-*UNLOADTAPE
+## `*UNLOADTAPE`
 	- Synonym for *TAPEDISMOUNT, but does not take a drive number.
 	  Operates on currently selected tape drive only.
