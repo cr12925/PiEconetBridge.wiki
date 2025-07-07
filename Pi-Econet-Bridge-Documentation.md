@@ -1,8 +1,8 @@
 # Pi Econet Bridge - Contents
 
-This documentation pertains to v2.2 and subsequent releases only. Please refer to the docs/ directory inside the repository for v2.1 and earlier. This is presently a placeholder whilst I learn about GitHub Wikis.
+This documentation pertains to v2.2 and subsequent releases only. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **This is presently a placeholder whilst I learn about GitHub Wikis.**
 
-* Installing
+## Installation
   * Preparing the Raspberry Pi - Software
   * Building the software
   * Sample configurations
