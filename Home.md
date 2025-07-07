@@ -79,6 +79,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 * Pools
 ## Firewall chains & their application
 ## The *FAST server and its menu options
+## [Technical deatil on how it works under the hood](https://github.com/cr12925/PiEconetBridge/wiki/How-it-works-under-the-hood)
 ## Debug flags
 ## System tunables
 ## [Frequently asked questions](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions)
