@@ -9,7 +9,7 @@ This documentation pertains to v2.2 and subsequent releases only. Please refer t
   * [User space utilities](https://github.com/cr12925/PiEconetBridge/wiki/Building-and-installing-the-user-space-utilities)
 * Sample configurations
 * Testing
-* Econet library utilities
+* [Econet library utilities](https://github.com/cr12925/PiEconetBridge/wiki/Econet-Library-Utilities)
 * Migrating from v2.1 (and prior) configuration to v2.2 JSON
 
 ## Configuration
