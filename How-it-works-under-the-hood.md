@@ -81,15 +81,15 @@ servers to the wider world.
 
 e.g.
 
-Server 254 @ Site A Net 1 <--------> (Trunk pool GLOBAL) Bridge
-                                      ^                (Not pooled)
-Station 1 @ Site B Net 1 <------------|                   ^
-                                                          |
-Main Site (C) Net 2 <-------------------------------------|
-    |
-    |------ Server Station 254
-    |
-    |------ Client machine 1
+`Server 254 @ Site A Net 1 <--------> (Trunk pool GLOBAL) Bridge`
+                                      `^                (Not pooled)`
+`Station 1 @ Site B Net 1 <------------|                   ^`
+                                                          `|`
+`Main Site (C) Net 2 <-------------------------------------|`
+    `|`
+    `|------ Server Station 254`
+    `|`
+    `|------ Client machine 1`
 
 In the above:
 
