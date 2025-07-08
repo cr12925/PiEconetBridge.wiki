@@ -66,7 +66,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 * AUN clients and exposures
   * Clients - JSON `aun` section
   * Exposing Econet/other devices to AUN clients - JSON `exposures` section
-  * The AUN-extended gateway - JSON `aun-gateway` setting in `general`
+  * [The AUN-extended gateway - JSON `aun-gateway` setting in `general`](https://github.com/cr12925/PiEconetBridge/wiki/The-AUN%E2%80%90extended-gateway)
 * Emulated servers
   * File server
     * Configuration - JSON `fileserver-path` option within a `diverts` `station` section
