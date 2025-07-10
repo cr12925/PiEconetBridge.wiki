@@ -99,6 +99,10 @@ However, broadcasts will also be sent by the gateway as it is in use. Therefore:
 
 2. The bridge does exactly the same.
 
+## Optimization
+
+The bridge will, if it receives a AUN LAN broadcast from a known AUN client, flag the client as being subnet local (otherwise, how would such a broadcast arrive) and thus stop bothering to send it broadcasts via the gateway.
+
 ## Conclusion
 
 The above is intended (and believed) to ensure that whilst two broadcasts are sent (one on the LAN and one via the gateway), each end can reliably determine which to ignore so that only one is every processed.
