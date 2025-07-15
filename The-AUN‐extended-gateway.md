@@ -101,7 +101,7 @@ However, broadcasts will also be sent by the gateway as it is in use. Therefore:
 
 ## Optimization
 
-The bridge will, if it receives a AUN LAN broadcast from a known AUN client, flag the client as being subnet local (otherwise, how would such a broadcast arrive) and thus stop bothering to send it broadcasts via the gateway.
+The bridge will in _future_, if it receives a AUN LAN broadcast from a known AUN client, flag the client as being subnet local (otherwise, how would such a broadcast arrive) and thus stop bothering to send it broadcasts via the gateway. (This optimization has been disabled at present a it caused problems just prior to the beta release.)
 
 ## Conclusion
 
