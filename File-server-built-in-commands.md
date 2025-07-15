@@ -188,11 +188,11 @@ A system user can set the equivalent flags for an FS globally with `*FSCONFIG <+
 
 System users can also add a username before the operator to set a permanent flag on the user.  E.g.:
 
-    	  `*ENABLE BLOGGS SAVES`
+`*ENABLE BLOGGS SAVES`
 
-    	  To unset the override:
+To unset the override:
 
-    	  `*DISABLE BLOGGS SAVES`
+`*DISABLE BLOGGS SAVES`
 
 Note that the latter DOES NOT mean that the user has the setting permanently disabled, only that the permanent *enable* flag is cleared, so that the user will be subject to the FS-wide default.
 
