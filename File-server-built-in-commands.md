@@ -126,36 +126,37 @@ Abbreviatable to `*SETL.`
 
 The following commands only work for those logged in with System privileges (e.g. `SYST`)
 
-## *BRIDGEUSER <+/-><USERNAME>
-	- Set (+) or clear (-) bridge privilege for a given username
-	- Cannot be done on own username
-	- Only available to users who already have the bridge privilege
-	- The bridge privilege allows access to *FAST on a given virtual server
-	  in the bridge, which enables various special fileserver functions
-          and, if the bridge is setuid root, enables an administrator to shut 
-          down the Pi.
+## `*BRIDGEUSER <+/-><USERNAME>`
+
+Set (+) or clear (-) bridge privilege for a given username. This enables functionality such as being able to shut down the bridge machine (power off).
+
+This cannot be used on the calling user's own username and is only 
+available to those users who already have Bridge privileges.
 
 Abbreviatable to `*BRIDGEU.`
 
 ## `*BRIDGEVER`
-	- Display GitHub repo version (as an error)
+
+Display GitHub repo version (as an error)
 
 Abbreviatable to `*BRIDGEV.`
 
 ## `*CREDIT <userid> <kilobytes>`
-	- Add credit to user quota
-	- Note, quotas are not enabled by default. See *FSCONFIG +QUOTA
+Add credit to user quota. Note, quotas are not enabled by default. See `*FSCONFIG +QUOTA` .
+
+Note: this adds quota. It does not set the total quota, in distinction to the Acorn `*SETFREE` utility.
 
 Abbreviatable to `*CRE.`
 
 ## `*DEBIT <userid> <kilobytes>`
-	- Debit from user quota
-	- Note, quotas are not enabled by default. See *FSCONFIG +QUOTA
+Debit from user quota. Note, quotas are not enabled by default. See `*FSCONFIG +QUOTA` .
+
+Note: this deducts a figure from the available quota rather than setting a new total free allowance.
 
 Abbreviatable to `*DEB.`
 
 ## `*DISABLE (<userid>) <operator>`
-	- See *ENABLE
+See `*ENABLE`
 
 Abbreviatable to `*DISA.`
 
@@ -220,101 +221,68 @@ Sets fileserver-wide parameters as follows. Requires System privileges.
 
 There are several `<function>`s:
 
-		FNLENGTH <length> - maximum filename length
-			e.g.	*FSCONFIG FNLENGTH 30
-			No +/- may be supplied
+### `ACORNDIR`
 
-		FSDEFPERM <access> - default file/directory
-			permissions. If <access> starts with "D"
-			then default directory permissions are
-			set:
+Turns on the re-writing of permissions on directories so as to appear in the way an Acorn L3 fileserver would, at least when they are permissions an Acorn server would /have/ on a directory (namely, only `DW[L]R/R`). By default, the FS will show all permissions it actually has - e.g.
+
+`DIRNAME		DWR/R`
 			
-			e.g.	*FSCONFIG FSDEFPERM WR/R
-				*FSCONFIG FSDEFPERM DR/R
+When this option is set, where the directory permissions are `WR/R` (optionally with `L`) the FS will report permissions as an L3 would, which is `D/`. Since on the HPB FS permissions can be set on directories (where L3 does not permit that) and the HPB will enforce the altered permissions, if directory permissions are /other than/ `WR/R` (optionally with `L`), the HPB FS will display what has actually been set in preference to `D/` or `DL/`. Thus if the permissions on a directory are in fact	(say) `R/R` rather than `WR/R`, the FS will produce
+				
+`DIRNAME		DR/R`
 
-			No +/- may be supplied
+### `ACORNHOME`
 
-			- Please Note! This all works fine on 8 bit 
-			  clients. However, RISC OS's GUI and Task 
-			  Window both use the FS "Set Object Info"
-	  		  call which, from the GUI, implies WR/R on 
-			  all directories it seems. So this command 
-			  will NOT do what is expected on RISC OS. This 
-	  		  cannot be helped, it seems!
+If set, users will own files below and within their home directory and nowhere else. (In its default configuration, with `ACORNHOME` **off**, the FS will allow the setting of ownership on individual files and directories irrespective of their location.)
+
+### `COLONMAP`
+
+If set, will use `:` instead of `.` as the separator between a filename and the `inf` extension where `.inf` files are being used to store file attributes such as load, exec, ownership, home directory flags etc.. This enables the continued use of `inf` files	where filenames in the filestore contain a `.` in the Unix-environment, which is translated to `/` in Acorn. Without this set, the effect is that all the `.inf` files become visible to acorn clients as `xxx/inf`.
+
+### `DELETE`
+
+Overrides *ENABLE for all users end allows them	to use wildcards with `*DELETE`.
+
+### `FNLENGTH <length>`
+Set maximum filename length. This operates immediately including for all logged on users to the FS upon which it is used. No `+` or `-` is to be supplied on the command line.
+
+e.g.	`*FSCONFIG FNLENGTH 30`
+			
+Note: if files are saved with length N and the maximum length is subsequently shortened, those files will cease to be visible. They will remain on the storage area, and will become visible again when the filename length is increased appropriately. This /does not/ delete extant files with names longer than the maximum length.
+
+### `FSDEFPERM <access>`
+
+Set default file/directory permissions. If `<access>` starts with "D" then default directory permissions are set. No `+`/`-` may be supplied. For example:
+			
+`*FSCONFIG FSDEFPERM WR/R`
+
+`*FSCONFIG FSDEFPERM DR/R`
+
+**Warning** Please Note! This all works fine on 8 bit clients. However, RISC OS's GUI and Task Window both use the FS "Set Object Info" call which, from the GUI, implies WR/R on all directories it seems. So this command will **NOT** do what is expected on RISC OS. This 	  cannot be helped, it seems!
 		
-		ACORNHOME - If set, users will own files below and within
-			their home directory and nowhere else. (In its
-			default configuration, with ACORNHOME *off*,
-			the FS will allow the setting of ownership on
-			individual files and directories irrespective
-			of their location.)
+### `LIBRARY`
 
-		COLONMAP - If set, will use ':' instead of '.' as the
-		 	separator between a filename and the 'inf'
-			extension where .inf files are being used to
-			store file attributes such as load, exec, 
-			ownership, home directory flags etc.
-			This enables the continued use of inf files
-			where filenames in the filestore contain
-			a '.' in the Unix-environment, which is 
-			translated to '/' in Acorn. Without this
-			set, the effect is that all the .inf files
-			become visible to acorn clients as "xxx/inf".
+Overrides *ENABLE LIBRARY for all users and means that their library will be searched not just for `*RUN` (and equivalents) but also `LOAD`/`OPENIN`.
 
-		MDFS - Turns on MDFS functionality - such as extra
-			FS Operations and commands, and the availability
-			of a read-only MDFS-format password file.
+### `MDFS`
 
-		MDFSINFO - Turns on MDFS extra data provided in
-			response to *INFO.
+Turns on MDFS functionality - such as extra FS Operations and commands, and the availability of a read-only MDFS-format password file at `%PASSWORDS`. (The HPB FS's own password file is at `%PIPASSWD`.)
 
-		ACORNDIR - Turns on the re-writing of permissions
-			on directories so as to appear in the way an
-			Acorn L3 fileserver would. By default, the FS
-			will show all permissions it actually has - 
-			e.g.
-				DIRNAME		DWR/R
-			When this option is set, the FS will report
-			permissions as an L3 would, which, given
-			all directories have WR/R permissions in Acorn's world,
-			would be
-				DIRNAME		D/
-			However, even with this set, if the permissions
-			are other than WR/R, PiFS in human readable
-			returns will show the actual permissions. Thus
-			if the permissions on a directory are in fact
-			(say) R/R rather than WR/R, the FS will
-			produce
-				DIRNAME		DR/R
+### `MDFSINFO`
 
-		PIFSPERMS - reserved for future use. The PiFS presently
-			has its own interpretation of the access byte
-			which differs from L3/L4. There are macros to
-			help the code work out whether to do it's usual
-			interpretation or do what L3/L4 do. However, they have not
-			yet been fully tested, nor deployed everwhere they are
-			needed in the FS. Use this at your peril - the
-			results will be unpredictable.	
+Turns on MDFS extra data provided in response to `*INFO`.
 
-		QUOTAS - Enable or disable user quotas. System users are never
-			 subject to a quota. Note, once you enable quotas, 
-			 it may be that many of your users have no quota and
-			 thus cannot write any files. *CREDIT and *SETFREE
-			 (an Acorn utility) will work before quotas are 
-			 enabled. You are advised to set quotas on all 
-			 appropriate users *before* using this option to 
-			 turn quota enforcement on.
+### `PIFSPERMS`
 
-		DELETE - overrides *ENABLE for all users end allows them
-			to use wildcards with *DELETE
+Reserved for future use. The PiFS presently has its own interpretation of the access byte which differs from L3/L4. There are macros to	help the code work out whether to do it's usual interpretation or do what L3/L4 do. However, they have not yet been fully tested, nor deployed everywhere they are needed in the FS. Use this at your peril - the results will be unpredictable.	
 
-		LIBRARY - overrides *ENABLE LIBRARY for all users and means
-			that their library will be searched not just for
-			*RUN but also LOAD/OPENIN
+### `QUOTAS`
 
-		SAVE	- overrides *ENABLE for all users and means
-			that they cannot save files less than 16 bytes
-			long
+Enable or disable user quotas. System users are never subject to a quota (contrary to L3 behaviour where `*SETFREE` is still required even for `SYST`). Note, once you enable quotas, it may be that many of your users have no quota and thus cannot write any files. `*CREDIT` and `*SETFREE` (an Acorn utility) will work before quotas are enabled. You are advised to set quotas on all appropriate users *before* using this option to turn quota enforcement on.
+
+### `SAVE`
+
+Overrides `*ENABLE` for all users and means that they cannot save files less than 16 bytes long.
 
 ## `*FSDEFPERM <access>`
 	- Now replaced by *FSCONFIG FSDEFPERM
