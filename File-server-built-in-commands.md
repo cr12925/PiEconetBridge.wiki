@@ -58,6 +58,18 @@ Change current working directory
 
 Abbreviatable to `*DI.`
 
+## `*DISABLE <function>`
+
+See system privileged documentation. This command achieves the same ends but for the current user only. No `<userid>` may be supplied by a non-privleged user.
+
+Abbreviatable to `*DIS.`
+
+## `*ENABLE <function>`
+
+See system privileged documentation. This command achieves the same ends but for the current user only. No `<userid>` may be supplied by a non-privleged user.
+
+Abbreviatable to `*EN.`
+
 ## `*I AM <username> (<password>)`
 Log in, specifying password if required. 
 NFS and ANFS will allow the use of `:` instead of a password, and will accept the password on (concealed) input before passing it to the server, but that is all done locally to the client station and not in the file server.
