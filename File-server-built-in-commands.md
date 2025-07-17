@@ -297,169 +297,83 @@ Enable or disable user quotas. System users are never subject to a quota (contra
 Overrides `*ENABLE` for all users and means that they cannot save files less than 16 bytes long.
 
 ## `*FSDEFPERM <access>`
-	- Now replaced by *FSCONFIG FSDEFPERM
+
+Now replaced by `*FSCONFIG FSDEFPERM`
 
 ## `*FSFNLENGTH <length>`
-	- Now replaced by *FSCONFIG FNLENGTH
+
+Now replaced by `*FSCONFIG FNLENGTH`
 
 ## `*LINK <source> <destination>`
-	- Create symlink in the filesystem. <destination> will be the identical
-	  file to source.
-	- Note that the system will automatically set the L attribute on the
-	  original file to remind you not to delete it, but it will show on all
-          the linked copies too. Take care - if you remove the underlying file, 
-          you will likely get a Seg fault when accessing any of the links.
-	- This is all rather experimental.
-	- Also, the file interlocks (which are implemented!) will not notice
-	  one user opening the original file for writing and another opening a
-          link for writing.
+
+Create symlink in the filesystem. <destination> will be the identical file to source from the perspective of Acorn systems.
+
+**Note** that the system will automatically set the L attribute on the original file to remind you not to delete it, but it will show on all          the linked copies too. Take care - if you remove the underlying file, you will likely get a Seg fault when accessing any of the links.
+
+_This is all rather experimental._
+
+Also, the file interlocks (which are implemented!) will not notice one user opening the original file for writing and another opening a linked copy for writing.
 
 See also `*UNLINK`
 
 ## `*LOGOFF <station>`
-	- Synonym of *FLOG
+
+Forcibly logs off the user active on `<station>`.
 
 ## `*MKLINK <source> <destination>`
-	- Synonym of *LINK
+
+Synonym of `*LINK`
 
 ## `*NETCONFIG <+/-OPTION>`
 
-	- Alias *NETCONF
+Alias: `*NETCONF`
 
-	- Now deprecated in favour of the *FSCONFIG equivalents.
+Now deprecated in favour of the `*FSCONFIG` equivalents.
 	
-	- Will accordingly be removed in a future version.
+Will accordingly be removed in a future version.
 
-	- Turns FS options on/off. These persist across restarts.
+Turns FS options on/off. These persist across restarts.
 
-	- The list is:
+The list is: `+`/`-` `ACORNHOME`, `MDFS`, `COLONMAP`, `MDFSINFO`, `ACORNDIR`. See `*FSCONFIG` in relation to each.
 	
-	*NETCONFIG +ACORNHOME / *NETCONF -ACORNHOME 
-
-            Turns Acorn home directory semantics on/off When on, a user will 
-            be treated as owning everything in and below their home directory 
-            and everything below it regardless of how ownership is actually 
-            set in the permissions.
-
-        *NETCONFIG +MDFS / *NETCONF -MDFS 
-
-            Turns SJ MDFS functionality on off.  (Previously this was global 
-            across all fileservers running on a particular bridge.)
-	
-        *NETCONFIG +COLONMAP / *NETCONF -COLONMAP 
-
-            Maps '/' in Acorn filenames to '.' in Unix instead of the default 
-            ':'. Inf files (which are used in place of xattrs if they are 
-            unavailable) will be :inf instead of .inf . If enabling COLONMAP, 
-            it will be necessary to rename any .inf files which already exist. 
-            It is better to enable this persistent option before any files are 
-            created.
-
-            One way of doing that is this:
-
-            cd <path to fileserver root directory> find . -type f -name \*.inf -exec <path to repo/utilities/dot_to_colon {} \;
-
-        *NETCONFIG +BIGHANDLES / *NETCONF -BIGHANDLES 
-
-            Turns on client handles other than the 8 which only a single bit 
-            set in the byte. The default (off) is compatible with NFS3 on 
-            BBC Bs, whereas arbitrary numbered handles are not and will cause 
-            problems. Only turn this on if you have NO NFS 3 systems talking 
-            to the bridge. ADFS (on any platform) should be fine with BIGHANDLES 
-            enabled.
-
-         *NETCONFIG +MDFSINFO / *NETCONF -MDFSINFO 
-
-             Turns on longer *INFO output - essentially includes the date of 
-             last status change (there being no create date in the statbuf, 
-             in addition to modification date and time.
-
-	 *NETCONFIG +ACORNDIR / *NETCONF -ACORNDIR
-
-	     The fileserver will always treat nil permissions sent by a station
-             to set on a directory as WR/R - this appears to be stock Acorn
-	     behaviour. This NETCONF option causes the server to mask those 
-	     permissions out of permission bytes and displays sent to a station.
-
-	     Without this set, PiFS will always display & send permission data 
-	     to clients which reflects the actual permissions it has stored.
-
-	     This with this set, a directory which in fact has permissions WR/R
-  	     will be seen in directory listings as "D/" as a level 3 server
-	     would display it. If any other combination is set, the actual set
-	     value will be displayed, since PiFS allows a user to set permissions
-	     other than WR/R on directories.
-	
-	     Examples (directory actual permission on left, display on right if
-	     this option is set)
-
-	     DWR/R         D/
-	     DLWR/R        DL/
-             DR/R          DR/R
-             DWR/WR        DWR/WR
-
 ## `*NEWUSER <username>`
-	- Create new user.
-	- This now DOES create a home directory $.Username on the first disc
-	- And will set its ownership up correctly
-	- Note that you can change a user's home directory with *SETHOME
-	- but that will NOT change ownership - a user can thereby have 
-	- a home directory they do not own.
 
-	- NOTE: If you turn on the ACORNHOME option (*NETCONF +ACORNHOME)
-	- then Acorn Home directory ownership semantics will apply, and
-	- the user will be treated as owning everything below their
-	- home directory, whether the FS thinks they really own it or 
-	- not.
+Create new user.
 
-	- To delete a user, see *PRIV
+This now DOES create a home directory `$.Username` on the first disc and will set its ownership up correctly.
+
+Note that you can change a user's home directory with `*SETHOME` but that will NOT change ownership - a user can thereby have a home directory they do not own.
+
+**NOTE**: If you turn on the `ACORNHOME` option (`*FSCONFIG +ACORNHOME`) then Acorn Home directory ownership semantics will apply, and the user will be treated as owning everything below their home directory, whether the FS thinks they really own it or not.
+
+To delete a user, see `*PRIV` and `*REMUSER`.
+
+Abbreviatable to: `*NEWU.`
 
 ## `*PRIV <user> <priv>`
-	- Set user privilege. 
 
-          Those marked '+' can be prefixed + or - to turn on/off
+Set user privilege. 
 
-          Applicable privileges are: 
+`<priv>` is a letter. Those marked `+` can be prefixed `+` or `-` to turn on/off
 
-          D - Deleted - user cannot log in, password entry will be reused 
-        + L - Locked user - cannot log in (- variant returns to U)
-          N - Unlocked (normal) user, but cannot change password 
-        + S - System user (- variant returns to U)
-          U - Unlocked (normal) user 
+Values for `<priv>` are: 
+|`+` ?|`<priv>`|Meaning|
+|:---:||:---:|:---|
+||`D`|Deleted - user cannot log in, password entry will be reused|
+|`+`|`L`|Locked user - cannot log in (`-` variant returns to U)|
+||`N`|Unlocked (normal) user, but cannot change password|
+|`+`|`S`|System user (- variant returns to `U`)|
+||`U`|Unlocked (normal) user|
+||Setting user functionality|
+|`+`|`C`|"Chroot" - user's home directory will appear to them as `$`. If using this, any library or other directories the user needs to access will need to be copied or linked (see `*LINK`) into their home directory or they will not be accessible. This will only apply on their home disc.  To hide all discs except home, so that the user sees their home directory as the only thing available on the fileserver, see `*DISCMASK` above|
+||`R`|Undoes 'C' - user will see disc root directory as `$`| 
+|`+`|`H`|Hide other users in user list (`*USERS`) Can have the effect (especially with `C` above and `*DISCMASK`) of making the user appear always to be the only one using the server, with the only available space being that area with their files in it.|
+||`V`|Reveal other users in user list (`*USERS`) - the opposite of `H`|
+|`+`|`A`|Turn on ANFS name bodge. This causes the FS to spot filenames beginning `[0-9].` and insert a `:` on the start of the name. ANFS appears to strip colons in those circumstances - probably deliberately but it breaks some games designed to work on DFS or ADFS. The priv also causes the normalizer to recognize a digit after the colon as a disc number instead of a name. 
 
-       - Set user functionality 
-
-        + C - ("chroot") - user's home directory will appear to them as $ 
-              If using this, any library or other directories the user needs 
-              to see will need to be copied or linked (see *LINK) into their 
-              home directory or they will not be accessible. This will only  
-              apply on their home disc.  To hide all discs except home, 
-              so that the user sees their home directory as the only thing 
-              available on the fileserver, see *DISCMASK above 
-
-          R - ("normal Root") - undoes 'C' - user will see disc root 
-              directory as $ 
-
-        + H - Hide other users in user list (*USERS) Can have the ffect 
-              (especially with 'C' above and *DISCMASK) of making the user 
-              appear always to be the only one using the server, on the only 
-              disc with only their files on it.  
-
-          V - Reveal other users in user list (*USERS) 
-
-        + A - Turn on ANFS name bodge. This causes the FS to spot filenames 
-              beginning '[0-9].' and insert a : on the start of the name. ANFS 
-              appears to strip colons in those circumstances - probably 
-              deliberately but it breaks some games designed to work on DFS or 
-              ADFS. The priv also causes the normalizer to recognize a digit 
-              after the colon as a disc number instead of a name. 
-
-              CAUTION: risks opening unintended files if not used with 
-              Very Great Care.  
-
-          B - Turn off ANFS name bodge.
-
-	+ O - Prevent user from changing boot option
+**CAUTION**: risks opening unintended files if not used with Very Great Care.|
+||`B`|Turn off ANFS name bodge.|
+|`+`|`O`|Prevent user from changing boot option|
 		
 ## `*REMUSER <username>`
 	- Removes the user specified. 
