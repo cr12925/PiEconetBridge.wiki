@@ -11,10 +11,10 @@ A key can be one of several things:
 | Type | Format |
 | :---: | :--- |
 | String | `"keyname":"value"` |
-| Integer | `"keyname":123 |
+| Integer | `"keyname":123` |
 | Boolean | `"keyname":true` or `"keyname":false` |
-| Object | `"keyname": { (keys) } |
-| Array | `"keyname": [ ... ] |
+| Object | `"keyname": { (keys) }` |
+| Array | `"keyname": [ ... ]` |
 
 In an array, certainly for the bridge at least, all the types must be the same. For _most_ purposes in the bridge configuration, an array will be an array of _objects_, e.g.
 
