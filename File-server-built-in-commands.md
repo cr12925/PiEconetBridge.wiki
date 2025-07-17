@@ -489,6 +489,6 @@ Abbreviatable to `*TAPES.`
 
 ## `*UNLOADTAPE`
 
-Synonym for *TAPEDISMOUNT, but does not take a drive number. Operates on currently selected tape drive only.
+Synonym for `*TAPEDISMOUNT`, but does not take a drive number. Operates on currently selected tape drive only.
 
 Abbreviatable to `*UNLOA.`
