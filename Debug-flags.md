@@ -42,3 +42,6 @@ There are two command line parameters and identically named JSON keys, but for t
 * `no-bridge-announce-debug` - turns off bridge reset / update packet debugging
 * `no-keepalive-debug` - turns off bridge keepalive packet debugging
 
+# Disabling BeebEm address ping logging
+
+BeebEm's current dev version uses AUN packet type `&FF` to tell other BeebEms about local Econet addressing. These are caught by the bridge and logged as such. To disable the logging if it is not required, include `"disable-beebem-probe-log":true` in the `general` section of your JSON configuration. There is no command line equivalent.
