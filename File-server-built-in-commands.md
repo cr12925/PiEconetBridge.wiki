@@ -356,7 +356,8 @@ Set user privilege.
 
 `<priv>` is a letter. Those marked `+` can be prefixed `+` or `-` to turn on/off
 
-Values for `<priv>` are: 
+Values for `<priv>` are:
+
 |`+` ?|`<priv>`|Meaning|
 |:---:||:---:|:---|
 ||`D`|Deleted - user cannot log in, password entry will be reused|
