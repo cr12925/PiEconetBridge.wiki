@@ -365,7 +365,7 @@ Values for `<priv>` are:
 | | `D` | Deleted - user cannot log in, password entry will be reused |
 | `+` | `L` | Locked user - cannot log in (`-` variant returns to U) |
 | | `N` | Unlocked (normal) user, but cannot change password |
-| `+` | `S` | System user (- variant returns to `U`) |
+| `+` | `S` | System user (`-` variant returns to `U`) |
 | | `U` | Unlocked (normal) user |
 | | | Setting user functionality |
 | `+` | `C` | "Chroot" - user's home directory will appear to them as `$`. If using this, any library or other directories the user needs to access will need to be copied or linked (see `*LINK`) into their home directory or they will not be accessible. This will only apply on their home disc.  To hide all discs except home, so that the user sees their home directory as the only thing available on the fileserver, see `*DISCMASK` above |
