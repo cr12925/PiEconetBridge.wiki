@@ -45,7 +45,12 @@ Such a file would look like this:
   `],`
 
   `"virtuals": [`
+    `{ ... }`,
+
+    `{ ... }`,
+
     `{ ... }`
+
   `],`
 
   `"trunks": [ `
@@ -80,8 +85,12 @@ Such a file would look like this:
 As you can see:
 * The `general` section is a single object with a number of keys surrounded by `{}`, _but_
 * All the other sections are _arrays_ (surrounded by `[]`) of objects (surrounded by `{}` within the `[]`).
+* As above, it is worth noting that between each of these major sections there is a `,`, which is a necessary part of the file. But there is _no_ `,` after the last array.
+* Likewise, in the `virtuals` section there are three objects in the array. There are commas `,` _between_ them but not after the _last one_.
 
 So care is needed to get the format right.
+
+It does not matter what order you put entries in this file, with the exception of the `firewall-chains` section, where ordering is important in any given chain because the bridge will check the entries _in order_ for a match.
 
 The `{ ... }` are not real JSON - they are to indicate that the array contains objects. If you put that series of characters in a real configuration file it won't work.
 
