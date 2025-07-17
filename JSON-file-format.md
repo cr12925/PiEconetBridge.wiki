@@ -83,6 +83,18 @@ It does not matter what order you put entries in this file, with the exception o
 
 The `{ ... }` are not real JSON - they are to indicate that the array contains objects. If you put that series of characters in a real configuration file it won't work.
 
+# Comments
+
+JSON format does not include comments. However, the bridge will ignore keys it does not recognize. So if you wish to include a text comment, you can include an unrecognized key with a string value for your comment, e.g.:
+
+`"comment":"I put this here to test it"`
+
+Equally, if you have a key which you want to temporarily disable without deleting it, just put one or more underscores `_` on the front of the key name, e.g.:
+
+`"__packet-dump":"iO"`
+
+will leave your packet dump option there for you to restore, but when the bridge reads the configuration file it will not implement it because the key name will be unrecognized.
+
 # Web interface
 
 The real purpose of the JSON configuration file is to enable the development of a web configuration interface. This is underway, but has not yet been (anywhere near!) finished. So hopefully this will become simpler for the more feint-hearted in the fullness of time.
