@@ -35,17 +35,15 @@ If your JSON configuration file is not proper JSON, the bridge can't read it. Th
 
 Such a file would look like this:
 
-`{`
-
-`  "general": {`
-
-  `},`
+```json
+{
+  "general": {
+},
  
-  `"econets": [`,
-
-    `{ ... }`,
-
-  `],`,
+"econets": [`
+    { ... },
+  ],
+```
 
   `"virtuals": [`
 
