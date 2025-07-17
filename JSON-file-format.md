@@ -35,46 +35,56 @@ If your JSON configuration file is not proper JSON, the bridge can't read it. Th
 
 Such a file would look like this:
 
-`
 {
-  "general": {
+`  "general": {`
 
-  },
+  `},`
  
-  "econets": {
+  `"econets": [`
+    `{ ... }`
+  `],`
 
-  },
+  `"virtuals": [`
+    `{ ... }`
+  `],`
 
-  "virtuals": {
- 
-  },
+  `"trunks": [ `
+    `{ ... }`
+  `], `
 
-  "trunks": { 
+  `"multitrunks": [`
+    `{ ... }`
+  `],`
 
-  }, 
+  `"pools": [`
+    `{ ... }`
+  `],`
 
-  "multitrunks": {
+  `"aun": [`
+    `{ ... },`
+    `],`
 
-  }, 
+  `"exposures": [`
+    `{ ... }.`
+    `],`
 
-  "pools": {
+  `"firewall-chains": [`
+    `{ ... },`
+    `],`
 
-  },
+  `"fast-menu": [`
+    `{ ... },`
+    `]`
+`}`
 
-  "aun": [
-    { ... },
-    ],
+As you can see:
+* The `general` section is a single object with a number of keys surrounded by `{}`, _but_
+* All the other sections are _arrays_ (surrounded by `[]`) of objects (surrounded by `{}` within the `[]`).
 
-  "exposures": [
-    { ... }.
-    ],
+So care is needed to get the format right.
 
-  "firewall-chains": [
-    { ... },
-    ],
+The `{ ... }` are not real JSON - they are to indicate that the array contains objects. If you put that series of characters in a real configuration file it won't work.
 
-  "fast-menu": [
-    { ... },
-    ]
-}
-`
+# Web interface
+
+The real purpose of the JSON configuration file is to enable the development of a web configuration interface. This is underway, but has not yet been (anywhere near!) finished. So hopefully this will become simpler for the more feint-hearted in the fullness of time.
