@@ -369,12 +369,10 @@ Values for `<priv>` are:
 | | `U` | Unlocked (normal) user |
 | | | Setting user functionality |
 | `+` | `C` | "Chroot" - user's home directory will appear to them as `$`. If using this, any library or other directories the user needs to access will need to be copied or linked (see `*LINK`) into their home directory or they will not be accessible. This will only apply on their home disc.  To hide all discs except home, so that the user sees their home directory as the only thing available on the fileserver, see `*DISCMASK` above |
-| | `R` | Undoes 'C' - user will see disc root directory as `$` | 
+| | `R` | Undoes `C` - user will see disc root directory as `$` | 
 | `+` | `H` | Hide other users in user list (`*USERS`) Can have the effect (especially with `C` above and `*DISCMASK`) of making the user appear always to be the only one using the server, with the only available space being that area with their files in it. |
 | | `V` | Reveal other users in user list (`*USERS`) - the opposite of `H` |
-| `+` | `A` | Turn on ANFS name bodge. This causes the FS to spot filenames beginning `[0-9].` and insert a `:` on the start of the name. ANFS appears to strip colons in those circumstances - probably deliberately but it breaks some games designed to work on DFS or ADFS. The priv also causes the normalizer to recognize a digit after the colon as a disc number instead of a name.
-
-**CAUTION**: risks opening unintended files if not used with Very Great Care. |
+| `+` | `A` | Turn on ANFS name bodge. This causes the FS to spot filenames beginning `[0-9].` and insert a `:` on the start of the name. ANFS appears to strip colons in those circumstances - probably deliberately but it breaks some games designed to work on DFS or ADFS. The priv also causes the normalizer to recognize a digit after the colon as a disc number instead of a name. **CAUTION**: risks opening unintended files if not used with Very Great Care. |
 | | `B` | Turn off ANFS name bodge. |
 | `+` | `O` | Prevent user from changing boot option |
 		
