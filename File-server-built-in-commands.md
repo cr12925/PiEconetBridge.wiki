@@ -359,7 +359,7 @@ Set user privilege.
 Values for `<priv>` are:
 
 |`+` ?|`<priv>`|Meaning|
-|:---:||:---:|:---|
+| :---: || :---: | :--- |
 ||`D`|Deleted - user cannot log in, password entry will be reused|
 |`+`|`L`|Locked user - cannot log in (`-` variant returns to U)|
 ||`N`|Unlocked (normal) user, but cannot change password|
