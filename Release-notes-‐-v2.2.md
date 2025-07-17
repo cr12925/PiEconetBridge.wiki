@@ -43,98 +43,28 @@
 # Firewalls
 
 * Each interface and device can have an inbound and outbound firewall chain associated with it to provide granular filtering. Inbound means from the device - e.g. received on a trunk or from a pipe. Outbound is the converse. Inbound filters must be configured to filter traffic with network / station numbers as received, i.e. before any NAT or pooling. Outbound filters are the reverse - the matching is done prior to the undoing of any NAT etc.
-- Fileserver, Printserver, IP Gateway server, and FindServer
-  server have all been modularised out into separate source
-  files for ease of coding.
 
-- Bridge can now be configured to listen for local network
-  AUN/IP broadcasts on port 32768 and deal with them
-  appropriately
+# Code generally
 
-- The MDFS *ENABLE/*DISABLE functionality (which controls
-  whether the library is searched on LOAD/OPEN as well as
-  RUN, short saves, and *DELETE with wildcards) is now
-  implemented but is only operational if in MDFS mode.
-  There are three settings:
-  *ENABLE LIBRARY - which searches Library on LOAD/OPENIN
-    which is enabled by default in MDFS mode, but can be
-    disabled by a user with *DISABLE LIBRARY and re-enabled
-    with *ENABLE LIBRARY
-  *ENABLE SAVES - saving files of < 16 bytes is disabled
-    by default in MDFS mode. SYST can change that default
-    with *FSCONFIG +SAVES (and disable with -SAVES).
-    Users can enable/disable with ENABLE SAVES / DISABLE SAVES.
-  *ENABLE (i.e. without a parameter) enables wildcard
-    functionality on *DELETE. *DISABLE the converse.
-    There is a synonym for this command which is
-    *ENABLE DELETE / *DISABLE DELETE in case SYST wishes
-    to use it as described below.
-  SYST can set a permanent flags per use in respect of
-    each of the above, to override the global FS setting.
-    It is not possible to globally DISABLE in this way,
-    only to ENABLE. To do so, SYST is permitted to add
-    a username before the operational parameter, e.g.
+* Fileserver, Printserver, IP Gateway server, teletext server and FindServer server have all been modularised out into separate source files for ease of coding.
 
-    *ENABLE BLOGGS SAVES
+* Bridge can now be configured to listen for local network AUN/IP broadcasts on port 32768 and deal with them appropriately
 
-    To unset the override:
+* The MDFS `*ENABLE`/`*DISABLE` functionality (which controls whether the library is searched on `LOAD`/`OPEN` as well as `RUN`, short saves, and `*DELETE` with wildcards) is now implemented but is only operational if in MDFS mode. See the Fileserver documentation for these options.
 
-    *DISABLE BLOGGS SAVES
+* BeebEm / Other emulators AUN 'gateway' functionality implemented, allowing emulators to send traffic for any station to the bridge on a dedicated port, to save mapping every possibly AUN host via an exposure on the bridge. Also saves exposing AUN hosts and networks in the bridge if you are only using emulators and not true AUN devices like RISC OS.
 
-    Note that the latter DOES NOT mean that the user
-    has the setting permanently disabled, only that the
-    permanent *enable* flag is cleared, so that the user
-    will be subject to the FS-wide default.
+* Virtual file `%CLOCK` implemented in fileservers which allows read-only access to a file containing a list of clock rates, per Econet device, configured on the local bridge. NB: this cannot and does not work out the clock speed of a hardware clock elsewhere on the network. It will only ever report clock speeds configured on the HPB itself. If there are none, this will give `"Not found"` to a client station.
 
-- BeebEm / Other emulators AUN 'gateway' functionality
-  implemented, allowing emulators to send traffic for
-  any station to the bridge on a dedicated port, to save
-  mapping every possibly AUN host via an exposure on the
-  bridge. Also saves exposing AUN hosts and networks in
-  the bridge if you are only using emulators and not
-  true AUN devices like RISC OS.
+* Read users from FS now will not show a non-privileged user where the privileged users are logged on.
 
-- Virtual file %CLOCK implemented in fileservers which
-  allows read-only access to a file containing a list of
-  clock rates, per Econet device, configured on the
-  local bridge. NB: this cannot and does not work out
-  the clock speed of a hardware clock elsewhere on the
-  network. It will only ever report clock speeds
-  configured on the HPB itself. If there are none, this
-  will give "Not found" to a client station.
+* AUN broadcasts will now be sent to the local LAN  (but not to AUN clients on distant subnets via routers, since Acorn's systems don't do that either). Where an exposed host needs to broadcast, and its exposure is on the loopback, the bridge will construct a bespoke ethernet frame using a packet socket. This requires either setuid root or (better) cap_net_raw, the latter being what the installer will try to set. If your filesystem does not support xattrs (which is where Linux stores capabilities), then this won't work.
 
-- Read users from FS now will not show a non-privileged
-  user where the privileged users are logged on.
+* The bridge also listens for AUN broadcasts on the LAN and will process them accordingly, allocating the source of the traffic a dynamic AUN host if dynamic AUN is enabled. If you have two or more such broadcast listeners on the LAN, it is even more important that your bridge / trunk topology does not have loops in it otherwise a broadcast storm will result.
 
-- AUN broadcasts will now be sent to the local LAN
-  (but not to AUN clients on distant subnets via routers,
-  since Acorn's systems don't do that either). Where an
-  exposed host needs to broadcast, and its exposure is
-  on the loopback, the bridge will construct a bespoke
-  ethernet frame using a packet socket. This requires
-  either setuid root or (better) cap_net_raw, which the
-  installer will try to set. If your filesystem does not
-  support xattrs (which is where Linux stores capabilities),
-  then this won't work.
+* Bridge now implements a special AUN-extended gateway for emulators (though at the time of writing BeebEm's development branch is the only implementation) to avoid having to configure the emulator with all your AUN hosts / networks. Once a client uses the gateway, the bridge will send ALL AUN traffic for that client (except broadcasts) through the gateway, though it will still handle traffic it receives on ordinary exposures if it turns up. Broadcasts are sent both on the LAN and via gateways. Recipient AUN machines are expected to work out which to process, based on whether they are LAN-local to the bridge. See the AUN extended gateway documentation.
 
-- The bridge also listens for AUN broadcasts on the LAN and
-  will process them accordingly, allocating the source
-  of the traffic a dynamic AUN host if dynamic AUN is
-  enabled. (TO DO: stop it doing so in case there are
-  two or more bridges on the LAN and there are
-  broadcasts from AUN exposures on them - this is likely
-  to cause mayhem!)
-
-- Bridge now implements a special AUN-extended gateway
-  for emulators (though at the time of writing BeebEm is
-  the only implementation) to avoid having to configure
-  the emulator with all your AUN hosts / networks.
-  Once a client uses the gateway, the bridge will send ALL
-  AUN traffic for that client (except broadcasts) through
-  the gateway, though it will still handle traffic it
-  receives on ordinary exposures if it turns up.
-
-- Teletext server now implemented.
+* Teletext server now implemented.
 
 # Known problems
 
