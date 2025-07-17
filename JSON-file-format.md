@@ -1,0 +1,80 @@
+# Introduction
+
+The purpose of this page is not to reinvent the wheel and provide a detailed specification for JSON format. It is to provide enough information to allow a user to understand the Pi Econet Bridge configuration file in vv2.2 onwards, which by default is stored in `/etc/econet-gpio/econet-hpbridge.json`.
+
+# The basic format
+
+The configuration file is a single large JSON "object". A JSON object is a collection of keys, each separated by a comma `,`, all of which is surrounded by curly braces `{}`.
+
+A key can be one of several things:
+
+| Type | Format |
+| :---: | :--- |
+| String | `"keyname":"value"` |
+| Integer | `"keyname":123 |
+| Boolean | `"keyname":true` or `"keyname":false` |
+| Object | `"keyname": { (keys) } |
+| Array | `"keyname": [ ... ] |
+
+In an array, certainly for the bridge at least, all the types must be the same. For _most_ purposes in the bridge configuration, an array will be an array of _objects_, e.g.
+
+`"econets": [ { "device":"\/dev\/econet-gpio", ... }, { ... } ]`
+
+# Common pitfalls
+
+Common pitfalls when manually editing JSON include
+
+* Forgetting a comma between successive keys
+* Putting a comma after the last key in an object or array
+* Forgetting that an array of objects needs curly braces round each object
+* Forgetting the closing curly brace on an object, or the closing square bracket on an array
+
+If your JSON configuration file is not proper JSON, the bridge can't read it. The reading of the file is done by a standard library which doesn't tell the bridge much about where the problem is (though it might do in future). So care is required.
+
+# A blank `econet-hpbridge.json` file
+
+Such a file would look like this:
+
+`
+{
+  "general": {
+
+  },
+ 
+  "econets": {
+
+  },
+
+  "virtuals": {
+ 
+  },
+
+  "trunks": { 
+
+  }, 
+
+  "multitrunks": {
+
+  }, 
+
+  "pools": {
+
+  },
+
+  "aun": [
+    { ... },
+    ],
+
+  "exposures": [
+    { ... }.
+    ],
+
+  "firewall-chains": [
+    { ... },
+    ],
+
+  "fast-menu": [
+    { ... },
+    ]
+}
+`
