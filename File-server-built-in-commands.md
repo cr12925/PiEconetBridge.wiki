@@ -128,9 +128,11 @@ Select different fileserver disc.
 
 Abbreviatable to `*SDI.`
 
-## `*SETLIB <dir>`
+## `*SETLIB (<username>) <dir>`
+
 Set your library directory permanently. Effective from next login.
-Setting the directory to % removes the setting and gives you the system default library.
+Setting the directory to `%` removes the setting and gives you the system default library.
+Only system users can specify a username.
 
 Abbreviatable to `*SETL.`
 
@@ -377,108 +379,116 @@ Values for `<priv>` are:
 |`+`|`O`|Prevent user from changing boot option|
 		
 ## `*REMUSER <username>`
-	- Removes the user specified. 
-	- What this actually does is emulate *PRIV <username> D
-	- It does NOT remove the home directory, since they can be shared
+
+Removes the user specified. What this actually does is emulate `*PRIV <username> D`. It does NOT remove the home directory, since they can be shared.
+
+Abbreviatable to: `*REMU.`
 
 ## `*RENUSER <old username> <new username>`
-	- Renames the user named 'old username' to 'new username'
-	- Will not allow renaming of the logged-in user
+
+Renames the user named 'old username' to 'new username'. Will not allow renaming of the logged-in user.
+
+Abbreviatable to: `*RENU.`
 
 ## `*SETHOME (<username>) <directory>`
-	- Permanently set replacement home directory (effective next login)
-	- If <username> omitted, works for the calling user.
-	- Otherwise operates on the named user if they exist.
-	- <directory> can include a :DISC prefix
 
-## `*SETLIB (<username>) <directory>`
-	- See above. System users may specify the optional username.
+Permanently set replacement home directory (effective next login). If <username> omitted, works for the calling user. Otherwise operates on the named user if they exist. `<directory>` can include a `:DISC` prefix
 
 ## `*SETOPT <username> <option>`
-	- Set specific user's boot option. <option> is a digit.
-	- This will change the option immediately, but will only
-	  take effect at next user logon. Further, since logged
-	  on stations cache the option they were given at login,
-	  catalogue headers from a user who is logged in when
-	  this command is used will *not* change the visible
-	  "Option xx (Off/Exec/etc.)" text. However, the option
-	  will have changed. (The reason the option changes
-	  when the user does *OPT4,X is that the local machine
-	  updates its cache. It has no means of doing so
-	  when *SETOPT is used, because the station is not
-	  notified that the option has changed.)
+
+Set specific user's boot option. `<option>` is a digit. This will change the option immediately, but will only take effect at next user logon. Further, since logged on stations cache the option they were given at login, catalogue headers from a user who is logged in when this command is used will *not* change the visible "Option xx (Off/Exec/etc.)" text. However, the option will have changed. (The reason the option changes  when the user does *OPT4,X is that the local machine updates its cache. It has no means of doing so when `*SETOPT` is used, because the station is not notified that the option has changed.)
+
+Abbreviatable to `*SETOP.`
 
 ## `*SETOWNER <filename> (<user>)`
-	- Alias for *CHOWN
+
+Set the owner of `<filename>` to `<user>` (or current user if no second parameter is given).
+
+Abbreviatable to `*SETOW.`
 
 ## `*SETPASS <username> <password>`
-	- Set password for another user
+
+Set password for another user.
+
+Abbreviatable to `*SETP.`
 
 ## `*UNLINK <link>`
-	- Removes a symlink created with *LINK
+
+Removes a symlink created with `*LINK` or `*MKLINK`.
+
+Abbreviatable to `*UNLI.`
 
 # Built in Tape backup management commands
 
-These operate only if MDFS functionality is turned on (`*FSCONFIG +SJFUNC`)
+These operate only if MDFS functionality is turned on (`*FSCONFIG +SJFUNC`). The tapes are virtual (stored as `.tar` archives in the `Tapes` subdirectory beneath your fileserver storage directory.
 
 ## `*TAPEBACKUP <discname> <partition> [<drive no.>]`
-	- Back up FS disc "discname" onto specified partition nn of the tape
-	  in either the currently selected, or specified, drive.
+
+Back up FS disc `<discname>` onto specified partition `nn` of the tape in either the currently selected, or specified, drive.
+
+Abbreviatable to `*TAPEB.`
 
 ## `*TAPEDISMOUNT [<drive no.>]`
-	- Dismount tape in currently selected (or optionally
- 	  specified) tape drive
+
+Dismount tape in currently selected (or optionally specified) tape drive
+
+Abbreviatable to `*TAPED.`
 
 ## `*TAPEFORMAT <tapename>`
-	- Formats <tapename> so as to be empty. Will create the tape if
- 	  it does not exist.
+
+Formats `<tapename>` so as to be empty. Will create the tape if it does not exist.
+
+Abbreviatable to `*TAPEF.`
 
 ## `*TAPEINFO` 
+
 This is not actually a built in command, and is included here only for reference. See MDFS manual. Operates on currently selected virtual tape drive.
 
 ## `*TAPEMOUNT <tapename> [<drive no.>]`
-	- Mount <tapename> in currently selected (or optionally
- 	  specified) tape drive
-	- Tape drives are accessible by System users only
-	- They cannot even be seen by non-System users
-	- They appear in the following special directories:
-		%TAPE		Currently selected drive (see *TAPESELECT)
-		$TAPEn		Directly select Tape drive 'n'
-	- Any attemp to write to a tape directory will result in an
-	  interlock failure and the "Already open" error, which really
-	  means "Read only" in this context
-	- Each tape has up to 14 "partitions". These appear as
-	  sub-directories of %TAPEn, named nnDISCNAME - which nn is the
-  	  partition number (0-13) and DISCNAME is the name of the last
-	  disc backed up to that partition.
+
+Mount `<tapename>` in currently selected (or optionally specified) tape drive. Tape drives are visible (but read only) to all users, though the access permissions on the files within them are still applied - so that a user who did not have access to file `X` in the fileserver's usual storage will not have access to it on a tape that is mounted either.
+
+Tape drives appear in the following special directories:
+
+`%TAPE`		Currently selected drive (see `*TAPESELECT`)
+`%TAPEn`	Directly select Tape drive `n`
+
+Any attempt to write to a tape directory will result in an interlock failure and the "Already open" error, which really means "Read only" in this context.
+
+Each tape has up to 14 "partitions". These appear as sub-directories of `%TAPEn`, named `nnDISCNAME` - where `nn` is the partition number (0-13) and `DISCNAME` is the name of the last disc backed up to that partition.
+
+Abbreviatable to `*TAPEM.`
 
 ## `*TAPEREPEAT <interval> <time-type>`
-	- Where a backup has been set with MDFS "SETBACKUP", it will
-	  normally run once and then not run again.
-	- This command makes it a regular backup instead.
-	- <interval> is numeric.
-	- <time-type> is one of M or Months, D or Days, H or Hours
-	- e.g. *TAPEREPEAT 24 Hours
-	  will cause the backup to start again 24 hours later. It is the
-	  operator's responsibility to make sure the right tapename is
-	  mounted in a tape drive somewhere, because the backup system
-	  will still unmount the tape after each backup (and, if one
-	  is set, call the tape completion handelr.)
-	- To stop the repeat, use *TAPEREPEAT 0
-	- Note that since the backup scheduler re-schedules the backup
-	  when the repeat is *set*, setting it to 0 will not stop the
-	  *next* backup. You need to use the SETBACKUP utility to
-	  stop that. What this command does is stop it repeating
-	  *after the next one*.
-	- Any attempt to use <interval> = 0 with a time-type, or
-	  a non-zero <interval> without a time-type will generate an
- 	  error
+
+Where a backup has been set with MDFS `SETBACKUP`, it will normally run once and then not run again.
+
+This command makes it a regular backup instead.
+
+`<interval>` is numeric.
+
+`<time-type>` is one of M or Months, D or Days, H or Hours
+
+E.g. `*TAPEREPEAT 24 Hours` will cause the backup to start again 24 hours later. 
+
+It is the operator's responsibility to make sure the right `tapename` is mounted in a tape drive somewhere, because the backup system will still unmount the tape after each backup (and, if one is set, call the tape completion handler.)
+
+To stop the repeat, use `*TAPEREPEAT 0`
+
+Note that since the backup scheduler re-schedules the backup when the repeat is *set*, setting it to 0 will not stop the *next* backup. You need to use the `SETBACKUP` utility to stop that. What this command does is stop it repeating **after the next one**.
+
+Any attempt to use `<interval>` = 0 with a `time-type`, or a non-zero `<interval>` without a time-type will generate an error.
+
+Abbreviatable to `*TAPER.`
 
 ## `*TAPESELECT <drive no.>`
-	- Selects the drive to use if none specified, either on cmd line
-	  or when using MDFS calls
 
+Selects the drive to use if none specified, either on cmd line or when using MDFS calls.
+
+Abbreviatable to `*TAPES.`
 
 ## `*UNLOADTAPE`
-	- Synonym for *TAPEDISMOUNT, but does not take a drive number.
-	  Operates on currently selected tape drive only.
+
+Synonym for *TAPEDISMOUNT, but does not take a drive number. Operates on currently selected tape drive only.
+
+Abbreviatable to `*UNLOA.`
