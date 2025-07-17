@@ -57,16 +57,16 @@ Such a file would look like this:
     { ... }
   ],
   "aun": [
-    { ... },
+    { ... }
   ],
   "exposures": [
     { ... }
   ],
   "firewall-chains": [
-    { ... },
+    { ... }
   ],
   "fast-menu": [
-    { ... },
+    { ... }
   ]
 }
 ```
