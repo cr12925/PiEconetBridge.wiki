@@ -40,64 +40,38 @@ Such a file would look like this:
   "general": {
 },
  
-"econets": [`
+"econets": [
     { ... },
   ],
+
+"virtuals": [
+    { ... },
+    { ... },
+    { ... }
+  ],
+  "trunks": [ 
+    { ... }
+  ], 
+  "multitrunks": [
+    { ... }
+  ],
+  "pools": [
+    { ... }
+  ],
+  "aun": [
+    { ... },
+  ],
+  "exposures": [
+    { ... }
+  ],
+  "firewall-chains": [
+    { ... },
+  ],
+  "fast-menu": [
+    { ... },
+  ]
+}
 ```
-
-  `"virtuals": [`
-
-    `{ ... },`,
-
-    `{ ... },`,
-
-    `{ ... }`
-
-  `],`
-
-  `"trunks": [ `
-
-    `{ ... }`
-
-  `], `
-
-  `"multitrunks": [`
-
-    `{ ... }`
-
-  `],`
-
-  `"pools": [`
-
-    `{ ... }`
-
-  `],`
-
-  `"aun": [`
-
-    `{ ... },`
-
-    `],`
-
-  `"exposures": [`
-
-    `{ ... }.`
-
-    `],`
-
-  `"firewall-chains": [`
-
-    `{ ... },`
-
-    `],`
-
-  `"fast-menu": [`
-
-    `{ ... },`
-
-    `]`
-
-`}`
 
 As you can see:
 * The `general` section is a single object with a number of keys surrounded by `{}`, _but_
