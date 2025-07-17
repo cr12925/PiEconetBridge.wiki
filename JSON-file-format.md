@@ -38,13 +38,11 @@ Such a file would look like this:
 ```json
 {
   "general": {
-},
- 
-"econets": [
+  },
+  "econets": [
     { ... },
   ],
-
-"virtuals": [
+  "virtuals": [
     { ... },
     { ... },
     { ... }
@@ -81,7 +79,7 @@ As you can see:
 
 So care is needed to get the format right.
 
-It does not matter what order you put entries in this file, with the exception of the `firewall-chains` section, where ordering is important in any given chain because the bridge will check the entries _in order_ for a match.
+It does not matter what order you put entries in this file, with the exception of the `firewall-chains` section, where ordering is important in any given chain because the bridge will check the entries _in order_ for a match. This is also another reason for the move to JSON, because the old format configuration file could be ordering-sensitive and it was not always obvious why something did not work.
 
 The `{ ... }` are not real JSON - they are to indicate that the array contains objects. If you put that series of characters in a real configuration file it won't work.
 
