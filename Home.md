@@ -55,7 +55,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 * [Migrating from v2.X configuration to v2.2 JSON](https://github.com/cr12925/PiEconetBridge/wiki/Migrating-from-v2.X-configuration-to-v2.2-JSON)
 
 ## Configuration
-* JSON configuration file format
+* [JSON configuration file format](https://github.com/cr12925/PiEconetBridge/wiki/JSON-file-format)
 * Global parameters - JSON `general` section
 * Econet devices - JSON `econets` section
 * Virtual devices - JSON `virtuals` section
