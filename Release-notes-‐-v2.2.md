@@ -138,7 +138,9 @@
 
 # Known problems
 
-Using the "Fileserver shutdown" command, either in *FAST or through the Fileserver Operations interface will crash the bridge. There appears to be some heap corruption somewhere I have not yet tracked down.
+Using the "Fileserver shutdown" command, either in `*FAST` or through the Fileserver Operations interface will crash the bridge. There appears to be some heap corruption somewhere I have not yet tracked down.
+
+The `*FAST` server itself remains a little temperamental, specially in terms of triggering more output when required.
 
 # IMPORTANT - Migration of files for RISC OS Users
 
