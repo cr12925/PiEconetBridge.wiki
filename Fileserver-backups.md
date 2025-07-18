@@ -12,6 +12,8 @@ Next, you need to create some virtual 'tapes' onto which the server's discs can 
 
 `*TAPEFORMAT MYTAPE`
 
+Executing that command where the specified tape already exists will cause it to be "formatted" again - i.e. made blank.
+
 Virtual tapes are stored as `tar` archives in a directory called `Tapes` underneath the top level directory housing the fileserver's discs. When the virtual tapes are "mounted" they are unpacked into a directory in the same place, and symbolically linked in the host's filesystem to a directory entry called `0`, `1`, `2`, etc. representing the virtual tape _drive number_. By default the HPB FS supports up to 4 drives (`0` - `3`). There is no real limit however but a constant needs to be changed in the fileserver code to increase the maximum number, and the code recompiled.
 
 # Tape Drives
