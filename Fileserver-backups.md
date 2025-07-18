@@ -108,7 +108,7 @@ Under the hood, a tape helper script which is by default at `/etc/econet-gpio/ta
 
 That script does all the legwork for creating and unpacking `tar` archives, performing backups, and so forth. If you are brave, feel free to try modifying it if you want it to do something different.
 
-If you want to completely avoid the default tape handler, you can tell any given fileserver to use a different script (providing it takes the same input arguments!) by using the key `"fileserver-tapehandler"` in the relevant `diverts` section of the JSON configuration.
+If you want to completely avoid the default tape handler, you can tell any given fileserver to use a different script (providing it takes the same input arguments and yields the same exit codes in the same situations!) by using the key `"fileserver-tapehandler"` in the relevant `diverts` section of the JSON configuration.
 
 However, it also has a hook to allow you to add your own functionality _after the usual script has done its job_ by specifying the `"fileserver-tape-completion-handler"` key in the same section.
 
