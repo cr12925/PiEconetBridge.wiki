@@ -44,7 +44,7 @@ Or with an optional drive number:
 
 # Partitions
 
-Each tape has up to 14 virtual partitions into which a fileserver drive can be backed up. There is no facility to back up just _part_ of a fileserver drive.
+Each tape has up to 14 virtual partitions into which a single fileserver drive can be backed up. There is no facility to back up just _part_ of a fileserver drive.
 
 # Warning
 
