@@ -26,5 +26,7 @@ The parameters are grouped here by functionality, but there is no particular ord
 
 | Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
 | :---          | :---:    | :---            | :---               | ---:    | :---    |
-| aun-max-tx    | Y        | Integer         | Maximum number of AUN packet transmissions without a reply (except for Broadcasts) before it is dropped | 5 | `"aun-max-tx":5` |
-| wire-max-tx   | Y        | Integer         | Maximum number of times the bridge will attempt to transmit a packet on an Econet without success before it is dropped | 10 | `"wire-max-tx":10` |
+| `aun-interval`  | Y        | Integer (ms)    | Minimum time interval between AUN transmission attempts in milliseconds | 1000 (1s) | `"aun-interval":1000` |
+| `aun-max-tx`    | Y        | Integer         | Maximum number of AUN packet transmissions without a reply (except for Broadcasts) before it is dropped | 5 | `"aun-max-tx":5` |
+| `wire-interval` | Y | Integer (ms) | Minimum time interval between Econet transmission attempts in milliseconds | 50 | `"wire-interval":50` |
+| `wire-max-tx`   | Y        | Integer         | Maximum number of times the bridge will attempt to transmit a packet on an Econet without success before it is dropped | 10 | `"wire-max-tx":10` |
