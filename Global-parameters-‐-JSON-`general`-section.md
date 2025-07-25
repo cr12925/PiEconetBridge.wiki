@@ -1,12 +1,12 @@
 # Global parameters
 
-The bridge understands a number of global parameters which are set in a `general` object contained within the main, unnamed, JSON object in the configuration file.
+The bridge understands a number of global parameters which are set in a `general` object contained within the main, unnamed, JSON object in the configuration file. E.g.:
 
 ```
 {
   "general": {
-    "key":value,
-    ...
+    "wire-max-tx":5,
+    "leds-off":true
   },
   "ecoents": [ 
   ...
@@ -31,6 +31,7 @@ The parameters are grouped here by functionality, but there is no particular ord
 | `aun-nak-tolerance` | Y | Integer | Maximum number of NAKs received in response to an AUN DATA packet before the bridge accepts NAK as the real answer. This exists because there are some AUN implementations which do not open receive blocks prior to making a request and thus a first or second reply DATA packet sent to such systems sometimes results in NAK when it should not. This allows the bridge to ignore some number of NAKs and retransmit anyway | 2 | `"aun-nak-toleranve":2` |
 | `immediate-timeout` | Y | Integer (ms) | Maximum time the bridge will hold flag fill on an Econet after receiving an immediate query (2-way) from an Econet station without receiving a reply from a distant station. | 1000 | `"immediate-timeout":1000` |
 | `wire-interval` | Y | Integer (ms) | Minimum time interval between Econet transmission attempts in milliseconds | 50 | `"wire-interval":50` |
+| `wire-max-not-listening` | Y | Integer | Number of "not listening" results on transmission of an Econet frame (other than broadcast) which are ignored so that the bridge will re-transmit rather than abandoning the packet. This is for the same reasons as `aun-nak-tolerance` above. "Not listening" arises when the 68B54 ADLC detects line idle on conclusion of the transmission of the first frame in a sequence, meaning the receiver is either not present or is not expecting the traffic in question. | 5 | `"wire-max-not-listening":3` |
 | `wire-max-tx`   | Y        | Integer         | Maximum number of times the bridge will attempt to transmit a packet on an Econet without success before it is dropped | 10 | `"wire-max-tx":10` |
 
 ## Dynamic AUN
@@ -48,8 +49,12 @@ These settings relate to the operation of the Acorn bridge protocol over both tr
 | `bridge-loop-detect` | Y | Boolean | Enable bridge loop detection. This is experimental and does not work. Please do not attempt to turn it on. | `false` | `"bridge-loop-detect":false |
 | `bridge-query-interval` | Y | Integer | *FIND AND INSERT * | | |
 | `no-keepalive-debug` | Y | Boolean | Disable packet logging for bridge keepalive packets, which can clog up the output | `false` | `"no-keepalive-debug":true` |
+| `no-bridge-announce-debug` | Y | Boolean | Disable bridge announcements / reset debugging output, which can clog up the output | `false` | `"no-bridge-announce-debug":true` |
 | `trunk-dead-interval` | Y | Integer (secs) | Interval in seconds without receiving keepalive packets after which the trunk will consider a trunk dead and send a bridge reset packet on all trunks and Econets | 75 | "`trunk-dead-interval":75` |
 | `trunk-keepalive-interval` | Y | Integer (secs) | Minimum time between trunk keepalive packets (port `&9C`, ctrl `&D0`) which are used by the bridge to keep any UDP NAT mappings held by routers in place, and to signal that the trunk remains operational. | 30 | `"trunk-keepalive-interval":30` |
+| `trunk-loopdetect-id` | | Integer | Large unique integer used to identify a particular bridge in the loop detection system. This does not work. Do not bother setting this. | (Random) | `"trunk-loopdetect-id":1234556789` |
+| `trunk-loopdetect-disable` | | Boolean | Disables trunk loop detection. It isn't clear how this interacts with `brigde-loop-detect` because the work is not yet finished. | `true` | `"trunk-loopdetect-disable":false` |
+| `trunk-loopdetect-interval` | | Integer | Reserved for future use | 30 |  |
 | `trunk-update-qty` | Y | Integer | Number of (identical) bridge update packets to send on UDP trunks. Acorn bridges used to send several updates on an Econet. Sending more than one does little harm. | 2 | `"trunk-update-qty":2` |
 | `trunk-reset-qty` | Y | Integer | Number of bridge reset packets to transmit on a trunk. Acorn bridges used to send 2 in case one got lost. The bridge sends only 1 since although UDP is not reliable, packets are unlikely to be lost. | 1 | `"trunk-reset-qty":3` |
 | `wire-reset-qty` | Y | Integer | Number of bridge reset packets to transmit on an Econet. Acorn bridges used to send 2 in case one got lost. | 2 | `"wire-reset-qty":3` |
@@ -74,14 +79,24 @@ These settings relate to the way in which the activity LEDs on a hardware Econet
 | `led-blink-on` | Y | Boolean | LEDs blink on, rather than off, to show activity | `false` | `"led-blink-on":true` |
 | `leds-off` | Y | Boolean | Disable activity LEDs | `false` | `"leds-off":true |
 
+## Debugging parameters
+
+| Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
+| :---          | :---:    | :---            | :---               | ---:    | :---    |
+| `debug-level` | | Integer | Enable debug output (to `stderr` by default) at level 0 .. 5. The command line equivalent of this is `-z` (for level 1) up to `-zzzzz` for level 5. | 0 | `"debug-level":2 |
+| `disable-fw-debug` | Y | Boolean | Turn off all firewall accept/reject output in debug | `false` | `"disable-fw-debug":true` |
+| `kernel-extralogs` | | Boolean | Turn on extra kernel debugging to dmesg | `false` | `"kernel-extralogs":true` |
+| `malloc-debug` | Y | Boolean | Turn on extra debugging output at level 2 for calls to `malloc()` and `free()` | `false` | `"malloc-debug":true"` |
+| `normalize-debug` | Y | Boolean | Turn on (very significant) debug output which details the operation of the "normalizer" which turns Acorn filenames (including wildcards) into lists of files including the underlying filesystem filenames | `false` | `"normalize-debug":false` |
+| `packet-dump-bytes` | | Integer | Number of data bytes to dump when packets passing through the bridge are output to debug - see `packet-dump` | 0 | `"packet-dump-bytes":40` |
 
 ## Miscellaneous tuning parameters
 
 | Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
 | :---          | :---:    | :---            | :---               | ---:    | :---    |
 | `disable-7bitbodge` | Y | Boolean | Turn off the 7-bit date bodge in all fileservers within the bridge. This disables the ability to use extra bits to hold year information so as to handle a greater number of years | `"disable-7bitbodge":true` |
+| `disable-econet` | Y | Boolean | Disable hardware Econet interfaces | `"disable-econet":true` |
 | `enable-syst-fast` | Y | Boolean | Tells all fileservers to enable the "bridge" privilege on user 0, typically SYST. Only required once. | `false` | `"enable-syst-fast":true |
-| `malloc-debug` | Y | Boolean | Turn on extra debugging output at level 2 for calls to `malloc()` and `free()` | `false` | `"malloc-debug":true"` |
+| `fs-stats-port` | Y | Integer | TCP Port number for fileserver statistics output, which - on connection - lists all local fileservers inside the bridge, open files, logged in users and their CWD, URD and LIB directories. The default port number is the model number of an IBM mainframe at the author's old University; it was called Phoenix, after which the author's viewdata system is named. | 6084 | `"fs-stats-port":6084` |
 | `max-sockets` | Y | Integer | Maximum number of sockets capable of being opened by the bridge process. The default is set by the host operating system. Where many trunks or exposures are required, this may need to be increased. | Determined by local OS | `"max-sockets":8192` |
-| `normalize-debug` | Y | Boolean | Turn on (very significant) debug output which details the operation of the "normalizer" which turns Acorn filenames (including wildcards) into lists of files including the underlying filesystem filenames | `false` | `"normalize-debug":false` |
 | `stats-port` | Y | Integer | TCP Port number for bridge statistics output, which - on connection - lists known networks, virtual hosts and trunks, together with traffic statistics. The default port is named after the CPU in the author's first computer, a Dragon 32 | 6809 | `"stats-port":6809` |
