@@ -59,3 +59,41 @@ Once a station is defined, additional keys can be added in the same object which
 
 The configuration of a fileserver requires not only the directory set by `fileserver-path` to exist and be writeable by the user running the HP Bridge, it is also necessary to create at least one virtual disc directory thereunder. Such directories have a specific naming convention which is a hexadecimal digit (with letters in upper case) followed by the disc name of up to 16 characters. E.g. `0HOME`. The install routine will create a top level directory in `~/econetfs` and an initial disc. Once a fileserver starts, it will create a configuration file (`Configuration`) and blank password file (`Passwords` - not in Acorn or MDFS format, but a layout unique to the HPB FS) as need be.
 
+# Configuring a print server
+
+The `printers` key within a diverted station object is an array of printers which are available on the virtual server being defined. Each entry in the array corresponds to a single printer.
+
+## Printer objects
+
+## Example print server configuration with two printers defined
+
+```
+{
+  ...
+  "virtuals":
+  [
+    "net":2,
+    "diverts":
+    [
+      {
+        "station":1,
+        "printers":
+        [
+          {
+            "acorn-name":"MATRIX",
+            "unix-name":"matrixprinter",
+            "parallel":true,
+            "default":true
+          },
+          {
+            "acorn-name":"LASER",
+            "unix-name":"laserprinter",
+          }
+        ]
+      }
+    ]
+  ],
+  ...
+}
+```
+}
