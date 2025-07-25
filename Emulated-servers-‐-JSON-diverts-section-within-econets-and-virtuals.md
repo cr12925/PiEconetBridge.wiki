@@ -2,6 +2,8 @@
 
 This page describes how to configure virtual servers within the HP Bridge which are accessible from anywhere on the network, including from Econet stations, over trunks, via pipes and AUN clients.
 
+*In all the examples on this page, `...` just means "other JSON" and is itself not a JSON statement.*
+
 # Where to put the configuration
 
 The `econets` and `virtuals` keys within the top level of the JSON configuration for the bridge each have a permissible key `diverts`, in which virtual stations (emulated within the bridge) can be defined. These are called "diverts" because they exist within an Econet (or virtual) network whose traffic would normally be routed elsewhere, but which is "diverted" to the virtual/emulated station defined by the commands below. Thus, for example, where the bridge is connected to a real Econet and a diverted station is created with a station number on that Econet, the bridge will listen for traffic for the station so that stations on the Econet can communicate with it in just the same way as a real Acorn machine physically connected to that network.
@@ -218,3 +220,92 @@ A directory is used to hold the teletext pages for service by one or more telete
 The directory must contain sub-directories `1`, `2`, `3`, ... etc. for the channel numbers. Within each channel directory are stored files numbered `100`, `101`, etc., containing the pages, each no more than 1k long to be made available.
 
 The top level directory can - and might sensibly be - within a fileserver storage area, accessible by Econet clients, since that will enable them to edit and save teletext pages for "broadcast". The pages can also be edited or saved there by utilities or filesystem shares in the host system.
+
+For example, if your fileserver's top level directory is `/home/pi/econetfs` and disc 0 is in `/home/pi/econetfs/0FILES`, then there is no reason you cannot create a directory `/home/pi/econet/0FILES/Teletext` (or `:FILES.$.Teletext` from an Econet machine), and then create directories `1`, `2`, etc. within that `Teletext` directory, and then create your teletext frame files (1k each) inside each channel directory.
+
+For the purposes of the configuration in the JSON file, the host filesystem path to the `Teletext` directory is the one you want - e.g. `/home/pi/econet/0FILES/Teletext`.
+
+## Configuring the server in the JSON configuration file
+
+Within the station object of the station the teletext server is to run on, including the `teletext-dir` key with the pathname of your top level teletext directory. E.g.:
+
+```
+      {
+        "station":1,
+        "teletext-dir":"\/home\/pi\/econetfs\/0FILES\/Teletext",
+        ...
+      }
+```
+
+# Teletext header broadcasts
+
+The original Acorn teletext server would broadcast a header line whenever a new page/frame was broadcast "on air" - so that a client station can replicate the rolling page numbers on the top row of the display in a similar manner to the way teletext on a real television wouldh ave done.
+
+The HP Bridge's teletext server does just that. Those headers are broadcast on port `&B5`. However, they generate an annoying amount of network traffic, since they are globally broadcast. The HP Bridge's server therefore has a command to turn them off. Disabling those broadcasts doesn't impact a client's ability to request a page - all it does is stop the rolling page number display.
+
+To disable the header broadcasts, including the following key in the JSON configuration in the same place as the `teletext-dir` key:
+
+```
+      {
+        "station":1,
+        "teletext-dir":"\/home\/pi\/econetfs\/0FILES\/Teletext",
+        "teletext-header-broadcast":false,
+        ...
+      }
+```
+
+# Controlling access to the teletext server
+
+It may be that you wish to either retain the header broadcasts, but stop them going outside your own network area, or to stop users outside specific Econet networks from using your server. This is all possible with the firewall functionality. For example, including the following rule objects in the inbound ruleset for the virtual station running the teletext server will do as indicated in each of the comments:
+
+```
+  {
+   "port":179,
+   "src-net":1,
+   "accept":true,
+   "comment":"Allow teletext commands from my network"
+  },
+  {
+   "port":179,
+   "accept":false,
+   "comment":"Drop teletext commands from any where else"
+  },
+  ...
+`
+
+And these on the outbound ruleset:
+`
+  {
+    "dst-net":1,
+    "server-type":"TELETEXT",
+    "accept":true,
+    "comment":"Allow replies to TELETEXT servertype queries from my network (1 in this example)"
+  },
+  {
+    "server-type":"TELETEXT",
+    "accept":false
+    "comment":"Drop all other replies to TELETEXT servertype queries - which will stop a client finding the server by broadcast"
+  },
+  {
+   "port":181,
+   "dst-net":1,
+   "accept":true,
+   "comment":"Allow header broadcasts to my network (1), port 181 being &B5 in hex"
+  },
+  {
+   "port":181,
+   "accept":false,
+   "comment":"Drop header broadcasts to other networks"
+  },
+  ...
+`
+
+# Enabling a `*FAST` server on a virtual station
+
+All that is required is to create a *FAST menu (see elsewhere in the Wiki), and then assign that menu to a station object within a `diverts` array. The relevant key is `fast-menu`. E.g.
+
+```
+  ...
+  "fast-menu":"MYMENU",
+  ...
+```
