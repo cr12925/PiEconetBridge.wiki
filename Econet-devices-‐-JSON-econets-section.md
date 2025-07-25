@@ -18,6 +18,7 @@ These configuration items are clustered in one object `{ }` per hardware device 
   ],
   ...
 }
+```
 
 # The settings
 
