@@ -68,7 +68,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
   * Exposing Econet/other devices to AUN clients - JSON `exposures` section
   * [The AUN-extended gateway - JSON `aun-gateway` setting in `general`](https://github.com/cr12925/PiEconetBridge/wiki/The-AUN%E2%80%90extended-gateway)
 * [Emulated servers - JSON `diverts` section within `econets` and `virtuals`](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals)
-  * File server
+  * [File server](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals#configuring-a-fileserver)
     * [Configuration - JSON `fileserver-path` option within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals#configuring-a-fileserver)
     * [Built-in commands](https://github.com/cr12925/PiEconetBridge/wiki/File-server-built-in-commands)
     * [File server operations for programmatical use](https://github.com/cr12925/PiEconetBridge/wiki/File-server-operations-for-programmatical-use)
