@@ -34,3 +34,12 @@ These configuration items are clustered in one object `{ }` per hardware device 
 | `group-priority` | Integer | Priority within an interface group. Reserved for future use. | (Unset) | `"group-priority":100` |
 | `net-clock` | String | String formatted "p.nn/m.nn" for period and mark in microseconds and fractions thereof which represents the network clock pattern to configure on the interface. Not all hardware supports the production of a clock for the Econet, or if it does then it may be disabled by a hardware switch. Please consult the documentation for your hardware. The bridge supports granularity of 0.25, so (for example) 14.25 is valid, but 14.40 is not. When configured, the clock speed for an interface is available to System privileged users on local emulated fileservers by reading the special file `%CLOCK` | (Unset - No clock produced) | `"net-clock":"5.0/1.0"` |
 | `resilience` | Boolean | Whether to enable resilience mode. This is not finished yet. Do not enable this setting | `false` | `"resilience":false` |
+
+# Firewalling
+
+If you have configured a firewall chain (see elsewhere in the Wiki), you can apply a firewall to traffic coming from or going to the Econet interface as follows:
+
+| Key name | Type | Description | Default | Example |
+| :---     | :--- | :---        | :---    | :---    |
+| `fw-in` | String | Firewall chain to apply to traffic arriving _from_ the Econet _into_ the bridge | (Unset) | `"fw-in":"ECONET_IN"`|
+| `fw-out` | String | Firewall chain to apply to traffic goint _to_ the Econet _from_ the bridge | (Unset) | `"fw-out":"ECONET_OUT"`|
