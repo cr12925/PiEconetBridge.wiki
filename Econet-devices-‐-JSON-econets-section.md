@@ -2,6 +2,8 @@
 
 These settings are used to configure hardware Econet adapters attached to the bridge. At the time of writing, only one adapter can be attached - in the form of a hardware HAT. However, the configuration in JSON (and indeed in the old v2.1 configuration format) supports more than a single adapter for future expansion. Work is underway in that regard to create a set of boards which may support up to 8 adapters per host, and which should be capable of being used on platforms other than the Raspberry Pi. They are also intended to work on a Pi 5, which is presently not supported.
 
+If you have other HP Bridges, or Acorn or SJ Research bridges on your Econet, the HP Bridge will automatically "talk" bridge protocol to them and exchange network routine information.
+
 # Where to put these configuration items
 
 These configuration items are clustered in one object `{ }` per hardware device (currently only one permitted) inside the `econets` array at the top level of the JSON configuration. For example:
