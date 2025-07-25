@@ -271,10 +271,11 @@ It may be that you wish to either retain the header broadcasts, but stop them go
    "comment":"Drop teletext commands from any where else"
   },
   ...
-`
+```
 
 And these on the outbound ruleset:
-`
+
+```
   {
     "dst-net":1,
     "server-type":"TELETEXT",
@@ -298,7 +299,7 @@ And these on the outbound ruleset:
    "comment":"Drop header broadcasts to other networks"
   },
   ...
-`
+```
 
 # Enabling a `*FAST` server on a virtual station
 
