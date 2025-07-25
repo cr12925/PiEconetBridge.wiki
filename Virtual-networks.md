@@ -37,3 +37,6 @@ For example, to create virtual networks 2, 3 and 4, the following configuration 
 
 Virtual networks do nothing of utility without creating virtual servers within them, which can be done by populating the `diverts` key, as documented [here](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals).
 
+# Firewalling
+
+It is not possible to apply firewalls to a whole virtual network. They must be applied to individual station objects.
