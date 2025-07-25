@@ -84,6 +84,6 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 ## The *FAST server and its menu options - JSON `fast-menu` section
 ## [Technical detail on how it works under the hood](https://github.com/cr12925/PiEconetBridge/wiki/How-it-works-under-the-hood)
 ## [Debug flags](https://github.com/cr12925/PiEconetBridge/wiki/Debug-flags)
-## System tunables
+## [System tunables](https://github.com/cr12925/PiEconetBridge/wiki/Global-parameters-%E2%80%90-JSON-general-section)
 ## [Frequently asked questions](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions)
 ## [Roadmap to v2.3](https://github.com/cr12925/PiEconetBridge/wiki/Roadmap-to-version-2.3)
