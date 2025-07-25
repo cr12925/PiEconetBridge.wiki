@@ -51,7 +51,7 @@ A virtual / diverted station cannot exist without at `station` key which defines
 Once a station is defined, additional keys can be added in the same object which set the parameters for a fileserver. They are as follows:
 
 | Key | Type | Description | Mandatory? | Default | Example |
-| :--- | :--- | :--- | :---: | :--- | :---|
+| :--- | :--- | :--- | :---: | :--- | :--- |
 | `fileserver-path` | String | Path in the host filesystem to the top level of the fileserver's storage space (i.e. the directory in which the virtual disc directories are created). | Y | (None) | `"fileserver-path":"\/home\/pi\/econetfs" |
 | `fileserver-new-user-quota` | Integer | Number of kilobytes of free space to allocate to a new user | | 0 | `"fileserver-new-user-quota":10240` |
 | `fileserver-tapehandler` | String | Path in the host filesystem to the script to handle virtual tape operations. The operation of this script is not yet documented, but please see the default version which installs at `/etc/econet-gpio/tapes.sh`. | | `/etc/econet-gpio/tapes.sh` | `"fileserver-tapehandler":"\/etc\/econet-gpio\/mytapes.sh"` |
@@ -64,6 +64,21 @@ The configuration of a fileserver requires not only the directory set by `filese
 The `printers` key within a diverted station object is an array of printers which are available on the virtual server being defined. Each entry in the array corresponds to a single printer.
 
 ## Printer objects
+
+The following keys may be used in a print server object - that is, one of the objects contained in `{ }` within the array of objects that is the `printers` array.
+
+
+| Key | Type | Description | Mandatory? | Default | Example |
+| :--- | :--- | :--- | :---: | :--- | :--- |
+| `acorn-name` | String | Acorn printer name. Maximum 6 characters. Upper case. | Y | (None) | `"acorn-name":"MATRIX"` |
+| `default` | Boolean | Set printer as default printer if a user does not select a printer | | (None) | `"default":true` |
+| `handler` | String | Path in the host filesystem to the print handler script. If not defined, then the Print server will use the default, which is `/etc/econet-gpio/pserv.sh` | | (None) | `"handler":"\/etc\/econet-gpio\/myprinthandler.sh"` |
+| `parallel` | Boolean | Sets the printer as a parallel printer and will indicate as much when the Print server is interrogated with MDFS print server queries. | | (None) | `"parallel":true` |
+| `priority` | Integer | Printer priority when no printer is selected by a user. Doesn't do much of any consequence, but MDFS printer primitives like to have one | | (None) | `"priority":3` |
+| `serial` | Boolean | Sets the printer as a serial printer and will indicate as much when the Print server is interrogated with MDFS print server queries. | | (None) | `"serial":true` |
+| `users` | Array | Array of users entitled to use this printer. The array is an array of strings. | | (None) | `"users":[ "alice", "bob", "chris" ]` |
+| `unix-name` | String | Unix printer name, usable with the `lp` command. | Y | (None) | `"unix-name":"mymatrix"` |
+
 
 ## Example print server configuration with two printers defined
 
