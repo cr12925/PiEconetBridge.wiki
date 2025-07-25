@@ -73,7 +73,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
     * [Built-in commands](https://github.com/cr12925/PiEconetBridge/wiki/File-server-built-in-commands)
     * [File server operations for programmatical use](https://github.com/cr12925/PiEconetBridge/wiki/File-server-operations-for-programmatical-use)
   * [Print server - JSON `printers` section within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals#configuring-a-print-server)
-  * IP Gateway - JSON `ipservers` section within a `diverts` `station` section
+  * [IP Gateway - JSON `ipservers` section within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals#configuring-an-ip-gateway-server)
   * Teletext server - JSON `teletext-dir` option within a `diverts` `station` section
   * Enabling *FAST functionality - JSON `fast-menu` option within a `diverts` `station` section
 * Pipe connections - JSON `pipe-path` option within a `diverts` `station` section
