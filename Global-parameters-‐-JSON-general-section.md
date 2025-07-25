@@ -38,7 +38,7 @@ The parameters are grouped here by functionality, but there is no particular ord
 
 | Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
 | :---          | :---:    | :---            | :---               | ---:    | :---    |
-| `aun-gateway` | | String | String comprising IP address and port number separated by a colon upon which the AUN gateway will be available | (Disabled) | `"aun-gateway":"192.168.1.1:16384"` |
+| `aun-gateway` | | String | String comprising IP address and port number separated by a colon upon which the AUN gateway will be available. See [this](https://github.com/cr12925/PiEconetBridge/wiki/The-AUN%E2%80%90extended-gateway). | (Disabled) | `"aun-gateway":"192.168.1.1:16384"` |
 | `dynamic` | | Integer | Econet network number to use for allocation of station numbers for unknown AUN clients that send traffic to the bridge's AUN exposures | (Unset) | `"dynamic":2` |
 | `dynamic-autoack` | | Boolean | When true, automatically ACK the DATA packets coming from a dynamic AUN station without waiting for the remote endpoint to do so (or for it to be spoofed off an Econet on successful transmission). This helps emulators like BeebEm to avoid sending multiple retransmissions of a packet when the required ACK does not arrive very quickly, since they are effectively running (A)NFS which will retry transmission very quickly. | `false` | `"dynamic-autoack":true` |
 | `dynamic-expiry` | Y | Integer | Number of minutes without traffic to/from a dynamic AUN host before the bridge treats it as having gone away and will mark the Econet address for re-use | 10 | `"dynamic-expiry":10` |
