@@ -310,3 +310,12 @@ All that is required is to create a *FAST menu (see elsewhere in the Wiki), and 
   "fast-menu":"MYMENU",
   ...
 ```
+
+# Firewalling
+
+Individual station object can have their own firewall rules applied. The relevant keys are:
+
+| Key name | Type | Description | Default | Example |
+| :---     | :--- | :---        | :---    | :---    |
+| `fw-in` | String | Firewall chain to apply to traffic arriving _from_ the virtual station _into_ the bridge | (Unset) | `"fw-in":"FW1.254_IN"`|
+| `fw-out` | String | Firewall chain to apply to traffic goint _to_ the virtual station _from_ the bridge | (Unset) | `"fw-out":"FW1.254_OUT"`|
