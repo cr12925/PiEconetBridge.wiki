@@ -34,11 +34,19 @@ The parameters are grouped here by functionality, but there is no particular ord
 | `wire-max-not-listening` | Y | Integer | Number of "not listening" results on transmission of an Econet frame (other than broadcast) which are ignored so that the bridge will re-transmit rather than abandoning the packet. This is for the same reasons as `aun-nak-tolerance` above. "Not listening" arises when the 68B54 ADLC detects line idle on conclusion of the transmission of the first frame in a sequence, meaning the receiver is either not present or is not expecting the traffic in question. | 5 | `"wire-max-not-listening":3` |
 | `wire-max-tx`   | Y        | Integer         | Maximum number of times the bridge will attempt to transmit a packet on an Econet without success before it is dropped | 10 | `"wire-max-tx":10` |
 
-## Dynamic AUN
+## Dynamic AUN & the AUN gateway
 
 | Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
 | :---          | :---:    | :---            | :---               | ---:    | :---    |
+| `aun-gateway` | | String | String comprising IP address and port number separated by a colon upon which the AUN gateway will be available | (Disabled) | `"aun-gateway":"192.168.1.1:16384"` |
+| `dynamic` | | Integer | Econet network number to use for allocation of station numbers for unknown AUN clients that send traffic to the bridge's AUN exposures | (Unset) | `"dynamic":2` |
 | `dynamic-expiry` | Y | Integer | Number of minutes without traffic to/from a dynamic AUN host before the bridge treats it as having gone away and will mark the Econet address for re-use | 10 | `"dynamic-expiry":10` |
+
+## Bridge central (bi-directional) firewall
+
+| Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
+| :---          | :---:    | :---            | :---               | ---:    | :---    |
+| `fw` | | String | Name of firewall chain to enforce on all packets as they pass through the bridge. The chain is applied bidirectionally. | (Disabled) | `"fw":"BRIDGE_FW"` |
 
 ## Bridge protocol tuning
 
@@ -47,7 +55,7 @@ These settings relate to the operation of the Acorn bridge protocol over both tr
 | Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
 | :---          | :---:    | :---            | :---               | ---:    | :---    |
 | `bridge-loop-detect` | Y | Boolean | Enable bridge loop detection. This is experimental and does not work. Please do not attempt to turn it on. | `false` | `"bridge-loop-detect":false |
-| `bridge-query-interval` | Y | Integer | *FIND AND INSERT * | | |
+| `bridge-query-interval` | Y | Integer (ms) | Minimum time between responses to bridge WhatNet queries | 2000 | `"bridge-query-interval":2000` |
 | `no-keepalive-debug` | Y | Boolean | Disable packet logging for bridge keepalive packets, which can clog up the output | `false` | `"no-keepalive-debug":true` |
 | `no-bridge-announce-debug` | Y | Boolean | Disable bridge announcements / reset debugging output, which can clog up the output | `false` | `"no-bridge-announce-debug":true` |
 | `trunk-dead-interval` | Y | Integer (secs) | Interval in seconds without receiving keepalive packets after which the trunk will consider a trunk dead and send a bridge reset packet on all trunks and Econets | 75 | "`trunk-dead-interval":75` |
@@ -84,10 +92,12 @@ These settings relate to the way in which the activity LEDs on a hardware Econet
 | Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
 | :---          | :---:    | :---            | :---               | ---:    | :---    |
 | `debug-level` | | Integer | Enable debug output (to `stderr` by default) at level 0 .. 5. The command line equivalent of this is `-z` (for level 1) up to `-zzzzz` for level 5. | 0 | `"debug-level":2 |
+| `disable-beebem-probe-log` | | Boolean | Disable logging of BeebEm address probe packets if packet logging is on | `false` | `"disable-beebem-probe-log":true` |
 | `disable-fw-debug` | Y | Boolean | Turn off all firewall accept/reject output in debug | `false` | `"disable-fw-debug":true` |
 | `kernel-extralogs` | | Boolean | Turn on extra kernel debugging to dmesg | `false` | `"kernel-extralogs":true` |
 | `malloc-debug` | Y | Boolean | Turn on extra debugging output at level 2 for calls to `malloc()` and `free()` | `false` | `"malloc-debug":true"` |
 | `normalize-debug` | Y | Boolean | Turn on (very significant) debug output which details the operation of the "normalizer" which turns Acorn filenames (including wildcards) into lists of files including the underlying filesystem filenames | `false` | `"normalize-debug":false` |
+| `packet-dump` | | String | Sets which phases of packet transmission cause a packet dump to debug: `I` first input phase on receipt from a device, `i` second input phase (e.g. after NAT), `o` first output phase (e.g. before NAT) and `O` second output phase (e.g. after NAT). The command line equivalent is, for example `-p iO` | (empty) | `"packet-dump":"iO"` |
 | `packet-dump-bytes` | | Integer | Number of data bytes to dump when packets passing through the bridge are output to debug - see `packet-dump` | 0 | `"packet-dump-bytes":40` |
 
 ## Miscellaneous tuning parameters
