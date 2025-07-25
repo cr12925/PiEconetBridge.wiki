@@ -89,7 +89,8 @@ The following keys may be used in a print server object - that is, one of the ob
   [
     "net":2,
     "diverts":
-    [
+    {
+     [
       {
         "station":1,
         "printers":
@@ -107,8 +108,8 @@ The following keys may be used in a print server object - that is, one of the ob
         ]
       }
     ]
+   }
   ],
   ...
 }
 ```
-}
