@@ -200,3 +200,21 @@ As most services use port numbers greater than 255, it may be necessary to imple
 ```
 iptables -t nat -A PREROUTING -i tun0 -d 192.168.254.30 -p tcp --dport 24 -j DNAT --to-destination 192.168.254.30:6502
 ```
+
+# Configuring a teletext server
+
+These keys establish a teletext server on a diverted station device. An Acorn teletext server would broadcast a header packet for each page which it received on an attached teletext adapter. Stations were able to request pages; those requests would be queued (and the client told where it was in the queue), and then when the page was broadcast by the television channel, it would be captured and transmitted to the requesting Econet station. This an Econet station could view live teletext broadcasts just like a domestic television could back in the day.
+
+Note that the implementation of the server in the HP Bridge does _not_ include sub-page / sub-frame functionality.
+
+## Page numbering
+
+Teletext pages were numbered from `100` to `999` on each channel. Back in the day there were never more than 5 channels, though the teletext server in the HP Bridge copes with `1` through to `9`.
+
+## Where to store the pages
+
+A directory is used to hold the teletext pages for service by one or more teletext servers in the HP Bridge. (If you want two sets of pages, you need two separate directories; if you direct two teletext servers to the same directory, they will both serve the same set of pages.)
+
+The directory must contain sub-directories `1`, `2`, `3`, ... etc. for the channel numbers. Within each channel directory are stored files numbered `100`, `101`, etc., containing the pages, each no more than 1k long to be made available.
+
+The top level directory can - and might sensibly be - within a fileserver storage area, accessible by Econet clients, since that will enable them to edit and save teletext pages for "broadcast". The pages can also be edited or saved there by utilities or filesystem shares in the host system.
