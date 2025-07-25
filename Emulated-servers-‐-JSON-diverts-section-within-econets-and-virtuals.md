@@ -113,3 +113,90 @@ The following keys may be used in a print server object - that is, one of the ob
   ...
 }
 ```
+
+# Configuring an IP Gateway server
+
+This section explains how to configure an IP gateway on an Econet station which can be used to by a real BBC to access the Internet when it has Phil Blundell's IPROM installed.
+
+## Configuring the host operating system
+
+To access the Internet, the HP Bridge's IP servers open a socket to a Linux Tunnel interface in the host system, which must be created before the system can be used. Further, traffic for the IP addresses you assign to individual Econet terminals must be routed to your HP Bridge host machine's IP address otherwise the Econet machines will not receive traffic back from the wider Internet.
+
+Note, though, that port numbers a user inputs on the command line to the IP ROM on a real BBC are limited to 255(!), and so some destination NAT may have to be configured if you wish to access other ports on devices on the Internet, or your local network.
+
+### Planning your IP addressing
+
+You will need to decide on an IP subnet which you will use on your Econet. If you have more than one network number, you might wish to choose what used to be called a "Class B" network, such as `172.16.0.0` with a mask of `255.255.0.0` (often abbreviated to `/16` for the number of bits that are 1 in sequence in the network mask). The third octet can then be used for the Econet network number, and the final octet for the host.
+
+Alternatively, if you have only a single Econet network number, then you might use what would have been called a "Class C" network - for example `192.168.1.0` with network mask `255.255.255.0` (often abbreviated to `/24`).
+
+What you shouldn't do is use the same IP network as your host system is attached to. It is cleaner to keep things separate.
+
+From now on, we'll go with the first of those two options as an example - `172.16.n.s` where 'n' is the network number and 's' is the station number, and the netmask is `255.255.0.0`.
+
+We'll assume the IP Gateway is on station 1.253, which must not exist on any other network the bridge communicates with.
+
+### Setting up a tunnel interface in the host system
+
+First, you need a tunnel interface. The IP address you assign to the tunnel interface should match the IP address you assign to the IP Gateway within the HP Bridge configuration (as to which see below). Likewise the network mask must match. To create such an interface, use the following (example) commands. They could, for example, be included in a start up script such as `/etc/rc.local`.
+
+```
+ip tuntap add tun0 mode tun
+ip address add 172.16.1.253/16 dev tun0
+ip link set dev tun0 up
+```
+
+### Routing traffic to the host system
+
+Assuming, for example, that your bridge's host system has IP address `192.168.1.1`, it will be necessary to route traffic for the Econet's IP address block to that address. You will either need to use the IP routing commands on each other system on the network, or perhaps you have a router which will do it for you. To add such a route on a Linux system on the local IP network, you would use a command such as
+
+```
+ip route add 172.16.0.0/16 via 192.168.1.1
+```
+
+That is to ensure that traffic destined _for_ IP addresses used by Econet stations reaches the bridge where it can be routed to the tunnel interface created above.
+
+### Configuring the IP gateway on the HP Bridge
+
+To configure an IP gateway in the HP Bridge, it is necessary to add the `ipservers` key to the divert station object where you wish to create the gateway. The `ipservers` key is an array, because it is possible to create more than one IP gateway on a given diverted station - though quite why you might want to do that is not clear. Here is a configuration fragment showing the `diverts` key on a network object:
+
+```
+      {
+        "station":1,
+        "ipservers":
+        [
+          {
+            "interface":"tun0",
+            "ip":"172.16.1.253/16"
+          }
+       ]
+      }
+```
+
+The above creates an IP gateway using the `tun0` interface we created in the example, and sets its IP address accordingly.
+
+## Configuring the client stations
+
+To use the connection from a client station, the Phil Blundell's IP ROM must be installed in sideways _RAM_ in a _higher priority_ ROM socket to that containing NFS. It will then initialize on an `Ctrl-N-BREAK`. (It might not initialize without holding `N` down.)
+
+Thereafter it is necessary to give the station an IP address and a default route. Using our example configuration:
+
+```
+*IPADDR 172.16.1.1
+*ROUTE * 172.16.1.253
+```
+
+## Using the client station
+
+The IP ROM provides two commands: `*TELNET` and `*TELAPI`. Each takes an IP address and port number. The first initiates a connection using the `telnet` protocol (so, for example you could install telnetd on your host system, and then use `*TELNET 172.16.1.253` and log into it). The second creates a raw connection (i.e. without telnet control codes) and bridges that connection into the serial buffer. Thus if there is a system accessible by TCP/IP on address a.b.c.d and suitable port number (30 in the example below), and the PRESTEL ROM is installed (Commstar doesn't like the IP ROM!) then you can connect to a viewdata system with
+
+```
+*TELAPI a.b.c.d 30
+*PRESTEL
+```
+
+As most services use port numbers greater than 255, it may be necessary to implement some suitable destination NAT within your host system, for example with a command as follows (the explanation for which is beyond the scope of this documentation):
+
+```
+iptables -t nat -A PREROUTING -i tun0 -d 192.168.254.30 -p tcp --dport 24 -j DNAT --to-destination 192.168.254.30:6502
+```
