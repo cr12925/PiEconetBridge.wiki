@@ -58,7 +58,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 * [JSON configuration file format](https://github.com/cr12925/PiEconetBridge/wiki/JSON-file-format)
 * [Global parameters - JSON `general` section](https://github.com/cr12925/PiEconetBridge/wiki/Global-parameters-%E2%80%90-JSON-general-section)
 * [Econet devices - JSON `econets` section](https://github.com/cr12925/PiEconetBridge/wiki/Econet-devices-%E2%80%90-JSON-econets-section)
-* Virtual devices - JSON `virtuals` section
+* [Virtual devices - JSON `virtuals` section](https://github.com/cr12925/PiEconetBridge/wiki/Virtual-networks)
 * Trunk connections - JSON `trunks` section
   * UDP transport
   * TCP transport - multitrunks
