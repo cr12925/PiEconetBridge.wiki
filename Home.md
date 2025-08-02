@@ -31,7 +31,7 @@ With current Econet HAT designs, **the Pi 5 is not compatible**. Please do not a
 
 Version 1 Econet HATs should be used only on Pi 4-class machines for timing reasons.
 
-Version 2 (and later) Econet HATs should work acceptably on Pi 3, Pi Zero 2 and Pi 4 class machines. Theoretically they should also be fine on original Pi Zero (i.e. not Pi Zero _2_) machines, but they may well not and are for that reason unsupported in that environment.
+Version 2 (and later) Econet HATs should work acceptably on Pi 3, Pi Zero 2 and Pi 4 class machines, though you may get the odd network issue on Zero 2 or 3 that you are unlikely to see on a 4. Theoretically they should also be fine on original Pi Zero (i.e. not Pi Zero _2_) machines, but they may well not and are for that reason unsupported in that environment.
 
 The more RAM the better. That said I have a headless bridge running in a cloud virtual system which seems to run quite happily in 512Mb RAM.
 
