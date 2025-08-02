@@ -34,6 +34,7 @@ These configuration items are clustered in one object `{ }` per hardware device 
 | `group-priority` | Integer | Priority within an interface group. Reserved for future use. | (Unset) | `"group-priority":100` |
 | `net-clock` | String | String formatted "p.nn/m.nn" for period and mark in microseconds and fractions thereof which represents the network clock pattern to configure on the interface. Not all hardware supports the production of a clock for the Econet, or if it does then it may be disabled by a hardware switch. Please consult the documentation for your hardware. The bridge supports granularity of 0.25, so (for example) 14.25 is valid, but 14.40 is not. When configured, the clock speed for an interface is available to System privileged users on local emulated fileservers by reading the special file `%CLOCK` | (Unset - No clock produced) | `"net-clock":"5.0/1.0"` |
 | `resilience` | Boolean | Whether to enable resilience mode. This is not finished yet. Do not enable this setting | `false` | `"resilience":false` |
+| `two-byte-mode` | Boolean | Whether to enable two byte transfers to/from the ADLC. This is very experimental, but may improve performance on slower hardware | `false` | `"two-byte-mode":true` |
 
 # Firewalling
 
