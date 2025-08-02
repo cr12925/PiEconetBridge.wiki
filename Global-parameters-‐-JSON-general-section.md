@@ -32,7 +32,7 @@ The parameters are grouped here by functionality, but there is no particular ord
 | `immediate-timeout` | Y | Integer (ms) | Maximum time the bridge will hold flag fill on an Econet after receiving an immediate query (2-way) from an Econet station without receiving a reply from a distant station. | 1000 | `"immediate-timeout":1000` |
 | `wire-interval` | Y | Integer (ms) | Minimum time interval between Econet transmission attempts in milliseconds | 50 | `"wire-interval":50` |
 | `wire-max-not-listening` | Y | Integer | Number of "not listening" results on transmission of an Econet frame (other than broadcast) which are ignored so that the bridge will re-transmit rather than abandoning the packet. This is for the same reasons as `aun-nak-tolerance` above. "Not listening" arises when the 68B54 ADLC detects line idle on conclusion of the transmission of the first frame in a sequence, meaning the receiver is either not present or is not expecting the traffic in question. | 5 | `"wire-max-not-listening":3` |
-| `wire-max-tx`   | Y        | Integer         | Maximum number of times the bridge will attempt to transmit a packet on an Econet without success before it is dropped | 10 | `"wire-max-tx":10` |
+| `wire-max-tx`   | Y        | Integer         | Maximum number of times the bridge will attempt to transmit a packet on an Econet without success before it is dropped | 15 | `"wire-max-tx":10` |
 
 ## Dynamic AUN & the AUN gateway
 
