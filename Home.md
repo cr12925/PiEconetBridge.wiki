@@ -8,7 +8,7 @@ The Pi Econet Bridge was originally conceived as a means of "bridging" AUN clien
 
 * Provides a bridge such as that described above
 * Allows two or more Pi Econet Bridges to be 'trunked' together and exchange network information to provide a wide-area communication path.
-* Provides file, print IP gateway and teletext services to client machines, both local (Econet, AUN) and further afield over trunks
+* Provides file, print, IP gateway and teletext services to client machines, both local (Econet, AUN) and further afield over trunks
 * Fileserver functionality optionally implements much (but not all) of the extended MDFS functionality, including virtual tape backups.
 * Allows firewalling of undesirable traffic
 * Allows control over the Bridge's functionality using the *FAST utility (part of the MDFS library suit) including:
