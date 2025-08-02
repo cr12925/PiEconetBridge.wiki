@@ -3,6 +3,6 @@
 * Implement (switchable) 2-byte transfer mode for the 68B54 ADLC for the present generation of HATs
 * Remove as many memcpy()s from the kernel module as possible
 
-Beyond that, I've run out of ideas for userspace. Suggestions welcome.
+Beyond that, I've run out of ideas. Suggestions welcome.
 
 Separately, work is underway on a SPI & Raspberry Pi Pico-based hardware HAT which should enable up to 8 Econet interfaces on a single bridge.
