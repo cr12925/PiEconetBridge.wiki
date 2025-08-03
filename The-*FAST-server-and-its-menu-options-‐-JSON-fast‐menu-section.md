@@ -31,14 +31,163 @@ Each menu item object can contain the following keys.
 | `key` | String | Single character, case-insensitive, key press to activate the menu item. Mandatory. Must not be duplicated with any other item in the same menu. | (None) | `"key":"P"` |
 | `priv` | String | Privilege required of the user before the menu item will be displayed or can be used. The user must be logged into a fileserver _on the same virtual host_ for this to be confirmed. Must be either `SYST` or `BRIDGE`. **Note** if no privilege is given, then the menu option can be used by any user, even if it permits (for example) changing fileserver parameters! | (None) | `"priv":"BRIDGE"` |
 | `timeout` | Integer | Timeout before the menu re-displays after no key is pressed. | (None) | `"timeout":60` |
-| `type` | String | One of `SSH`, `DISCONNECT`, `SCRIPT`, `FSSTOPSTART`, `FSTOGGLEOPTIONS`, `FSPRINTERS`, `LOCALLOGIN`, `TCP`, `SERIAL`, `MENU`, `HOME`, `START`, `BLANKLINE` (or `BLANK`) - as to which see below. Mandatory. | (None) | `"type":"TCP"` |
+| `type` | String | One of `SSH`, `DISCONNECT`, `SCRIPT`, `FSSTOPSTART`, `FSTOGGLEOPTIONS`, `FSPRINTERS`, `LOCALLOGIN`, `TCP`, `SERIAL`, `MENU`, `HOME`, `START`, `BLANKLINE` (or `BLANK`), `HEADING` - as to all of which see below. Mandatory. | (None) | `"type":"TCP"` |
 
 ## Menu item types
 
 The various menu item types are described below, with the set of keys which can be included for each.
 
+### BLANKLINE or BLANK
+
+Leaves a blank line in the menu. Useful for presentation purposes. No other keys required.
+
+### DISCONNECT
+
+Disconnects the user from the `*FAST` server. No other keys required.
+
+### LOCALLOGIN
+
+Not presently implemented. Try using SSH to localhost instead, assuming you have an SSH server enabled.
+
+### FSPRINTERS
+
+
+
+### FSSTOPSTART
+
+### FSTOGGLEOPTIONS
+
+### HEADING
+
+Display a menu heading within the menu, separate to the title. Use the key `heading-text` to set the text. E.g. 
+
+
+```
+{
+  ... other configuration ...
+  "fast-menu": [
+    {
+       "name":"My menu",
+       "title":"My menu title", 
+       "entries": [
+         {
+           "type":"HEADING",
+           "heading-text":"File server operations"
+         }
+       ]
+    }
+  ],
+  ... other configuration ...
+}
+```
+
+### HOME
+
+Return to the menu specified with `fast-menu`. No other keys required.
+
+### MENU
+
+Change menu to that specified. For example:
+
+```
+{
+  ... other configuration ...
+  "fast-menu": [
+    {
+       "name":"My menu",
+       "title":"My menu title", 
+       "entries": [
+         {
+           "key":"M",
+           "type":"MENU",
+           "description":"Switch to my sub menu",
+           "menu":"MySubMenu"
+         }
+       ]
+    }
+  ],
+  ... other configuration ...
+}
+```
+
+### SCRIPT
+
+Run a local script using `/bin/bash` - though you must be very careful to ensure the security of the script's operation. Use the `script-path` key to define the full filename of the script. If your script name does not begin with `/` the bridge will reject the configuration.
+
+
+```
+{
+  ... other configuration ...
+  "fast-menu": [
+    {
+       "name":"My menu",
+       "title":"My menu title", 
+       "entries": [
+         {
+           "key":"S",
+           "type":"SCRIPT",
+           "description":"Run my new script",
+           "script-path":"\/home\/pi\/myscript.sh"
+         }
+       ]
+    }
+  ],
+  ... other configuration ...
+}
+```
+
+### SERIAL
+
+Connect to a local serial device - for example one connected onwards to a modem, or the console of an old computer.
+
+### SSH
+
+Connect to an SSH server over IPv4 or IPv6.
+
+### START
+
+See `HOME`.
+
+### TCP
+
+Connect to a raw TCP socket.
+
 ## Example menu
 
 # Applying a menu to a virtual server
 
-To enable the `*FAST` listener on a given virtual server, use the `fast-menu` key in the divert object. For example:
+To enable the `*FAST` listener on a given virtual server, use the `fast-menu` key in the divert object. Expanding on the example used for configuring a fileserver elsewhere in this Wiki:
+
+
+```
+{
+  "general": 
+  {
+    ...
+  },
+  "econets":
+  [
+    { 
+       "net":1,
+       ...
+       "diverts": [
+         {
+           "station":254,
+           "fileserver-path":"\/home\/pi\/econetfs",
+           "fast-menu":"FastMenu1",
+           ...
+         },
+         {
+           "station":235,
+           "printers": [ ... ],
+           ...
+         }
+      ]
+    }
+  ],
+  "virtuals": [
+     ...
+  ],
+  ...
+}
+```
