@@ -1,0 +1,5 @@
+# Introduction
+
+The Pi Econet Bridge has a firewall facility conceptually similar to, but far simpler than, the Linux `iptables` system. It allows for the creation of a firewall "chain" which is set of rules, evaluated in order, which can be configured to either _accept_ or _reject_ matching traffic, or to transfer evaluation to a "sub chain". Where a sub-chain results in a match for the packet, the firewall returns that result. Where the sub-chain does not match traffic, evaluation passes to the next rule after the reference to the sub chain and continues. Each chain can have a default result (accept or reject) which applies if evaluation reaches the end of a chain without a match.
+
+A firewall chain can be applied more than once - for example to more than one virtual station. There is also a bridge-wide firewall, applied as traffic traverses the core of the bridge. This used to be bidirectional in v2.1, but is no longer.
