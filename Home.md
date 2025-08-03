@@ -59,10 +59,10 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 * [Global parameters - JSON `general` section](https://github.com/cr12925/PiEconetBridge/wiki/Global-parameters-%E2%80%90-JSON-general-section)
 * [Econet devices - JSON `econets` section](https://github.com/cr12925/PiEconetBridge/wiki/Econet-devices-%E2%80%90-JSON-econets-section)
 * [Virtual devices - JSON `virtuals` section](https://github.com/cr12925/PiEconetBridge/wiki/Virtual-networks)
-* Trunk connections - JSON `trunks` section
-  * UDP transport
-  * TCP transport - multitrunks
-  * Network address translation
+* [Trunk connections - JSON `trunks` section](https://github.com/cr12925/PiEconetBridge/wiki/Trunk-connections-%E2%80%90-JSON-trunks-section)
+  * [UDP transport](https://github.com/cr12925/PiEconetBridge/wiki/Trunk-connections-%E2%80%90-JSON-trunks-section#configuring-a-plain-text-udp-trunk)
+  * [TCP transport - multitrunks](https://github.com/cr12925/PiEconetBridge/wiki/Trunk-connections-%E2%80%90-JSON-trunks-section#configuring-a-multitrunk---to-do)
+  * [Network address translation](https://github.com/cr12925/PiEconetBridge/wiki/Trunk-connections-%E2%80%90-JSON-trunks-section#trunk-nat)
 * AUN clients and exposures
   * Clients - JSON `aun` section
   * Exposing Econet/other devices to AUN clients - JSON `exposures` section
