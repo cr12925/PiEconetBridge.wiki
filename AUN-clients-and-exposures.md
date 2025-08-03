@@ -82,7 +82,7 @@ The keys which can be used in each such station object are as below.
 | `autoack` | Boolean | If set to true, the bridge will send an ACK in response to all AUN DATA packets received whether or not it receives one from the recipient (which is spoofed by the bridge for Econet devices). This is necessary for some emulators which wait precious little time before attempting a retransmission (caused by the retransmission by NFS or ANFS when it gets no reply), and (worse) will retransmit with a new AUN sequence number, thus creating undesirable and undetectable duplicate traffic. That is not criticism of the emulators - there is no real way to avoid such a condition. Thus the bridge can be set to automatically ACK all AUN DATA upon receipt, and will not forward ACK and NAK packets received from the distant station. It is advised to set this to `true` for emulator stations. | `"autoack":true` |
 | `station` | Integer | Station number of the AUN client within the network | `"station":1` |
 | `host` | String | IP address of station | `"host":"192.168.10.1"` |
-| `port` | Integer | Station AUN port number. If missed out, the default of 32768 will be used. | `"port":12345` |
+| `port` | Integer | Station AUN port number. If omitted, the default of 32768 will be used. | `"port":12345` |
 
 Thus to define station 10.1 on host 192.168.10.1 port 12345 can be achieved by the following configuration fragment:
 
