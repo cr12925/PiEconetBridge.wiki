@@ -24,7 +24,7 @@ To solve that problem, the bridge allows flexibility of port numbering as follow
 * Where a whole network is to be exposed, or a whole network of AUN clients is to be defined, they will be assumed to be on port 32768 unless specified otherwise. 
 * An alternative "fixed" port can be given - so that all such devices are on the specified "fixed" port instead of 32768. 
 * As a further alternative, a base port can be given and the bridge instructed to increase the port number by 1 for each station.
-  * So, if the network has base port 10000, station 1 will be on port 10001, station 2 on 10002 and so forth. Thus a whole network can be exposed on the bridge despite it having only a single IP address.
+  * So, if the network has base port 10000, station 1 will be on port 10000, station 2 on 10001 and so forth. Thus a whole network can be exposed on the bridge despite it having only a single IP address.
   * Where no base is given, the base for network _n_ will be `( 10000 + (n * 256) )` and then the station number is added.
 
 # Defining AUN stations
@@ -80,9 +80,11 @@ The keys which can be used in each such station object are as below.
 | Key | Type | Description | Example |
 | :-- | :--  | :--         | :--     |
 | `autoack` | Boolean | If set to true, the bridge will send an ACK in response to all AUN DATA packets received whether or not it receives one from the recipient (which is spoofed by the bridge for Econet devices). This is necessary for some emulators which wait precious little time before attempting a retransmission (caused by the retransmission by NFS or ANFS when it gets no reply), and (worse) will retransmit with a new AUN sequence number, thus creating undesirable and undetectable duplicate traffic. That is not criticism of the emulators - there is no real way to avoid such a condition. Thus the bridge can be set to automatically ACK all AUN DATA upon receipt, and will not forward ACK and NAK packets received from the distant station. It is advised to set this to `true` for emulator stations. | `"autoack":true` |
-| `station` | Integer | Station number of the AUN client within the network | `"station":1` |
+| `fw-in` | String | Firewall chain name to apply to traffic received from the AUN station | `"fw-in":"AUN_IN"` |
+| `fw-out` | String | Firewall chain name to apply to traffic being sent to the AUN station | `"fw-out":"AUN_OUT"` |
 | `host` | String | IP address of station | `"host":"192.168.10.1"` |
 | `port` | Integer | Station AUN port number. If omitted, the default of 32768 will be used. | `"port":12345` |
+| `station` | Integer | Station number of the AUN client within the network | `"station":1` |
 
 Thus to define station 10.1 on host 192.168.10.1 port 12345 can be achieved by the following configuration fragment:
 
@@ -111,10 +113,55 @@ Thus to define station 10.1 on host 192.168.10.1 port 12345 can be achieved by t
 In this scenario, there is no `stations` key in the AUN client object. Instead, the following keys are used to define a network of AUN clients.
 
 
-| Key | Type | Description | Example |
-| :-- | :--  | :--         | :--     |
+| Key | Type | Description | Default | Example |
+| :-- | :--  | :--         | :-- | :--     |
+| `autoack` | Boolean | Automatic ACK - see description for a single station | `false` | `"autoack":true` |
+| `base-port` | Integer | Base UDP port number for AUN clients in this network | 32768 | `"base-port":10000` |
+| `fixed-port` | Boolean | If set to true, all stations on the network use the same UDP port number | `true` | `"fixed-port":true` |
+| `fw-in` | String | Firewall chain name to apply to traffic received from the AUN stations | (None) | `"fw-in":"AUN_IN"` |
+| `fw-out` | String | Firewall chain name to apply to traffic being sent to the AUN stations | (None) | `"fw-out":"AUN_OUT"` |
+| `net-address` | String | IP network containing the AUN stations concerned. If the IP address does not have an all-zeroes host portion, the whole network will be on a single IP machine but obviously the port must not be fixed. | (None) | `"net-address":"192.168.129.0" |
+
+The following configuration fragment illustrates how to define network 129 as an AUN client network on IP network 192.168.129.0 which uses the default fixed port of 32768, with Auto ACK disabled:
 
 
+```
+{
+  ... rest of configuration ...
+  "aun": [
+    {
+      "net": 129,
+      "net-address":"192.168.129.0"
+    },
+    ... etc ...
+  ],
+  ... rest of configuration ...
+}
+```
+
+Now suppose network 130 is in fact for BeebEm stations all running on a machine with IP address 192.168.1.2, with the port numbers starting at 10001 for station 1 - and this time with Auto ACK turned on:
+
+
+
+```
+{
+  ... rest of configuration ...
+  "aun": [
+    {
+      "net": 129,
+      "net-address":"192.168.1.2",
+      "fixed-port":false,
+      "base-port":10001,
+      "autoack":true
+    },
+    ... etc ...
+  ],
+  ... rest of configuration ...
+}
+```
+ 
 # Configuring Dynamic AUN
+
+In environments where it is unlikely to be misused, it is possible to avoid defining AUN stations altogether by assigning a network number to be used to allocate to stations which are not explicitly defined. The station addresses within that network are allocated as needed, but will time out if no traffic is received from the station for a specific period (see `generals` section). The keys to define the dynamic AUN system are in `generals` and are described there.
 
 # Configuring AUN exposures
