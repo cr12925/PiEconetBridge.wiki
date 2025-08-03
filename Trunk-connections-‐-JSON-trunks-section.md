@@ -14,6 +14,35 @@ To understand why the configuration is framed the way it is, it is perhaps helpf
 
 Separately, for further address conservation in larger networks, the 'pool' system has been introduced. This essentially allows large blocks of sparsely populated address space to be address-translated into a smaller range which has one address per active station. It also permits static mappings for servers. That facility is documented separately in this wiki - please see the index.
 
+# The JSON configuration file
+
+The top level of the JSON configuration file has a key `"trunks"` which is an array of objects, each one of which defines a UDP trunk. A separate key, `"multitrunks"` is used to define multitrunks. The following is a configuration fragment:
+
+```
+{
+  ... early parts of configuration ...,
+  "trunks": [
+     {
+        ... keys for first trunk ...
+     },
+     {
+        ... keys for second trunk ...
+     }
+  ],
+  "multitrunks": [
+     {
+        ... keys for first multitrunk ...
+     },
+     {
+        ... keys for second multitrunk ...
+     }
+  ],
+  ... rest of configuration ...
+}
+```
+
+Each UDP trunk object goes in the `trunks` array; each multitrunk object goes in the `multitrunks` array.
+
 # Configuring a plain text UDP trunk
 
 These are deprecated, but the explanation is here for completeness.
@@ -21,3 +50,11 @@ These are deprecated, but the explanation is here for completeness.
 # Configuring an encrypted UDP trunk
 
 # Configuring an encrypted UDP trunk with a dynamic endpoint
+
+# Configuring a multitrunk
+
+## Multitrunk server mode
+
+## Multitrunk client mode
+
+## Example configuration for two sites connected by a multitrunk
