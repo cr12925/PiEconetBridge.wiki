@@ -166,6 +166,8 @@ So, for example, suppose station 1.200 on Client Network B is to be statically m
           "static-stn":254,
           "interface-type":"trunk",
           "interface-ref":35000
+        }
+      ]
     }
   ],
   ... rest of configuration ...
