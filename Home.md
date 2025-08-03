@@ -76,7 +76,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
   * [IP Gateway - JSON `ipservers` section within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals#configuring-an-ip-gateway-server)
   * [Teletext server - JSON `teletext-dir` option within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals#configuring-a-teletext-server)
   * [Enabling `*FAST` functionality - JSON `fast-menu` option within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals#enabling-a-fast-server-on-a-virtual-station)
-* Pipe connections - JSON `pipe-path` option within a `diverts` `station` section
+* [Pipe connections - JSON `pipe-path` option within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Pipe-connections-%E2%80%90-JSON-pipe%E2%80%90path-option-within-a-diverts-station-section)
 * Pools - JSON `pools` section
 * Sample configuration files
 ## [File server backups](https://github.com/cr12925/PiEconetBridge/wiki/Fileserver-backups)
