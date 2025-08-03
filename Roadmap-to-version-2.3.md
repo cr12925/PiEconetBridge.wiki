@@ -2,6 +2,7 @@
 * More work on trunk loop detection
 * Remove as many memcpy()s from the kernel module as possible
 * Implement the multiple-pools-per-trunk/econet facility, which has been provided for in the JSON configuration but not implemented (only the first pool is actually configured).
+* Implement pipe firewalls
 
 Beyond that, I've run out of ideas. Suggestions welcome.
 
