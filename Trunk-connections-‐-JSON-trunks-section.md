@@ -204,10 +204,104 @@ And for Site B:
 }
 ```
 
-# Configuring a multitrunk - TO DO
+# Configuring a multitrunk
 
-## Multitrunk server mode
+The configuration for each multitrunk is a JSON object within the `multitrunks` key in the top level of the JSON configuration file. It is thus possible to have more than one multitrunk port on a given bridge.
 
-## Multitrunk client mode
+The JSON keys which can be used within a multitrunk object are as follows.
 
-## Example configuration for two sites connected by a multitrunk
+| Key | Type | Description | Default | Example |
+| :-- | :-- | :-- | :-- | :-- |
+| `family` | String | `ipv4` or `ipv6` - limit the listener on `host` to a particular address family | (Both) | `"family":"ipv4"` |
+| `host` | String | Hostname or IP address on which to listen on the _local host_ - mandatory. If this resolves to more than one address, all of them will be listened on, subject to the `family` key below | (None) | `"host":"mybridge.example.com" |
+| `name` | String | Name for this multitrunk. Used to identify it in debug, and in its underlying child trunk objects - mandatory | (None) | `"name":"MultiTrunk1" |
+| `port` | Integer | TCP port number to listen on - mandatory | (None) | `"port":38000` |
+| `timeout` | Integer | TCP timeout (ms). This is used to configure TCP to abandon a connection if data sent has not been acknowledged in the specified time. Lower figures may result in accidental disconnection; Higher figures will cause dead sockets to hang around for longer in the system | (System default) | `"timeout":5000` |
+
+An example multitrunk configuration (without assigning any children at this stage would be as follows). This will establish listeners on port 38000 on all addresses to which `mybridge.example.com` resolves which are local to the host on which the bridge is running.
+
+```
+{
+  ... rest of configuration ...
+  "multitrunks": [
+    {
+      "name":"MultiTrunk1",
+      "host":"mybridge.example.com",
+      "port":38000
+    }
+  ],
+  ... rest of configuration ...
+}
+```
+
+See below for how to actually make use of the multitrunk so configured.
+
+## Multitrunk example
+
+In order for the multitrunk to be of any use, it must have child trunks attached to it. These are either attached as a server (they accept _incoming_ connections on the TCP port(s) of the multitrunk), or as a client (the bridge attempts _outbound_ connections). For obvious reasons, whilst a _server_ child can have an undefined remote end point, a _client_ must have a defined remote point to connect to.
+
+Re-using our Site A & Site B example above, the following configuration fragments will change their existing encrypted UDP trunk, with network address translation, to use a TCP connection - with Site A being the server, and Site B being the client.
+
+Note: for multitrunk clients (outbound connections), the source TCP port will be ephmeral, and will not necessarily be the `local-port` configured for the child trunk. (In fact it is very unlikely to be.)
+
+### Site A configuration fragment
+
+```
+{
+  ... rest of configuration ...
+  "trunks": [
+    {
+      "local-port":1111,
+      "multitrunk-parent":"MyMultiTrunk",
+      "multitrunk-client":false,
+      "key":"OurSecretKey",
+      "nat": [
+         {
+           "local-net":1,
+           "distant-net":2,
+           "comment":"Announcements for our network 1 will go out as network 2 on this trunk"
+         },
+         {
+           "local-net":2,
+           "distant-net":1,
+           "comment":"Announcements arriving on this trunk for network 1 will be translated to network 2 locally"
+         }
+      ]
+    }
+  ],
+  "multitrunks": [
+  {
+    "name":"MyMultiTrunk",
+    "port":38000,
+    "host":"site-a.example.com"
+  },
+  ... rest of configuration ...
+}
+```
+
+### Site B configuration fragment
+
+```
+{
+  ... rest of configuration ...
+  "trunks": [
+    {
+      "local-port":2222,
+      "remote-host":"site-a.example.com",
+      "remote-port":39000,
+      "multitrunk-parent":"SiteBMultiTrunk",
+      "multitrunk-client":true,
+      "key":"OurSecretKey"
+    }
+  ],
+  "multitrunks": [
+  {
+    "name":"SiteBMultiTrunk",
+    "port":39000,
+    "host":"site-b.example.com"
+  }
+  ... rest of configuration ...
+}
+```
+
+Note: the `remote-port` key in Site B's configuration specifies the _TCP_ port of Site A's multitrunk.
