@@ -158,7 +158,51 @@ The key is mandatory for multitrunk child trunks. The key is shared and must the
 
 After configuring a key (see above), which is mandatory for trunks with a dynamic endpoint, simply remove the `remote-port` and `remote-host` keys from the trunk, which will signal to the bridge that the remote endpoint is dynamic (unknown). Traffic will not be sent on the trunk until there is a live connection (with a valid key), but that connection can come from anywhere on the Internet.
 
-# Configuring a multitrunk
+Building on our earlier example, assuming Site B now has a dynamic address (e.g. a home router, or - as has been done from TNMoC LAN parties in the past - a cellular connection behind carrier-grade NAT!), Site A's configuration would be as follows:
+
+```
+{
+  ... rest of configuration ...
+  "trunks": [
+    {
+      "local-port":1111,
+      "key":"OurSecretKey",
+      "nat": [
+         {
+           "local-net":1,
+           "distant-net":2,
+           "comment":"Announcements for our network 1 will go out as network 2 on this trunk"
+         },
+         {
+           "local-net":2,
+           "distant-net":1,
+           "comment":"Announcements arriving on this trunk for network 1 will be translated to network 2 locally"
+         }
+      ]
+    }
+  ],
+  ... rest of configuration ...
+}
+```
+
+And for Site B:
+
+```
+{
+  ... rest of configuration ...
+  "trunks": [
+    {
+      "local-port":2222,
+      "remote-host":"1.1.1.1",
+      "remote-port":1111,
+      "key":"OurSecretKey"
+    }
+  ],
+  ... rest of configuration ...
+}
+```
+
+# Configuring a multitrunk - TO DO
 
 ## Multitrunk server mode
 
