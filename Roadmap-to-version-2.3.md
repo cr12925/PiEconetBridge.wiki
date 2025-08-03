@@ -5,4 +5,4 @@
 
 Beyond that, I've run out of ideas. Suggestions welcome.
 
-Separately, work is underway on a SPI & Raspberry Pi Pico-based hardware HAT which should enable up to 8 Econet interfaces on a single bridge.
+Separately, work is underway on a SPI & Raspberry Pi Pico-based hardware HAT which should enable up to 8 Econet interfaces on a single bridge. That will likely appear in a separate repository as a hardware driver.
