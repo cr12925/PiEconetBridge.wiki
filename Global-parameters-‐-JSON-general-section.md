@@ -45,11 +45,11 @@ The parameters are grouped here by functionality, but there is no particular ord
 | `dynamic-fw-in` | | String | Firewall chain name of the firewall to apply to traffic arriving from a dynamic AUN device into the bridge | (Unset) | `"dynamic-fw-in":"AUN_IN"` |
 | `dynamic-fw-out` | | String | Firewall chain name of the firewall to apply to traffic destined towards a dynamic AUN device from the bridge | (Unset) | `"dynamic-fw-out":"AUN_OUT"` |
 
-## Bridge central (bi-directional) firewall
+## Bridge central firewall
 
 | Parameter key | Cmd line | Paramneter type | Description        | Default | Example |
 | :---          | :---:    | :---            | :---               | ---:    | :---    |
-| `fw` | | String | Name of firewall chain to enforce on all packets as they pass through the bridge. The chain is applied bidirectionally. | (Disabled) | `"fw":"BRIDGE_FW"` |
+| `fw` | | String | Name of firewall chain to enforce on all packets as they pass through the bridge. The corresponding firewall in v2.1 was bidirection, but this chain is not and must be re-crafted on upgrade from 2.1 to 2.2. | (Disabled) | `"fw":"BRIDGE_FW"` |
 
 ## Bridge protocol tuning
 
