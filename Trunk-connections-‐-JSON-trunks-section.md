@@ -49,9 +49,18 @@ This form of trunk will work, but is deprecated. It is documented here for compl
 
 | Key | Type | Description | Example |
 | :-- | :-- | :-- | :-- |
-| `local-port` | Integer | Local UDP port number upon which to receive traffic. This configuration key is *mandatory* in all cases, even those using multitrunks, because the bridge presently uses this integer to identify individual trunks. For example, it is used in debug output for that purpose. The port number must be unique. Port numbers >= 1024 should be used. The maximum port number is 65534. | `"local-port":35000` |
+| `fw-in` | String | Firewall chain to apply to traffic arriving from the remote site on the trunk | `"fw-in":"TRUNK_FW_IN"` |
+| `fw-out` | String | Firewall chain to apply to traffic leaving for the remote site on the trunk | `"fw-out":"TRUNK_FW_OUT"` |
+| `group-name` | String | Reserved for future use (loop detection) |  |
+| `group-priority` | Integer | Reserved for future use (loop detection) |  |
+| `local-port` | Integer | Local UDP port number upon which to receive traffic. This configuration key is *mandatory* in all cases, even those using multitrunks, because the bridge presently uses this integer to identify individual trunks. For example, it is used in debug output for that purpose. The port number must be unique among all trunks; it is not possible (even with encrypted UDP trunks) to have one endpoint receiving UDP trunk traffic from more than one coutnerpart bridge. Port numbers >= 1024 should be used. The maximum port number is 65534. | `"local-port":35000` |
+| `key` | String | Symmetric encryption key for the trunk | (See below) |
+| `name` | String | Textual name for the trunk. Achieves nothing at present, but will eventually be used as a unique identifier in place of `local-port` | `"name":"Trunk to Fred's bridge"` |
 | `nat` | Array | Trunk NAT configuration - see below | (See below) |
-| `remote-host` | String | IP address or DNS name of the remote trunk counterparty. This is mandatory unless the remote endpoint is dynamic. See explanation in `remote-port` below. | `"remote-host":"econet-bridge.example.com"` |
+| `multitrunk-parent` | String | Identifier of parent multitrunk | (See below) |
+| `multitrunk-client` | Boolean | When `true`, this trunk is established outbound by its multitrunk parent. The default is that the multitrunk parent will listen, but not connect outbound | `"multitrunk-client":true` |
+| `multitrunk-retry-interval` | Integer | Seconds between connection attempts where such attempts fail. Applies only to multitrunk child trunks, and only where they are configured as the client (see above) | `"multitrunk-retry-interval":10` |
+| `remote-host` | String | IP address or DNS name of the remote trunk counterparty, including for multitrunk child trunks. This is mandatory unless the remote endpoint is dynamic. See explanation in `remote-port` below. | `"remote-host":"econet-bridge.example.com"` |
 | `remote-port` | Integer | Remote UDP port number to which traffic is sent. This is mandatory unless the remote endpoint is dynamic. When the trunk is a multitrunk child, this port defines the remote _TCP_ port that the multitrunk handler will attempt to connect to. If this parameter is absent, then (i) the remote endpoint is considered to be dynamic/unknown, and traffic will not be sent until it has been identified, and (ii) the configuration will be rejected unless there is also a trunk encryption key. | `"remote-port":12345` |
 
 
@@ -66,6 +75,12 @@ A trunk NAT object as the following keys:
 `TO BE COMPLETED`
 
 # Configuring an encrypted UDP trunk
+
+An encrypted trunk is configured in the same way as a plaintext trunk, but _both ends_ must have an encryption key, which is a string of up to 30 characters, configured by adding the following key to the an (otherwise) plaintext trunk object:
+
+`"key":"thisismyencryptionkey"`
+
+The key is mandatory for multitrunk child trunks. The key is shared and must therefore be configured identically at both ends of any given trunk.
 
 # Configuring an encrypted UDP trunk with a dynamic endpoint
 
