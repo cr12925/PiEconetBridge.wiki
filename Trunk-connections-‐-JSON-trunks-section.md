@@ -1,0 +1,23 @@
+# Introduction
+
+This page describes how to link two or more Pi Econet Bridges together over the Internet using 'trunks'. At its core, a trunk is a logical connection between two bridges over which they can exchange Econet traffic, and announce to each other which network numbers they have in their routine tables. That exchange uses the same bridge protocol as is used by Acorn and SJ research bridges. Instead of being executed over Econet (or, for example X.25 or leased lines), it is executed over the Internet. Whilst the core protocol remains the same, there are some extensions to cope with network address translation and dynamic IP addresses.
+
+# Background
+
+To understand why the configuration is framed the way it is, it is perhaps helpful to explain the history of trunks on the Pi Econet Bridge. In chronological order, that is as follows:
+
+* First, a system was devised to transmit extended AUN frames (i.e. with 4 addressing bytes appended to the start) between two machines using UDP datagrams. The end point addresses and ports were fixed, and the bridges used the sender's addressing and port information as a means of identifying which bridge traffic had originated from. Traffic was sent in clear text. Since UDP is connectionless, bridges using these cleartext trunks will send out bridge reset and update packets even if they have received nothing from the remote counterpart. When a bridge comes into service, it sends bridge resets on all Econet and trunk interfaces, thus triggering a round of network number synchronization across the whole network.
+* Since users often used the same network number for their local Econet (typically 1!), Econet network address translation was introduced in order to allow sites with overlapping network numbers to communicate. Thus two sites with network 1 could configure their bridges so that an announcement of network 1 from the distant site would be translated to (say) 2, and communication with their corresponding opposing site would use the translated network number to avoid conflict with the local network.
+* Since some users had ISPs which provided them with a single dynamic IP address, the trunk implementation was expanded to cope with a dynamic remote end point (obviously only at one end!). Since this prevented identification of the bridge sourcing the traffic, encryption using the OpenSSL library was introduced primarily as a means of identification. The receiving bridge attempts to decrypt traffic with all plausible known keys, and when it finds one that successfully decrypts the traffic it will match that source to the dynamic endpoint whose key decrypts traffic successfully. That also provides a form of protection for the traffic. Keys are shared, not public. Where the remote end of a UDP trunk is dynamic, the server will not attempt to initiate connections to it for obvious reasons, but will instead simply wait for inbound traffic before the trunk is considered live.
+* Keepalive packets (using ctrl byte `&D0` in the port `&9C` bridge protocol) were introduced to keep the NAT mapping typically introduced by IPv4 internet routers alive.
+* The final change was the introduction of "multitrunks". They key feature of a multitrunk is a TCP listener on the bridge, on a given port number. The port can receive more than one connection at once and thus connect to more than one remote bridge at once. To serialize traffic on the link (in order to ensure that only complete packets are processed), encrypted datagrams (as are used on UDP trunks) are converted to Base64 and enclosed between marker characters which cannot appear in a Base64-encoded stream, together with a packet length indication. The multitrunk protocol also includes the facility for administrative messages, such as conveying a multitrunk protocol version number. To use multitrunks, a UDP trunk must first be defined, and then it is attached to the multitrunk parent either as a `client` (connections are made outbound to a remote multitrunk server) or `server` (the multitrunk will only listen for inbound connections, and not make them outbound).
+
+Separately, for further address conservation in larger networks, the 'pool' system has been introduced. This essentially allows large blocks of sparsely populated address space to be address-translated into a smaller range which has one address per active station. It also permits static mappings for servers. That facility is documented separately in this wiki - please see the index.
+
+# Configuring a plain text UDP trunk
+
+These are deprecated, but the explanation is here for completeness.
+
+# Configuring an encrypted UDP trunk
+
+# Configuring an encrypted UDP trunk with a dynamic endpoint
