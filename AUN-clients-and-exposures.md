@@ -207,3 +207,101 @@ The keys which are permitted within a station exposure object are as follows:
 | `host` | String | IP address to be used for exposure - mandatory. `*` signals all IP addresses on the host. | (None) | `"host":"172.17.1.1" |
 | `port` | Integer | UDP port number that the exposure will listen on - mandatory | (None) | `"port":32768` |
 | `station` | Integer | Station number to be exposed - mandatory | (None) | `"station":3` |
+
+Thus to expose station 3.254 via IP address 172.17.1.1 port 12345, the following configuration fragment could be used:
+
+
+```
+{
+  ... rest of configuration ...
+  "exposures": [
+    {
+      "net":3,
+      "stations": [
+        {
+          "station":254,
+          "host":"172.17.1.1",
+          "port":12345
+        }
+      ],
+    }
+  ],
+  ... rest of configuration ...
+}
+```
+
+## Exposing a whole network
+
+As described above, there are really two approaches here - either expose the whole network on a single IP address with multiple ports, or expose a whole network with one IP address per exposure and use a fixed port (usually 32768 for the benefit of "true AUN" clients).
+
+**It is not permissible to have both a `stations` key in an exposure object (which would be used to expose single hosts) and use the keys below.**
+
+These are the keys which can exist in an exposure object where it is exposing a whole network:
+
+| Key | Type | Description | Default | Example |
+| :-- | :--  | :--         | :--     | :--     |
+| `base-port` | Integer | UDP port number on which to listen, or the starting port for station 1 if `fixed-port` is `false` | * | `"base-port":12345` |
+| `fixed-port` | Boolean | Whether the port number is the same for all exposures in the network, or increases by 1 for each station | `false` | `"fixed-port":true` |
+| `fw-in` | String | Firewall chain to apply to traffic arriving at the exposures | (None) | `"fw-in":"MyFirewall_IN" |
+| `fw-out` | String | Firewall chain to apply to traffic leaving the exposures towards an AUN client | (None) | `"fw-out":"MyFirewall_OUT" |
+| `net-address` | String | IP network (or host, if sequential ports are used) on which to expose the network | (none) | `"net-address":"172.17.1.0"` |
+
+\* Default `base-port` is `10000 + (256 * network) + station` where `fixed-port` is false, or 32768 if `fixed-port` is true.
+
+### Exposing a whole network on a single IP address
+
+This requires a different port number to be assigned to each exposed host, since there is only one port 'X' available on the IP address in question and only one exposure can be made on each UDP port.
+
+The following configuration fragment exposes network 3 on a single address 192.168.1.1, with port number 10001 for station 1, 10002 for station 2 etc. (If the `base-port` key were omitted, the base port would be `10000 + (3 x 256) + 1`, so that station 1 would be exposed on port 10769, station 2 on 10770 and so forth.
+
+```
+{
+  ... rest of configuration ...
+  "exposures": [
+    {
+      "net":3,
+      "base-port":10001,
+      "net-address":"192.168.1.1",
+      "fixed-port":false
+    }
+  ],
+  ... rest of configuration ...
+}
+```
+
+### Exposing a whole network on a whole IP subnet with a fixed port
+
+It is first necessary to ensure that your Pi Econet Bridge host has the requisite IP addresses configured on an interface, and that those addresses are routed to the bridge from the AUN client stations.
+
+To add an whole subnet to the loopback interface of your bridge machine (assuming it is running a recent version of Linux), you can use a command such as the following - which adds all addresses beginning with `172.17` in a single command, which will allow you to expose _any_ Econet network number on an IP address of the format `172.17.net.stn`:
+
+```
+ip address add 172.17.0.0/16 dev lo
+```
+
+It may be sensible to add such a command to your `rc.local` script (and ensure that it is being executed by enabling the relevant `systemd` service), because the IP address must exist in the system before the bridge is started.
+
+In what follows, we will assume that the Pi Econet bridge has the IP address 192.168.1.1 on its ethernet interface. The commands to route the 172.17.0.0 network above to that address will vary from device to device and operating system to operating system and an exhaustive list is beyond the scope of this Wiki. However, some examples are:
+
+| OS | Example command |
+| :-- | :-- |
+| Linux | `ip route add 172.17.0.0/16 via 192.168.1.1` |
+| Windows | `route add 172.17.0.0 mask 255.255.0.0 192.168.1.1` |
+| RISC OS | `*route add -net 172.17.0.0 gw 192.168.1.1` ** CR to check this ** |
+
+Then the following configuration fragment will expose network 3 on 172.17.3.stn with fixed port 32768:
+
+
+```
+{
+  ... rest of configuration ...
+  "exposures": [
+    {
+      "net":3,
+      "net-address":"172.17.3.0",
+      "fixed-port":true
+    }
+  ],
+  ... rest of configuration ...
+}
+```
