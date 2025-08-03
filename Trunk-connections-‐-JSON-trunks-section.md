@@ -63,6 +63,39 @@ This form of trunk will work, but is deprecated. It is documented here for compl
 | `remote-host` | String | IP address or DNS name of the remote trunk counterparty, including for multitrunk child trunks. This is mandatory unless the remote endpoint is dynamic. See explanation in `remote-port` below. | `"remote-host":"econet-bridge.example.com"` |
 | `remote-port` | Integer | Remote UDP port number to which traffic is sent. This is mandatory unless the remote endpoint is dynamic. When the trunk is a multitrunk child, this port defines the remote _TCP_ port that the multitrunk handler will attempt to connect to. If this parameter is absent, then (i) the remote endpoint is considered to be dynamic/unknown, and traffic will not be sent until it has been identified, and (ii) the configuration will be rejected unless there is also a trunk encryption key. | `"remote-port":12345` |
 
+A simple, cleartext, trunk can be established between site A (1.1.1.1 port 1111) and site B (2.2.2.2 port 2222) as follows:
+
+## Site A
+
+```
+{
+  ... rest of configuration ...
+  "trunks": [
+    {
+      "local-port":1111,
+      "remote-port":2222,
+      "remote-host":2.2.2.2
+    }
+  ],
+  ... rest of configuration ...
+}
+```
+
+## Site B
+
+```
+{
+  ... rest of configuration ...
+  "trunks": [
+    {
+      "local-port":2222,
+      "remote-port":1111,
+      "remote-host":1.1.1.1
+    }
+  ],
+  ... rest of configuration ...
+}
+```
 
 ## Trunk NAT
 
@@ -70,9 +103,46 @@ Trunk NAT enables a bride operator to translate a distant network number to a (d
 
 Each UDP trunk object has a key `nat` which is an array of network address translation objects that define the translation which is configured. When successful, a bridge receiving an update will translate the network number in the update announcement, and the debug will show the translation as D->L where D is the network number at the remote site, and L is the local (translated) network  number. All traffic going over the trunk in either direction then has its network numbers appropriately translated on transmission or reception as the case may be.
 
-A trunk NAT object as the following keys:
+A trunk NAT object as the following keys, both of which are mandatory:
 
-`TO BE COMPLETED`
+| Key | Type | Description |
+| :-- | :-- | :-- |
+| `local-net` | Integer | Local network number (1 .. 254) |
+| `distant-net` | Integer | Distant network number (1 .. 254) |
+
+### Example
+
+Building on our cleartext example above, let's assume both Site A and Site B use network 1, but the machines on those networks need to communicate with each other. Using the nomenclature Site:Net(.Station) (e.g. A:1.254 for station 254 on network 1 at Site A), the following configuration will cause A:1 to be seen at Site B as network 2, and B:1 to be seen at Site A as network 2. Thus when A:1.1 wants to communicate with the fileserver B:1.254, it would instead need to send traffic to _2_.254, and vice versa for clients at Site B trying to communicate with site A.
+
+This configuration is only needed at Site A. Site B will then only ever see announcements for network 2 from Site A, and announcements for network 1 arriving at Site A from Site B will be translated similarly.
+
+```
+{
+  ... rest of configuration ...
+  "trunks": [
+    {
+      "local-port":1111,
+      "remote-port":2222,
+      "remote-host":2.2.2.2,
+      "nat": [
+         {
+           "local-net":1,
+           "distant-net":2,
+           "comment":"Announcements for our network 1 will go out as network 2 on this trunk"
+         },
+         {
+           "local-net":2,
+           "distant-net":1,
+           "comment":"Announcements arriving on this trunk for network 1 will be translated to network 2 locally"
+         }
+      ]
+    }
+  ],
+  ... rest of configuration ...
+}
+```
+
+**Note**: If Site A also had (or could learn of) network 2 from somewhere else, then the announcements will be ignored and communications between networks 1 at each of Sites A & B will no longer work.
 
 # Configuring an encrypted UDP trunk
 
