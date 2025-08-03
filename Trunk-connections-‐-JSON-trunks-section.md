@@ -60,7 +60,7 @@ This form of trunk will work, but is deprecated. It is documented here for compl
 | `multitrunk-parent` | String | Identifier of parent multitrunk | (See below) |
 | `multitrunk-client` | Boolean | When `true`, this trunk is established outbound by its multitrunk parent. The default is that the multitrunk parent will listen, but not connect outbound | `"multitrunk-client":true` |
 | `multitrunk-retry-interval` | Integer | Seconds between connection attempts where such attempts fail. Applies only to multitrunk child trunks, and only where they are configured as the client (see above) | `"multitrunk-retry-interval":10` |
-| `remote-host` | String | IP address or DNS name of the remote trunk counterparty, including for multitrunk child trunks. This is mandatory unless the remote endpoint is dynamic. See explanation in `remote-port` below. | `"remote-host":"econet-bridge.example.com"` |
+| `remote-host` | String | IP address or DNS name of the remote trunk counterparty, including for multitrunk child trunks. This is mandatory unless the remote endpoint is dynamic. See explanation in `remote-port` below. For UDP trunks, only IPv4 is supported, so any IP address must be IPv4, and any hostname given must have an A record in the DNS. For multitrunk children, IPv6 is supported in addition. | `"remote-host":"econet-bridge.example.com"` |
 | `remote-port` | Integer | Remote UDP port number to which traffic is sent. This is mandatory unless the remote endpoint is dynamic. When the trunk is a multitrunk child, this port defines the remote _TCP_ port that the multitrunk handler will attempt to connect to. If this parameter is absent, then (i) the remote endpoint is considered to be dynamic/unknown, and traffic will not be sent until it has been identified, and (ii) the configuration will be rejected unless there is also a trunk encryption key. | `"remote-port":12345` |
 
 A simple, cleartext, trunk can be established between site A (1.1.1.1 port 1111) and site B (2.2.2.2 port 2222) as follows:
@@ -96,6 +96,8 @@ A simple, cleartext, trunk can be established between site A (1.1.1.1 port 1111)
   ... rest of configuration ...
 }
 ```
+
+**Note**: For UDP trunks, the bridge can be configured to bind to and listen on a specific IP address using the `generals` parameter `trunk-bind-host`.
 
 ## Trunk NAT
 
@@ -153,6 +155,8 @@ An encrypted trunk is configured in the same way as a plaintext trunk, but _both
 The key is mandatory for multitrunk child trunks. The key is shared and must therefore be configured identically at both ends of any given trunk.
 
 # Configuring an encrypted UDP trunk with a dynamic endpoint
+
+After configuring a key (see above), which is mandatory for trunks with a dynamic endpoint, simply remove the `remote-port` and `remote-host` keys from the trunk, which will signal to the bridge that the remote endpoint is dynamic (unknown). Traffic will not be sent on the trunk until there is a live connection (with a valid key), but that connection can come from anywhere on the Internet.
 
 # Configuring a multitrunk
 
