@@ -13,7 +13,7 @@ Each firewall chain has (i) a name, (ii) optionally a default outcome (accept or
 ```
 {
   ... rest of configuration ...
-  "firewall-chians": [
+  "firewall-chains": [
     {
       "name":"MyFirstChain",
       "accept":true,
@@ -63,6 +63,102 @@ The keys are as follows:
 
 ## Example of a firewall chain
 
-The configuration fragment below defines a firewall chain which prevents stations on network 3 from accessing a fileserver at 1.254, except for station 3.2.
+The configuration fragment below defines a firewall chain called `FSFirewall` which prevents stations on network 3 from accessing a fileserver at 1.254, except for station 3.2. This chain could be applied outbound to the local diverted station containing the virtual station 1.254 with the `"fw-out":"FSFirewall"` key.
+
+
+```
+{
+  ... rest of configuration ...
+  "firewall-chains": [
+    {
+      "name":"FSFirewall",
+      "accept":true,
+      "entries": [
+        {
+           "source-net":3,
+           "source-stn":2,
+           "destination-net":1,
+           "destination-stn":254,
+           "accept":true
+        },
+        {
+           "source-net":3,
+           "destination-net":1,
+           "destination-stn":254,
+           "accept":false
+        }
+      ]
+  ],
+  ... rest of configuration ...
+}
+```
+
+It will be immediately observed that this could be done more simply by changing the default for the chain as a whole to `false` and omitting the second rule:
+
+```
+{
+  ... rest of configuration ...
+  "firewall-chains": [
+    {
+      "name":"FSFirewall",
+      "accept":false,
+      "entries": [
+        {
+           "source-net":3,
+           "source-stn":2,
+           "destination-net":1,
+           "destination-stn":254,
+           "accept":true
+        }
+      ]
+  ],
+  ... rest of configuration ...
+}
+```
+
+Clearly, where a firewall chain is to be applied _outbound_ the source and destination network number must be reversed, as must the station numbers.
+
+Below is an example which, when applied inbound on a trunk prevents (i) teletext broadcasts from being received on the trunk, (ii) prevents FindServer queries being passed through the bridge from the same trunk, (iii) drops immediate PEEK & POKE requests, and (iv) stops both the OS Procedure calls to set up `*VIEW` and `*REMOTE` being received by virtual, real and AUN stations connected via the bridge.
+
+
+```
+{
+  ... rest of configuration ...
+  "firewall-chains": [
+    {
+      "name":"TrunkFirewall",
+      "accept":true,
+      "entries": [
+        {
+           "port":181,
+           "accept":false
+        },
+        {
+           "server-type":"TELETEXT",
+           "accept":false
+        },
+        {
+           "osproc":"VIEW",
+           "accept":false
+        },
+        {
+           "osproc":"REMOTE",
+           "accept":false
+        },
+        {
+           "immediate":"PEEK",
+           "accept":false
+        },
+        {
+           "immediate":"POKE",
+           "accept":false
+        }
+      ]
+  ],
+  ... rest of configuration ...
+}
+```
 
 # Applying a firewall chain to a device
+
+The keys which are used to apply a firewall to a particular device are documented elsewhere in this Wiki as part of the documentation for those devices. Typically they use the keys `fw-in` and `fw-out`, each with a string containing the name of the firewall chain to be applied. the `-in` variant is applied to traffic arriving into the bridge (e.g. from a trunk, Econet, or virtual server), and `-out` the converse. There are some special variants such as `dynamic-fw-in` and `-out` in the `general` key for dynamic AUN clients, and a placeholder for firewalling pipe traffic (which are not yet implemented).
