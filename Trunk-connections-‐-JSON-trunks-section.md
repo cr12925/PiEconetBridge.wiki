@@ -270,11 +270,12 @@ Note: for multitrunk clients (outbound connections), the source TCP port will be
     }
   ],
   "multitrunks": [
-  {
-    "name":"MyMultiTrunk",
-    "port":38000,
-    "host":"site-a.example.com"
-  },
+    {
+      "name":"MyMultiTrunk",
+      "port":38000,
+      "host":"site-a.example.com"
+    }
+  ],
   ... rest of configuration ...
 }
 ```
@@ -295,11 +296,12 @@ Note: for multitrunk clients (outbound connections), the source TCP port will be
     }
   ],
   "multitrunks": [
-  {
-    "name":"SiteBMultiTrunk",
-    "port":39000,
-    "host":"site-b.example.com"
-  }
+    {
+      "name":"SiteBMultiTrunk",
+      "port":39000,
+      "host":"site-b.example.com"
+    }
+  ],
   ... rest of configuration ...
 }
 ```
