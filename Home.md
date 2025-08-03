@@ -50,7 +50,6 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
   * [User space utilities](https://github.com/cr12925/PiEconetBridge/wiki/Building-and-installing-the-user-space-utilities)
 * [Installing the HAT, setting the clock and dealing with termination](https://github.com/cr12925/PiEconetBridge/wiki/Setting-the-Econet-clock;-Termination-issues)
 * Sample configurations
-* Testing
 * [Econet library utilities](https://github.com/cr12925/PiEconetBridge/wiki/Econet-Library-Utilities)
 * [Migrating from v2.X configuration to v2.2 JSON](https://github.com/cr12925/PiEconetBridge/wiki/Migrating-from-v2.X-configuration-to-v2.2-JSON)
 
