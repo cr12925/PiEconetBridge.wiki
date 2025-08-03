@@ -1,6 +1,6 @@
 # Pi Econet Bridge
 
-This documentation pertains to **v2.2** and subsequent releases **only**. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **This is presently a placeholder whilst I learn about GitHub Wikis. Use the documentation in your repository's `docs/` directory for now.**
+This documentation pertains to **v2.2** and subsequent releases **only**. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **NB:** This is very much a work in progress and may contain errors. Constructive feedback, and useful suggestions for the FAQ are welcome!
 
 ## Introduction
 
@@ -81,7 +81,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 * Sample configuration files
 ## [File server backups](https://github.com/cr12925/PiEconetBridge/wiki/Fileserver-backups)
 ## [Firewall chains & their application - JSON `firewall-chains` section](https://github.com/cr12925/PiEconetBridge/wiki/Firewall-chains-&-their-application-%E2%80%90-JSON-firewall%E2%80%90chains-section)
-## The *FAST server and its menu options - JSON `fast-menu` section
+## [The *FAST server and its menu options - JSON `fast-menu` section](https://github.com/cr12925/PiEconetBridge/wiki/The-*FAST-server-and-its-menu-options-%E2%80%90-JSON-fast%E2%80%90menu-section)
 ## [Technical detail on how it works under the hood](https://github.com/cr12925/PiEconetBridge/wiki/How-it-works-under-the-hood)
 ## [Debug flags](https://github.com/cr12925/PiEconetBridge/wiki/Debug-flags)
 ## [System tunables](https://github.com/cr12925/PiEconetBridge/wiki/Global-parameters-%E2%80%90-JSON-general-section)
