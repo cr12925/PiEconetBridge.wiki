@@ -120,6 +120,7 @@ To apply a pool for all networks on the interface, add the `pool-all` key to the
   ],
   ... rest of configuration ...
 }
+```
 
 # Creating a static pool allocation
 
@@ -127,7 +128,49 @@ To ensure that a server (or any other station) has a permanently allocated addre
 
 | Key | Type | Description | Example |
 | :-- | :--  | :--         | :--     |
-| `interface-type` | String | "Trunk" or "Econet" | `"interface-type":"Trunk" |
+| `interface-type` | String | "trunk" or "econet" (presently case senstive) | `"interface-type":"Trunk"` |
+| `interface-ref` | Integer | Network number (for Econet interfaces), or local port number (for Trunk interfaces; i.e. the port number in the child trunk definition _not_ the multitrunk parent port number) | `"interface-ref":1` |
+| `source-net` | Integer | Network number within the Client Network for the Client Station which is to be translated | `"source-net":1` |
+| `source-stn` | Integer | Station number of the Client Station to be translated, within the Client Network | `"source-stn":100 |
+| `static-net` | Integer | Network number within the pool to which the Client Station will be translated | `"static-net":60` |
+| `static-stn` | Integer | Station number within `static-net` to which the Client Station will be translated | `"static-stn":254 |
+
+So, for example, suppose station 1.200 on Client Network B is to be statically mapped to address 63.254 in MYPOOL, the relevant configuration on Bridge D would include the following (assuming that the trunk to B has local port number 35000 in its trunk definition):
+
+```
+{
+  ... rest of configuration ...
+  "trunks": [
+    {
+      ... rest of trunk configuration to Site A ...
+      "pool-all":"MYPOOL"
+    },
+    {
+      ... rest of trunk configuration to Site B ...
+      "pool-all":"MYPOOL"
+    },
+    {
+      ... rest of trunk configuration to Site C ...
+      "pool-all":"MYPOOL"
+    }
+  ],
+  "pools": [
+    {
+      "name":"MYPOOL",
+      "nets": [ 60, 61, 62, 63 ],
+      "statics": [
+        {
+          "source-net":1,
+          "source-stn":200,
+          "static-net":63,
+          "static-stn":254,
+          "interface-type":"trunk",
+          "interface-ref":35000
+    }
+  ],
+  ... rest of configuration ...
+}
+```
 
 # Impact on bridge announcements
 
