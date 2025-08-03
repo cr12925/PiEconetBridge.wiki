@@ -64,7 +64,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
   * [TCP transport - multitrunks](https://github.com/cr12925/PiEconetBridge/wiki/Trunk-connections-%E2%80%90-JSON-trunks-section#configuring-a-multitrunk---to-do)
   * [Network address translation](https://github.com/cr12925/PiEconetBridge/wiki/Trunk-connections-%E2%80%90-JSON-trunks-section#trunk-nat)
 * [AUN clients and exposures](https://github.com/cr12925/PiEconetBridge/wiki/AUN-clients-and-exposures)
-  * Clients - JSON `aun` section
+  * [Clients - JSON `aun` section](https://github.com/cr12925/PiEconetBridge/wiki/AUN-clients-and-exposures#defining-aun-stations)
   * Exposing Econet/other devices to AUN clients - JSON `exposures` section
   * [The AUN-extended gateway - JSON `aun-gateway` setting in `general`](https://github.com/cr12925/PiEconetBridge/wiki/The-AUN%E2%80%90extended-gateway)
 * [Emulated servers - JSON `diverts` section within `econets` and `virtuals`](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals)
