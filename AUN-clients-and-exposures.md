@@ -139,8 +139,7 @@ The following configuration fragment illustrates how to define network 129 as an
 }
 ```
 
-Now suppose network 130 is in fact for BeebEm stations all running on a machine with IP address 192.168.1.2, with the port numbers starting at 10001 for station 1 - and this time with Auto ACK turned on:
-
+Now suppose network 130 is in fact for BeebEm stations all running on a machine with IP address 192.168.1.2, with the port numbers starting at 10001 for station 1, 10002 for station 2, etc. - and this time with Auto ACK turned on. Note, if no base port is specified, the default is `10000 + (256 * netnum) + station number` - so that station 1 on network 4 would be assign port number 11025.
 
 
 ```
@@ -162,6 +161,49 @@ Now suppose network 130 is in fact for BeebEm stations all running on a machine 
  
 # Configuring Dynamic AUN
 
-In environments where it is unlikely to be misused, it is possible to avoid defining AUN stations altogether by assigning a network number to be used to allocate to stations which are not explicitly defined. The station addresses within that network are allocated as needed, but will time out if no traffic is received from the station for a specific period (see `generals` section). The keys to define the dynamic AUN system are in `generals` and are described there.
+In environments where it is unlikely to be misused, it is possible to avoid defining AUN stations altogether by assigning a network number to be used to allocate to stations which are not explicitly defined. The station addresses within that network are allocated as needed, but will time out if no traffic is received from the station for a specific period (see `generals` section). The keys to define the dynamic AUN system are in `generals` and are described [there](https://github.com/cr12925/PiEconetBridge/wiki/Global-parameters-%E2%80%90-JSON-general-section#dynamic-aun--the-aun-gateway).
 
 # Configuring AUN exposures
+
+Unless one or more exposures are defined, AUN clients will be able to talk to each other (without there even being a bridge present), but not to any servers within the bridge or beyond it (e.g. Econet devices, or stations on networks over trunks - including other AUN devices which are reachable by that route).
+
+As with AUN client stations, exposures can be defined either singly (a single Econet station for example), or for a whole network. Again as with AUN clients, it is possible to define exposures using a fixed port (which will need a lot of IP addresses, one for each exposed host), or non-fixed (sequential) port, rather like AUN clients. The latter enables a Pi Econet Bridge with a single IP address to expose whole networks of hosts to AUN, though necessarily because the ports will not be 32768 they can only be used by AUN clients that can communicate on ports other than 32768. That will not include "true AUN" devices such as RISC OS machines on IP.
+
+A solution to the IP addressing issue is to create more IP addresses on the Pi Econet Bridge specifically to expose devices to AUN. This could be achieved, for example, by adding further IP addresses to the bridge's loopback (`lo`) interface. It is necessary to ensure that the additional IP addresses are routed at the IP layer on AUN clients to the bridge's main IP address.
+
+Exposures are configured under the `exposures` key in the top level of the JSON configuration, which is an array of exposure objects, each of which relates to a single Econet network, with an array of stations if the exposure is for individual stations rather than a whole network - just as for AUN clients:
+
+```
+{
+  ... rest of configuration ...
+  "exposures": [
+    {
+      "net":1,
+      ... network exposure definition 1 ...
+    },
+    {
+      "net":2,
+      ... network exposure definition 2 ...
+    }    ... etc ...
+  ],
+  ... rest of configuration ...
+}
+```
+
+Each object must have a `net` key which defines the Econet network number being exposed (either as a whole or individual stations).
+
+## Configuring a single exposed host
+
+A single exposure requires the bridge to be told the network and station number to expose, along with the IP address and port number. Optionally, firewall chains can be applied inbound and outbound.
+
+Within the relevant network, a key `stations` must be included which is an array of individual stations which are to be exposed to AUN. **Note**: It is **not** possible to expose a network as a whole _and_ specify individual stations. Either the network is exposed as a whole, or each station must be exposed individually within the `stations` key.
+
+The keys which are permitted within a station exposure object are as follows:
+
+| Key | Type | Description | Default | Example |
+| :-- | :--  | :--         | :--     | :--     |
+| `fw-in` | String | Firewall chain to apply to traffic arriving at the exposure | (None) | `"fw-in":"MyFirewall_IN" |
+| `fw-out` | String | Firewall chain to apply to traffic leaving the exposure towards an AUN client | (None) | `"fw-out":"MyFirewall_OUT" |
+| `host` | String | IP address to be used for exposure - mandatory. `*` signals all IP addresses on the host. | (None) | `"host":"172.17.1.1" |
+| `port` | Integer | UDP port number that the exposure will listen on - mandatory | (None) | `"port":32768` |
+| `station` | Integer | Station number to be exposed - mandatory | (None) | `"station":3` |
