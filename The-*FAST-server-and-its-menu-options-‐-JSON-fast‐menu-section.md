@@ -29,6 +29,16 @@ Each menu item object can contain the following keys.
 | :-- | :--  | :--         | :--     | :--     |
 | `description` | String | Text description for the menu option. Mandatory. | (None) | `"description":"Fileserver configuration"` |
 | `key` | String | Single character, case-insensitive, key press to activate the menu item. Mandatory. Must not be duplicated with any other item in the same menu. | (None) | `"key":"P"` |
-| `priv` | String | Privilege required of the user before the menu item will be displayed or can be used. The user must be logged into a fileserver _on the same virtual host_ for this to be confirmed. Must be either `SYST` or `BRIDGE` | (None) | `"priv":"BRIDGE"` |
+| `priv` | String | Privilege required of the user before the menu item will be displayed or can be used. The user must be logged into a fileserver _on the same virtual host_ for this to be confirmed. Must be either `SYST` or `BRIDGE`. **Note** if no privilege is given, then the menu option can be used by any user, even if it permits (for example) changing fileserver parameters! | (None) | `"priv":"BRIDGE"` |
 | `timeout` | Integer | Timeout before the menu re-displays after no key is pressed. | (None) | `"timeout":60` |
 | `type` | String | One of `SSH`, `DISCONNECT`, `SCRIPT`, `FSSTOPSTART`, `FSTOGGLEOPTIONS`, `FSPRINTERS`, `LOCALLOGIN`, `TCP`, `SERIAL`, `MENU`, `HOME`, `START`, `BLANKLINE` (or `BLANK`) - as to which see below. Mandatory. | (None) | `"type":"TCP"` |
+
+## Menu item types
+
+The various menu item types are described below, with the set of keys which can be included for each.
+
+## Example menu
+
+# Applying a menu to a virtual server
+
+To enable the `*FAST` listener on a given virtual server, use the `fast-menu` key in the divert object. For example:
