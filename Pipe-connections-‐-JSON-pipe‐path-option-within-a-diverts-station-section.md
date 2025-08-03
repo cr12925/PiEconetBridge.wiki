@@ -45,12 +45,12 @@ It is probably best to look at the example programmes (see below) to see how to 
 * Once the `.tobridge` pipe has been opened, it is necessary to send some traffic to the bridge to "wake it up". Typically, that would be a bridge WhatNet query.
 * When you are finished with the pipe, close both pipes in your application.
 * Packets arrive as bridge-extended AUN with length specification, so they are AUN packets with 2 length bytes and 4 addressing bytes on the front, in this order:
-* * Total packet length (LSB)
-* * Total packet length (MSB)
-* * Destination station
-* * Destination address
-* * Source station
-* * Source address
+  * Total packet length (LSB)
+  * Total packet length (MSB)
+  * Destination station
+  * Destination address
+  * Source station
+  * Source address
 * When you read a packet, read two bytes to ascertain the length, and then read the corresponding number of bytes to get the AUN packet with its address header. Correspondingly, to write a packet send two bytes of length data first.
 * Your code is responsible for _all_ network operations for the station it represents, including responding to (for example) MachinePeek immediate requests. However, see below as to ACK and NAK.
 * By default the bridge will send an ACK back into the network when it has delivered an AUN data packet to the pipe, which is designed to save coding effort for a pipe client. However, if for some reason you want to handle such matters (e.g. you want to be able to send a NAK for an Econet port you are not in fact listening on), include the `"pipe-direct":true` key in your diverted station. The bridge will then not spoof ACKs, but in turn you will be responsible for sending an ACK or NAK for _every_ data packet. If you do not, then you may find you get unwanted retransmitted data from distant stations, or (for example if accessing a fileserver) some transactions will stall.
