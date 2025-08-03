@@ -80,7 +80,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 * [Pools - JSON `pools` section](https://github.com/cr12925/PiEconetBridge/wiki/Pools-%E2%80%90-JSON-pools-section)
 * Sample configuration files
 ## [File server backups](https://github.com/cr12925/PiEconetBridge/wiki/Fileserver-backups)
-## Firewall chains & their application - JSON `firewall-chains` section
+## [Firewall chains & their application - JSON `firewall-chains` section](https://github.com/cr12925/PiEconetBridge/wiki/Firewall-chains-&-their-application-%E2%80%90-JSON-firewall%E2%80%90chains-section)
 ## The *FAST server and its menu options - JSON `fast-menu` section
 ## [Technical detail on how it works under the hood](https://github.com/cr12925/PiEconetBridge/wiki/How-it-works-under-the-hood)
 ## [Debug flags](https://github.com/cr12925/PiEconetBridge/wiki/Debug-flags)
