@@ -45,7 +45,23 @@ Each UDP trunk object goes in the `trunks` array; each multitrunk object goes in
 
 # Configuring a plain text UDP trunk
 
-These are deprecated, but the explanation is here for completeness.
+This form of trunk will work, but is deprecated. It is documented here for completeness and because the keys which are used are largely in common with encrypted UDP trunks. The following are the keys which can be used to configure a plaintext UDP trunk.
+
+| Key | Type | Description | Example |
+| :-- | :-- | :-- | :-- |
+| `local-port` | Integer | Local UDP port number. This configuration key is *mandatory* in all cases, even those using multitrunks, because the bridge presently uses this integer to identify individual trunks. For example, it is used in debug output for that purpose. The port number must be unique. | `"local-port":35000` |
+| `nat` | Array | Trunk NAT configuration - see below | (See below) |
+
+
+## Trunk NAT
+
+Trunk NAT enables a bride operator to translate a distant network number to a (different) local network number which does not conflict with their own infrastructure. For example, suppose sites A and B both use network number 1. Stations on those networks would not be able to communicate, and indeed the two bridges would drop announcements for network 1 coming from their opposing trunk member because network 1 already exists at their local site. (If you look at debug output from the bridge, you'll see such networks listed with an `I` after then, for "ignored".)
+
+Each UDP trunk object has a key `nat` which is an array of network address translation objects that define the translation which is configured. When successful, a bridge receiving an update will translate the network number in the update announcement, and the debug will show the translation as D->L where D is the network number at the remote site, and L is the local (translated) network  number. All traffic going over the trunk in either direction then has its network numbers appropriately translated on transmission or reception as the case may be.
+
+A trunk NAT object as the following keys:
+
+`TO BE COMPLETED`
 
 # Configuring an encrypted UDP trunk
 
