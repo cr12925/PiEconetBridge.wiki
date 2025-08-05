@@ -49,7 +49,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
   * [HAT driver (if you want to use a HAT)](https://github.com/cr12925/PiEconetBridge/wiki/Building-and-installing-the-hardware-driver)
   * [User space utilities](https://github.com/cr12925/PiEconetBridge/wiki/Building-and-installing-the-user-space-utilities)
 * [Installing the HAT, setting the clock and dealing with termination](https://github.com/cr12925/PiEconetBridge/wiki/Setting-the-Econet-clock;-Termination-issues)
-* Sample configurations - TO DO!
+* [Sample configurations](https://github.com/cr12925/PiEconetBridge/wiki/Sample-configurations)
 * [Econet library utilities](https://github.com/cr12925/PiEconetBridge/wiki/Econet-Library-Utilities)
 * [Migrating from v2.X configuration to v2.2 JSON](https://github.com/cr12925/PiEconetBridge/wiki/Migrating-from-v2.X-configuration-to-v2.2-JSON)
 
@@ -77,7 +77,7 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
   * [Enabling `*FAST` functionality - JSON `fast-menu` option within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Emulated-servers-%E2%80%90-JSON-diverts-section-within-econets-and-virtuals#enabling-a-fast-server-on-a-virtual-station)
 * [Pipe connections - JSON `pipe-path` option within a `diverts` `station` section](https://github.com/cr12925/PiEconetBridge/wiki/Pipe-connections-%E2%80%90-JSON-pipe%E2%80%90path-option-within-a-diverts-station-section)
 * [Pools - JSON `pools` section](https://github.com/cr12925/PiEconetBridge/wiki/Pools-%E2%80%90-JSON-pools-section)
-* Sample configuration files - TO DO!
+* [Sample configuration files](https://github.com/cr12925/PiEconetBridge/wiki/Sample-configurations)
 ## [File server backups](https://github.com/cr12925/PiEconetBridge/wiki/Fileserver-backups)
 ## [Firewall chains & their application - JSON `firewall-chains` section](https://github.com/cr12925/PiEconetBridge/wiki/Firewall-chains-&-their-application-%E2%80%90-JSON-firewall%E2%80%90chains-section)
 ## [The *FAST server and its menu options - JSON `fast-menu` section](https://github.com/cr12925/PiEconetBridge/wiki/The-*FAST-server-and-its-menu-options-%E2%80%90-JSON-fast%E2%80%90menu-section)
