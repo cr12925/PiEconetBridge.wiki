@@ -39,6 +39,16 @@
   unless you subsequently modify your legacy file (.cfg), the bridge will use the JSON version.
 * The JSON config is intended to facilitate web-based configuration of the HPB. When that is done, it will hopefully also be friendly to text-browsers such as lynx so as to provide an effect text-based config tool.
 * The JSON config "general" key can have within it keys which reflect the long command line parameters so that those settings can be made semi-permanent without having to have them on the command line.
+* Machine types now vary depending on platform; NFS version set to 0x05 and LSB matches main bridge version (&22). Machine types are:
+  * Manufacturer
+    * &EC - Generic (or unknown)
+    * &EE - Raspberry Pi
+  * Machine type
+    * &EB - Unknown non-ARM
+    * &EC - Unknown ARM
+    * &ED - Pi 3
+    * &EE - Pi 4
+    * &EF - Pi 5 (bridge will run but the hardware is incompatible at present)
 
 # Firewalls
 
