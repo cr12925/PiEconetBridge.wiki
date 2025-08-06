@@ -44,11 +44,11 @@
     * &EC - Generic (or unknown)
     * &EE - Raspberry Pi
   * Machine type
-    * &EB - Unknown non-ARM
-    * &EC - Unknown ARM
-    * &ED - Pi 3
+    * &E0 - Unknown non-ARM
+    * &E1 - Unknown ARM
+    * &ED - Pi 5 (bridge will run but the hardware is incompatible at present)
     * &EE - Pi 4
-    * &EF - Pi 5 (bridge will run but the hardware is incompatible at present)
+    * &EF - Pi 3
 
 # Firewalls
 
