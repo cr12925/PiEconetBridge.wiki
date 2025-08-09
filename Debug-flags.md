@@ -4,6 +4,14 @@ Debugging (indeed any output at all barring fatal errors) is controlled by the c
 
 `"debug-level":3`
 
+# What the developers will want if you think you have a problem
+
+A good start is to provide:
+
+(i) The debug output from the bridge with the following command line flags (or the equivalent in your JSON): `-zz -piO -n40`
+(ii) Any part of your dmesg log which pertains to `econet-gpio` that happened at the same time
+(iii) A description of what you were doing and what appeared to go wrong.
+
 # Packet dumps
 
 There are two parameters to consider here, though neither is of any use without debugging turned on to some level (see above):
