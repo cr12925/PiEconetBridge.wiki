@@ -2,9 +2,9 @@
 
 Ok, we'll need some debug from you. A good start is to provide:
 
-(i) The debug output from the bridge with the following command line flags (or the equivalent in your JSON): `-zz -piO -n40`
-(ii) Any part of your dmesg log which pertains to `econet-gpio` that happened at the same time
-(iii) A description of what you were doing and what appeared to go wrong.
+* The debug output from the bridge with the following command line flags (or the equivalent in your JSON): `-zz -piO -n40`
+* Any part of your dmesg log which pertains to `econet-gpio` that happened at the same time
+* A description of what you were doing and what appeared to go wrong.
 
 # Econet hardware
 
