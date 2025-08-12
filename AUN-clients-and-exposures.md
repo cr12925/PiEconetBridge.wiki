@@ -83,7 +83,7 @@ The keys which can be used in each such station object are as below.
 | `fw-in` | String | Firewall chain name to apply to traffic received from the AUN station | `"fw-in":"AUN_IN"` |
 | `fw-out` | String | Firewall chain name to apply to traffic being sent to the AUN station | `"fw-out":"AUN_OUT"` |
 | `host` | String | IP address of station | `"host":"192.168.10.1"` |
-| `port` | Integer | Station AUN port number. If omitted, the default of 32768 will be used. | `"port":12345` |
+| `port` | Integer | Station AUN port number. If omitted, the default of 32768 will be used, _but_ is likely to conflict with the broadcast listener, which is always on port 32768 (this is not configurable). Using the default is therefore not advised unless the `host` parameter refers to an interface which cannot broadcast (since those interfaces will be ignored by the broadcast listener). | `"port":12345` |
 | `station` | Integer | Station number of the AUN client within the network | `"station":1` |
 
 Thus to define station 10.1 on host 192.168.10.1 port 12345 can be achieved by the following configuration fragment:
