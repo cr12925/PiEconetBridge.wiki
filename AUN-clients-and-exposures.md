@@ -83,7 +83,7 @@ The keys which can be used in each such station object are as below.
 | `fw-in` | String | Firewall chain name to apply to traffic received from the AUN station | `"fw-in":"AUN_IN"` |
 | `fw-out` | String | Firewall chain name to apply to traffic being sent to the AUN station | `"fw-out":"AUN_OUT"` |
 | `host` | String | IP address of station | `"host":"192.168.10.1"` |
-| `port` | Integer | Station AUN port number. If omitted, the default of 32768 will be used, _but_ is likely to conflict with the broadcast listener, which is always on port 32768 (this is not configurable). Using the default is therefore not advised unless the `host` parameter refers to an interface which cannot broadcast (since those interfaces will be ignored by the broadcast listener). | `"port":12345` |
+| `port` | Integer | Station AUN port number. If omitted, the default of 32768 will be used. | `"port":12345` |
 | `station` | Integer | Station number of the AUN client within the network | `"station":1` |
 
 Thus to define station 10.1 on host 192.168.10.1 port 12345 can be achieved by the following configuration fragment:
@@ -205,7 +205,7 @@ The keys which are permitted within a station exposure object are as follows:
 | `fw-in` | String | Firewall chain to apply to traffic arriving at the exposure | (None) | `"fw-in":"MyFirewall_IN" |
 | `fw-out` | String | Firewall chain to apply to traffic leaving the exposure towards an AUN client | (None) | `"fw-out":"MyFirewall_OUT" |
 | `host` | String | IP address to be used for exposure - mandatory. `*` signals all IP addresses on the host. | (None) | `"host":"172.17.1.1" |
-| `port` | Integer | UDP port number that the exposure will listen on - mandatory | (None) | `"port":32768` |
+| `port` | Integer | UDP port number that the exposure will listen on - mandatory. See note below on the use of port 32768. | (None) | `"port":32768` |
 | `station` | Integer | Station number to be exposed - mandatory | (None) | `"station":3` |
 
 Thus to expose station 3.254 via IP address 172.17.1.1 port 12345, the following configuration fragment could be used:
@@ -305,3 +305,11 @@ Then the following configuration fragment will expose network 3 on 172.17.3.stn 
   ... rest of configuration ...
 }
 ```
+
+### A note on using port 32768 for exposures
+
+Version 2.2 onwards of the bridge listens for broadcasts on port 32768 on all interfaces. This does not _stop_ you using port 32768 for exposures (which would be a bit crazy since it would stop "true AUN" machines communicating through the bridge). However, if you attempt to use port 32768 on, for example, your `eth0` interface, then it is likely your _non-broadcast_ traffic will end up being fed into the _broadcast_ listener. This may be remedied in the future.
+
+However, the solution for now is that if you want to expose a host on port 32768 what you need to do is expose it on an IP address which is attached to a non-broadcast interface, such as the loopback interface (typically named `lo`), using a technique similar to that documented above for exposing a whole network, _viz._ adding one or more IP addresses (or a whole subnet) to the loopback interface, and then ensuring that your client machines route that IP address or subnet to a reachable interface on your Pi (typically the `eth0` interface, but not necessarily), as illustrated above.
+
+If you follow that procedure - e.g. to expose a whole network in the way set out above - you'll find you _can_ safely expose all of the hosts on port 32768 and there won't be a clash with the broadcast listener. 
