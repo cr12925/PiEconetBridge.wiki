@@ -205,7 +205,7 @@ The keys which are permitted within a station exposure object are as follows:
 | `fw-in` | String | Firewall chain to apply to traffic arriving at the exposure | (None) | `"fw-in":"MyFirewall_IN" |
 | `fw-out` | String | Firewall chain to apply to traffic leaving the exposure towards an AUN client | (None) | `"fw-out":"MyFirewall_OUT" |
 | `host` | String | IP address to be used for exposure - mandatory. `*` signals all IP addresses on the host. | (None) | `"host":"172.17.1.1" |
-| `port` | Integer | UDP port number that the exposure will listen on - mandatory. See note below on the use of port 32768. | (None) | `"port":32768` |
+| `port` | Integer | UDP port number that the exposure will listen on - mandatory. See [note below](https://github.com/cr12925/PiEconetBridge/wiki/AUN-clients-and-exposures#a-note-on-using-port-32768-for-exposures) on the use of port 32768. | (None) | `"port":32768` |
 | `station` | Integer | Station number to be exposed - mandatory | (None) | `"station":3` |
 
 Thus to expose station 3.254 via IP address 172.17.1.1 port 12345, the following configuration fragment could be used:
@@ -246,7 +246,7 @@ These are the keys which can exist in an exposure object where it is exposing a 
 | `fw-out` | String | Firewall chain to apply to traffic leaving the exposures towards an AUN client | (None) | `"fw-out":"MyFirewall_OUT" |
 | `net-address` | String | IP network (or host, if sequential ports are used) on which to expose the network | (none) | `"net-address":"172.17.1.0"` |
 
-\* Default `base-port` is `10000 + (256 * network) + station` where `fixed-port` is false, or 32768 if `fixed-port` is true.
+\* Default `base-port` is `10000 + (256 * network) + station` where `fixed-port` is false, or 32768 if `fixed-port` is true. See [note below](https://github.com/cr12925/PiEconetBridge/wiki/AUN-clients-and-exposures#a-note-on-using-port-32768-for-exposures) on the use of port 32768.
 
 ### Exposing a whole network on a single IP address
 
