@@ -71,7 +71,7 @@ The options are essentially those available under the `*FSCONFIG` command (see t
 
 ### HEADING
 
-Display a menu heading within the menu, separate to the title. Use the key `heading-text` to set the text. E.g. 
+Display a menu heading within the menu, separate to the title. Use the key `heading-text` to set the text. You still need a `description` key but it can be empty. E.g. 
 
 ```
 {
@@ -80,10 +80,11 @@ Display a menu heading within the menu, separate to the title. Use the key `head
     {
        "name":"My menu",
        "title":"My menu title", 
-       "entries": [
+       "items": [
          {
            "type":"HEADING",
-           "heading-text":"File server operations"
+           "heading-text":"File server operations",
+           "description":""
          }
        ]
     }
@@ -107,7 +108,7 @@ Change menu to that specified. For example:
     {
        "name":"My menu",
        "title":"My menu title", 
-       "entries": [
+       "items": [
          {
            "key":"M",
            "type":"MENU",
@@ -133,7 +134,7 @@ Run a local script using `/bin/bash` - though you must be very careful to ensure
     {
        "name":"My menu",
        "title":"My menu title", 
-       "entries": [
+       "items": [
          {
            "key":"S",
            "type":"SCRIPT",
