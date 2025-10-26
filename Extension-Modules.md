@@ -90,6 +90,45 @@ If the `eb_module_register()` function returns `NULL`, this is an error conditio
 
 The `...init()` function should return 1 for success, or 0 for failure. The bridge will exit on such an initialization failure, with a debug message.
 
+### Example function
+
+```
+uint8_t foo_module_init(void *d, struct json_object *config)
+{
+
+  struct __eb_device *device = (struct __eb_device *) d;
+  struct __eb_device_module *module = NULL;
+
+  /* Tell the user we're initializing at debug level 1 */
+
+  eb_debug (0, 1, "FOO", "Local    %3d.%3d FOO Server initializing", device->net, device->local.stn);
+
+  /* Register, and request 1k of private workspace */
+
+  module = eb_module_register (device, "FOO", 1024);  
+
+  if (!module) /* Obviously don't do this if you ask for 0 bytes of memory... */
+  {
+    /* Report the error in debug */
+    eb_debug (0, 1, "FOO", "Local    %3d.%3d FOO Server unable to register private workspace", device->net, device->local.stn);
+
+    /* Failure return */
+    return 0;
+  }
+
+  /* Store our four core functions */
+
+  module->module_init = foo_module_init;
+  module->module_start = foo_module_start;
+  module->module_stop = foo_module_stop;
+  module->module_exit = foo_module_exit;
+
+  /* Return success */
+
+  return 1;
+}
+```
+
 ## `...start()` (e.g. `hello_module_start()`)
 
 ### Prototype
@@ -103,3 +142,65 @@ As with the `...init()` function, the first parameter must be cast to a `struct 
 ### Functionality
 
 This function is called when the bridge needs to start your module running. It will be called during the divert device's startup routine if the `module_autostart` field is set to 1. Otherwise it will only be called when something causes it to be called. In the future, the only likely cause of that will be a menu item in the `FAST` server, though at present that function is not implemented, so leaving `module_autostart` set to 1 in the `...init()` function is the only way to get your module to start at present.
+
+By the time this function is called, your module will be registered with the divert it's attached to, but will not be running in any meaningful way, or be capable of receiving traffic. The `...start()` function therefore needs to request the ports it wants, allocate any private storage space it needs, and start (and detach) its worker thread. It then needs to set the `module_started` field in its module struct to 1.
+
+### Return value
+
+0 for failure, 1 for success.
+
+### Example function
+
+```
+uint8_t foo_module_start (void *d, struct __eb_device_module *module)
+{
+  struct __eb_device *device = (struct __eb_device *) d;
+
+  int error;
+
+  /* Check if module already started */
+
+  if (module->module_started)
+  {
+    /* Output debug message */
+    eb_debug (0, 1, "FOO", "Local    %3d.%3d Attempt to start FOO module when it was already started", device->net, device->local.stn);
+    return 0; /* Error return */
+  }
+
+  /* Use eb_malloc() to allocate any more private workspace you need here, beyond what you asked for with eb_module_register() in ...init() */
+
+  if ((error = pthread_create(&(module->module_thread), NULL, foo_module_worker, d)))
+  {
+    /* Output a debug message */
+    eb_debug (0, 1, "FOO", "Local    %3d.%3d Unable to start FOO server (error %d)", device->net, device->local.stn, error);
+
+    return 0; /* Failure result */k
+  }
+
+  /* Detach the thread so it does not have to be pthread_join()ed */
+
+  pthread_detach (module->module_thread);
+
+  /* Allocate the port number(s) you want - e.g. here, &C0 - using the EB_PORT_SET macro */
+
+  EB_PORT_SET (device, ports, 0xC0, foo_module_traffic_handler, device);
+
+  /* Note: EB_PORT_SET macro parameters as follows:
+     device - the parent divert device
+     ports - do *not* use anything other than 'ports' here: it is the name of a struct within the device.
+     0xC0 - the port number you want. Note, if your port is already in use, you'll overwrite its current setting - no checks are presently done
+     foo_module_traffic_handler - name of your traffic handler function for this port (you can have more than one handler). See below as to the prototype
+     device - the parent divert device (again - don't ask)
+  */
+
+  /* Flag the module as started */
+
+  module->module_started = 1;
+
+  /* Return success */
+
+  return 1;
+}
+```
+
+
