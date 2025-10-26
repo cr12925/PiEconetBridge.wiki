@@ -58,7 +58,7 @@ This function is called once and only once, when the bridge is reading its confi
 This function is not intended to start the module; there is a separate `...start()` function to do that. This function is to perform "pre-start" administrative functions as follows:
 
 * Calls the `eb_module_register()` function. This function does two things:
-* * First, it creates a module registration structure of type `struct __eb_device_module` within the divert. That structure is defined as follows, each individual module having one of these structs in a linked list in the divert device's main storage:
+  * First, it creates a module registration structure of type `struct __eb_device_module` within the divert. That structure is defined as follows, each individual module having one of these structs in a linked list in the divert device's main storage:
 ```
 struct __eb_device_module {
         unsigned char   module_name[9]; /* 8 characters, used in findserver */
@@ -75,12 +75,12 @@ struct __eb_device_module {
         struct __eb_device_module       *next; /* Next module in chain */
 };
 ```
-* * The `module_name` and `module_ws` fields will be completed by the `eb_module_register` function. It will also initialize:
-* * * `module_started` to 0
-* * * `module_autostart` to 1 (so that when the divert device is initialized, it will start the module automatically, by calling its `...start()` function
-* * * `module_mutex` (as an initialized mutex)
-* * * `module_cond` (as an initialized condition)
-* * The second function of the `eb_module_register()` function is to allocate private workspace of the size specified in its second parameter (which can be 0 if none is required). It will put the pointer to that workspace in the `module_ws` parameter.
+  * The `module_name` and `module_ws` fields will be completed by the `eb_module_register` function. It will also initialize:
+    * `module_started` to 0
+    * `module_autostart` to 1 (so that when the divert device is initialized, it will start the module automatically, by calling its `...start()` function
+    * `module_mutex` (as an initialized mutex)
+    * `module_cond` (as an initialized condition)
+  * The second function of the `eb_module_register()` function is to allocate private workspace of the size specified in its second parameter (which can be 0 if none is required). It will put the pointer to that workspace in the `module_ws` parameter.
 * The `...init()` function should then populate the `module_{init, start, stop, exit}` pointers. They must all exist.
 * The `...init()` function _may_ alter the `module_autostart` parameter.
 
@@ -103,9 +103,9 @@ uint8_t foo_module_init(void *d, struct json_object *config)
 
   eb_debug (0, 1, "FOO", "Local    %3d.%3d FOO Server initializing", device->net, device->local.stn);
 
-  /* Register, and request 1k of private workspace */
+  /* Register, and request enough private workspace to store a pointer for our packet queue */
 
-  module = eb_module_register (device, "FOO", 1024);  
+  module = eb_module_register (device, "FOO", sizeof (void *));  
 
   if (!module) /* Obviously don't do this if you ask for 0 bytes of memory... */
   {
@@ -167,6 +167,8 @@ uint8_t foo_module_start (void *d, struct __eb_device_module *module)
     return 0; /* Error return */
   }
 
+  /* Might be a good idea to re-initialize the mutex & conditions here */
+
   /* Use eb_malloc() to allocate any more private workspace you need here, beyond what you asked for with eb_module_register() in ...init() */
 
   if ((error = pthread_create(&(module->module_thread), NULL, foo_module_worker, d)))
@@ -203,4 +205,315 @@ uint8_t foo_module_start (void *d, struct __eb_device_module *module)
 }
 ```
 
+## `..._stop()` function (e.g. `foo_module_stop()`)
 
+### Prototype
+
+`uint8_t foo_module_stop (void *d, struct __eb_device_module *module)`
+
+### Functionality
+
+This function should stop your worker thread, de-allocate any further private workspace the module has allocated (beyond that pointed to by `module_ws` in the `module` struct), and release any ports the module has taken - and then set `module_started` to 0.
+
+### Return value
+
+0 for failure, 1 for success.
+
+### Example function
+
+```
+uint8_t foo_module_stop (void *d, struct __eb_device_module *module)`
+{
+  struct __eb_device *device = (struct __eb_device *) d;
+
+  int error;
+
+  /* Refuse if we are not started */
+
+  if (module->module_started == 0)
+  {
+    /* Flag the error to the user */
+    eb_debug (0, 1, "FOO", "Local    %3d.%3d Request to stop FOO module which was not started", device->net, device->local.stn);
+
+    /* Return failure */
+
+    return 0;
+  }
+
+  /* Tell the user we're stopping */
+
+  eb_debug (0, 1, "FOO", "Local    %3d.%3d Stopping FOO module", device->net, device->local.stn);
+
+  /* Kill our worker thread */
+
+  if (module->module_thread)
+  {
+    if ((error = pthread_cancel(module->module_thread)))
+    {
+      eb_debug (0, 1, "FOO", "Local    %3d.%3d Unable to kill FOO worker thread", device->net, device->local.stn);
+      return 0;
+    }
+   
+    module->module_thread = 0;
+  }
+
+  /* Release port(s) - here &C0 */
+
+  EB_PORT_CLR (device, ports, 0xC0);
+
+  /* Clean up any other workspace you may have allocated here */
+
+  /* Flag module as stopped */
+
+  module->module_started = 0;
+
+  /* Return success */
+
+  return 1;
+}
+```
+
+## `...exit()` function (e.g. `foo_module_exit()`)
+
+### Prototype
+
+`uint8_t foo_module_exit(void *d, struct __eb_device_module *module)`
+
+### Functionality
+
+This function should release the private workspace allocated by the `...init()` function using the `eb_module_deregister()` function. This function should stop the module if (but only if) it is running.  
+
+### Return value
+
+0 for failure, 1 for success.
+
+### Example function
+
+```
+uint8_t foo_module_exit (void *d, struct __eb_device_module *module)
+{
+ 
+  struct __eb_device_module * device = (struct __eb_device *) d;  
+
+  /* Tell the user */
+
+  eb_debug (0, 1, "FOO", "Local    %3d.%£d FOO Module exiting", device->net, device->local.stn);
+
+  /* Stop it, if it's running */
+
+  if (module->module_started)
+    foo_module_stop (d, module);
+
+  /* De-register */
+
+  eb_module_deregister (d, module);
+
+  /* Return success */
+
+  return 0;
+
+}
+```
+
+## Traffic handling function
+
+### Prototype
+
+`void foo_module_traffic_handler (struct __econet_packet_aun *p, uint16_t length, void *d)`
+
+### Parameters
+
+`p` is a pointer to a `struct __econet_packet_aun` - see definition in `econet-gpio-consumer.h`.
+`length` is the number of valid data bytes in the `p->p.data` field + 12 for the header. Note: although the maximum size of this data field is 32768, the actual allocated memory may be a maximum of `length` so do not try to use apparently unused buffer space in this field for anything else.
+`d` is a pointer to the device on which the traffic arrived. It must be cast to a `struct __eb_device *`.
+
+### Functionality
+
+Your traffic handler should do no more than put the traffic on a queue for the worker thread (under `module_mutex` provided in the `module` struct) and wake the worker thread on its condition, and then return. This function sits in the critical path of traffic handling on the divert device thread, so any delay will disrupt traffic flow.
+
+### Return value
+
+None.
+
+### Example function 
+
+```
+void foo_module_traffic_handler (struct __econet_packet_aun *p, uint16_t length, void *d)
+{
+  struct __eb_device *device = (struct __eb_device *) d;
+  struct __econet_packet_aun *packet; /* Our copy of the packet */
+  struct __eb_packetqueue *q, *new_q; /* Pointers to the current packet queue, and a pointer for a new entry on that queue */
+
+  /* Lock our worksapce */
+
+  pthread_mutex_lock (&(module->module_mutex));
+
+  /* Allocate space to copy the packet - the device will free p when this function returns, so we must copy it */
+
+  packet = eb_malloc(__FILE__, __LINE__, "FOO", "Allocate memory for packet copy", length);  
+
+  /* Copy the packet */
+
+  memcpy (packet, p, length);
+
+  /* Create a new queue entry */
+
+  new_q = eb_malloc(__FILE__, __LINE__, "FOO", "Memory for new packet queue entry", sizeof (struct __eb_packetqueue));
+
+  /* Initialize the queue entry */
+
+  new_q->p = packet;
+  new_q->length = length;
+  new_q->n = NULL; /* n for 'next' in queue */
+
+  /* Add the packet onto our queue */
+
+  q = (struct __eb_packetqueue *) module->module_ws;
+
+  /* Locate end of queue */
+
+  while (q && q->n)
+    q = q->n;
+
+  if (!q) /* Queue was empty */
+    q = new_q;
+  else
+    q->n = new_q; /* Update pointer on last queue entry */
+
+  eh_debug (0, 4, "FOO", "Local    %3d.%3d FOO processing traffic at %p length %d", 
+    device->net, device->local.stn,
+    packet, length);
+
+  /* Unlock */
+
+  pthread_mutex_unlock(&(module->module_mutex));
+
+  /* Wake the worker thread */
+
+  pthread_cond_signal(&(module->module_cond));
+
+  /* Exit */
+
+  return;
+}
+```
+
+## Worker thread example
+
+```
+void * foo_module_worker (void *d)
+{
+  struct __eb_device *device = (struct __eb_device *) d;
+  struct __eb_device_module *module;
+  struct __eb_packetqueue *q;
+  struct __eb_econet_packet_aun *p, *reply;
+
+  /* Get address of our module workspace */
+
+  module = eb_device_get_data (d, "FOO");
+
+  /* Check for failure - this should never fail! */
+
+  if (!module)
+  {
+    eb_debug (0, 1, "FOO", "Local    %3d.%3d FOO module unable to get private worksapce address. Serious failure.", device->net, device->local.stn);
+    return NULL;
+  }
+
+  /* Lock our mutex */
+
+  pthread_mutex (&(module->module_mutex));
+
+  /* Worker thread loop, sleeps on condition - use timedwait if you need to do periodic garbage collection or the like */
+
+  while (pthread_cond_wait(&(module->module_cond), &(module->module_mutex)) == 0)
+  {
+    /* By here, pthreads will be re-acquired the mutex for you, so you can safely check the traffic queue */
+
+    /* Process our traffic queue, whose head is in the module_ws pointer */
+    
+    q = (struct __eb_packetqueue *) module->module_ws;
+
+    while (q)
+    {
+      struct __eb_packetqueue *q_tmp;
+
+      /* Allocate a reply packet */
+
+      reply = eb_malloc(__FILE__, __LINE__, "FOO", "Allocate reply packet", 33); /* Enough space for 12-byte header and 'Hello there, nnn.sss' and a carriage return */
+
+      /* Set up the source, destination, traffic type, etc. */
+      reply->p.srcnet = device->net; /* net num for our device */
+      reply->p.srcstn = device->local.stn; /* Us */
+      reply->p.dstnet = q->p.p.srcnet; /* Destination net is the source net of the incoming packet */
+      reply->p.dststn = q->p.p.srcstn; /* Ditto station */
+   
+      reply->p.aun_ttype = ECONET_AUN_DATA; /* DATA packet type */
+      reply->p.port = 0xC0; /* Reply on same port number */
+      reply->p.ctrl = 0x80; /* Fixed ctrl byte value */
+
+      /* Put the reply message in the data portion */
+      
+      snprintf(reply->p.data, 21, "Hello there, %d.%d%c", q->p.p.srcnet, q->p.p.srcstn, 0x0D);
+
+      /* Send it off */
+
+      eb_raw_send(device, reply, 21);
+
+      /* Free up the incoming packet */
+
+      eb_free (__FILE__, __LINE__, "FOO", "Free incoming traffic packet", q->p);
+
+      /* Splice it off the queue */
+
+      q_tmp = q;
+ 
+      q = q->n;
+
+      /* Free the packet queue entry */
+
+      eb_free (__FILE__, __LINE__, "FOO", "Free incoming packetqueue entry", q_tmp);
+
+    }
+
+    /* Update the queue head */
+
+    module->module_ws = q;
+
+    /* End of loop, go back to sleep on the cond_wait above */
+
+  }
+
+  return NULL;
+}
+```
+  
+# Utility functions available within the bridge
+
+(Work in progress)
+
+## `eb_malloc` - Allocate memory
+
+_Please_ do not just use `malloc()` or similar...
+
+## `eb_free` - Free memory
+
+_Please_ do not just use `free()`.
+
+## `eb_module_register` - Register module on a device
+
+Source code appears in `modules/econet-hpbridge-modules.c` for reference.
+
+## `eb_module_deregister` - Deregister module from a device
+
+Source code appears in `modules/econet-hpbridge-modules.c` for reference.
+
+## `eb_raw_send` - Send a packet into the bridge's routing system, and allocate a sequence number
+
+## `eb_raw_send_with_callback` - As `eb_raw_send` but registering a callback function for transmission statistics
+
+## `eb_module_get_data` - Obtain address of the module's private workspace on its parent device
+
+Source code appears in `modules/econet-hpbridge-modules.c` for reference.
+  
+  
