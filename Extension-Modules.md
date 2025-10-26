@@ -21,12 +21,12 @@ The essential steps to implementing a module are these:
 
 * Create a C source file in the utilities/modules directory. This will be compiled automatically on the next make. It contains your module source code.
 * The module source must provide the following six functions as a minimum:
-* * An `...init()` function which is called with the address of the parent divert's device struct and a JSON object pointing to the configuration object for the module. The function should register the module (which includes a request for 0 or more bytes of private storage), and storing the addresses of the start, stop and exit functions in the module's per-device configuration.
-* * A `...start()` function which should request the ports the server needs, create a thread which is the module's main loop, and detach it. It should set the module's `started` flag to 1.
-* * A `...stop()` function which should kill the module's thread and release any ports it might be using, release any memory allocation by the worker thread (under mutex please!), and set the `started` flag to 0.
-* * An `...exit()` function which should release the module registration and do any other cleaning up.
-* * The worker thread function
-* * A traffic handling function to which the bridge will send traffic for the ports requested by the module. This function should _not_ do anything heavyweight as it is in the critical traffic handling path of the bridge. Instead it should put the traffic on a queue (probably managed within the private workspace, ideally using the bridge's existing packet queue structures but it is not compulsory), and wake the worker thread. The function should be capable of having more than one packet on the queue at once, and will need to manage that queue under a mutex.
+  * An `...init()` function which is called with the address of the parent divert's device struct and a JSON object pointing to the configuration object for the module. The function should register the module (which includes a request for 0 or more bytes of private storage), and storing the addresses of the start, stop and exit functions in the module's per-device configuration.
+  * A `...start()` function which should request the ports the server needs, create a thread which is the module's main loop, and detach it. It should set the module's `started` flag to 1.
+  * A `...stop()` function which should kill the module's thread and release any ports it might be using, release any memory allocation by the worker thread (under mutex please!), and set the `started` flag to 0.
+  * An `...exit()` function which should release the module registration and do any other cleaning up.
+  * The worker thread function
+  * A traffic handling function to which the bridge will send traffic for the ports requested by the module. This function should _not_ do anything heavyweight as it is in the critical traffic handling path of the bridge. Instead it should put the traffic on a queue (probably managed within the private workspace, ideally using the bridge's existing packet queue structures but it is not compulsory), and wake the worker thread. The function should be capable of having more than one packet on the queue at once, and will need to manage that queue under a mutex.
 * Include the 8-character name and `...init()` function name in the static structure within `include/econet-hpbridge-modules.h`
 
 # Sample code
