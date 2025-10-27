@@ -515,5 +515,14 @@ Source code appears in `modules/econet-hpbridge-modules.c` for reference.
 ## `eb_module_get_data` - Obtain address of the module's private workspace on its parent device
 
 Source code appears in `modules/econet-hpbridge-modules.c` for reference.
+
+# Safe-to-read parts of the `struct __eb_device`
+
+The following fields in the `struct __eb_device` may safely be read. Anything else may well be volatile or is only readable under a lock that you shouldn't be taking!
+
+|---|---|
+| Field | Content |
+|---|---|
+
   
   
