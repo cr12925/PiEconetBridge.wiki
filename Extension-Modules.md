@@ -562,6 +562,8 @@ Does the same as `eb_raw_send` but, when the packet has existed the bridge (e.g.
 
 The `struct __econet_packet_timings` is defined in `econet-hpbridge.h` and contains nano-second timings for the phases of packet transmission on an Econet. If a particular field is 0 when you get the structure, that part of the transmission was inapplicable on the transmission device. Even on Trunks, etc., various fields get filled in even though the transmission is not on Econet, so that a "time from enqueue to leaving the bridge" can be calculated.
 
+**Note:** Please _do not_ do anything which takes any appreciable time whilst in your callback function, because it is called in the critical path of device packet processing and will slow up traffic flow.
+
 ## `eb_module_get_data` - Obtain address of the module's private workspace on its parent device
 
 Source code appears in `modules/econet-hpbridge-modules.c` for reference.
