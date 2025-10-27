@@ -496,33 +496,96 @@ void * foo_module_worker (void *d)
 
 _Please_ do not just use `malloc()` or similar...
 
-## `eb_free` - Free memory
+`void * eb_malloc (__FILE__, __LINE__, <module>, <description>, <size>)`
+
+Never put anything but `__FILE__` and `__LINE__` as the first two parameters.
+`<module>` is a string identifying the part of the bridge requesting memory; it needs to match what you use on `eb_free()` please.
+`<description>` is text to describe what the allocation is for, for debug purposes. Note, no varargs apply here. E.g. "Storage for new packet".
+`<size>` is the number of bytes requested.
+
+Returns a pointer, or NULL if unsuccessful (though if unsuccessful, it is also possible it will exit the bridge because something must be pretty wrong.
+
+The pointer will be to memory which has been `calloc()`ed, and thus zero'd.
+
+## `eb_free` - Free allocated memory
 
 _Please_ do not just use `free()`.
+
+`void eb_free(__FILE__, __LINE__, <module>, <description>, <pointer>)`
+
+Please _always_ use `__FILE__` and `__LINE__` as the first two parameters.
+`<module>` and `<description>` correspond to the same parameters for `eb_malloc()` and are for debug purposes.
+`<pointer>` is the memory to free. If you could, please, just stick to freeing memory that you allocated, instead of someone else, that would be helpful.
 
 ## `eb_module_register` - Register module on a device
 
 Source code appears in `modules/econet-hpbridge-modules.c` for reference.
 
+`struct __eb_device_module * eb_module_register (void * <device>, unsigned char * <module_name>, uint32_t <bytes>)`
+
+Attach module named `<module_name>` (maximum 8 characters) to device `<device>` (which is a `struct __eb_device` but with a `void *` pointer, and allocate `<bytes>` private workspace (pointer stored in the `module_ws` field of the resulting `struct __eb_device_module`.
+
+Returns NULL if the memory can't be allocated or something else goes wrong.
+
 ## `eb_module_deregister` - Deregister module from a device
 
 Source code appears in `modules/econet-hpbridge-modules.c` for reference.
 
+Removes the association created by `eb_module_register()` - but does not free the private workspace: that is something to be done in the module's `...exit()` function.
+
+`void eb_module_deregister (void * <device>, struct __eb_device_module * <module>)`
+
+`<device>` is a `struct __eb_device *` cast to `void *`.
+
+Once completed, the `struct __eb_device_module` will no longer be valid, and the pointer to private workspace within it will be inaccessible.
+
 ## `eb_raw_send` - Send a packet into the bridge's routing system, and allocate a sequence number
 
+`uint16_t eb_raw_send (struct __eb_device * <source_device>, struct __econet_packet_aun * <packet>, uint16_t <length>)`
+
+Send the packet at `<packet>` from device `<source_device>`, having total packet length `<length>`. The return value is the number of bytes put on the input queue of the next hop device, but is conventionally ignored. `<device>` will be the device you are calling the function from. The bridge will work out the next available AUN sequence number for your packet and insert it. 
+
+This is a wrapper round `eb_raw_send_with_callback()` which simply sets the callback parameters to NULL.
+
 ## `eb_raw_send_with_callback` - As `eb_raw_send` but registering a callback function for transmission statistics
+
+`uint16_t eb_raw_send_with_callback (struct __eb_device * <device>, struct __econet_packet_aun * <packet>, uint16_t <length>, timing_callback_func <callback_function>, void * <callback_data>)`
+
+Does the same as `eb_raw_send` but, when the packet has existed the bridge (e.g. onto an Econet or down a Trunk), the bridge will call `<callback_function>` (in the example below, `foo_module_callback`) with parameters as follows:
+
+`void foo_module_callback (struct __econet_packet_aun * <packet>, struct __econet_packet_timings * <timings>, void * <device>, void * <callback_data>)`
+
+`<packet>` is the packet transmitted - which can be identified, for example, by sequence number.
+`<timings>` is described below.
+`<device>` is the device that sourced the packet (but requires casting to `struct __eb_device *`).
+`<callback_data>` is the pointer provided with that name to `eb_raw_send_with_callback`.
+
+The `struct __econet_packet_timings` is defined in `econet-hpbridge.h` and contains nano-second timings for the phases of packet transmission on an Econet. If a particular field is 0 when you get the structure, that part of the transmission was inapplicable on the transmission device. Even on Trunks, etc., various fields get filled in even though the transmission is not on Econet, so that a "time from enqueue to leaving the bridge" can be calculated.
 
 ## `eb_module_get_data` - Obtain address of the module's private workspace on its parent device
 
 Source code appears in `modules/econet-hpbridge-modules.c` for reference.
 
+`struct __eb_device_module * eb_module_get_data (void * <device>, unsigned char * <module_name>)`
+
+Looks up `<module_name>` in the list of modules registered with `<device>` and returns either the address of its corresponding `struct __eb_device_module` or NULL if not found.
+
 # Safe-to-read parts of the `struct __eb_device`
 
 The following fields in the `struct __eb_device` may safely be read. Anything else may well be volatile or is only readable under a lock that you shouldn't be taking!
 
-|---|---|
 | Field | Content |
 |---|---|
+| `config` | Configuration bits - but these will not have a useful meaning on a divert device |
+| `net` | Network number of the device |
+| `local.stn` | Station number of the divert device |
+| `local.printers` | Static list of printers; NULL if none |
+| `local.print_handler` | Filename of print handler |
+| `local.fast_menu` | The *FAST menu definitions |
+| `local.teletext_root` | Root directory of the teletext server's page storage, NULL if no teletext server |
+| `local.teletext_hdr_broadcast` | 1 if the teletext server does header broadcasts |
+| `type` | Will always be `EB_DEF_LOCAL` for a divert device |
 
+But that really is about it.
   
   
