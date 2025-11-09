@@ -4,7 +4,7 @@ With v2.2, the bridge will vary the 2-byte machine type codes which are returned
 
 # Type codes returned
 
-| Manufacturer Description |
+| Manufacturer | Description |
 | :--: | :-- |
 | `&EC` | Generic |
 | `&EE` | Raspberry Pi |
