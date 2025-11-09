@@ -7,11 +7,11 @@ With v2.2, the bridge will vary the 2-byte machine type codes which are returned
 | Manufacturer | Machine type | Description |
 | :--: | :--: | :-- |
 | `&EE` | | Raspberry Pi |
-| | `&E1` | Unknown |
-| | `&EC` | Zero 2W |
-| | `&ED` | 5 |
-| | `&EE` | 4 |
-| | `&EF` | 3 | 
+| | `&E2` | Pi Zero 2W |
+| | `&E3` | Unknown Pi |
+| | `&ED` | Pi 5 |
+| | `&EE` | Pi 4 |
+| | `&EF` | Pi 3 | 
 | `&EC` | | Generic |
 | | `&EB` | Non-ARM |
 | | `&EC` | ARM |
