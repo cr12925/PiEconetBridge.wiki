@@ -249,7 +249,7 @@ When this option is set, where the directory permissions are `WR/R` (optionally 
 
 If set, users will own files below and within their home directory and nowhere else. (In its default configuration, with `ACORNHOME` **off**, the FS will allow the setting of ownership on individual files and directories irrespective of their location.)
 
-### `COLONMAP`
+### `COLONMAP` (alias `INFCOLON`)
 
 If set, will use `:` instead of `.` as the separator between a filename and the `inf` extension where `.inf` files are being used to store file attributes such as load, exec, ownership, home directory flags etc.. This enables the continued use of `inf` files	where filenames in the filestore contain a `.` in the Unix-environment, which is translated to `/` in Acorn. Without this set, the effect is that all the `.inf` files become visible to acorn clients as `xxx/inf`.
 
@@ -273,6 +273,10 @@ Set default file/directory permissions. If `<access>` starts with "D" then defau
 `*FSCONFIG FSDEFPERM DR/R`
 
 **Warning** Please Note! This all works fine on 8 bit clients. However, RISC OS's GUI and Task Window both use the FS "Set Object Info" call which, from the GUI, implies WR/R on all directories it seems. So this command will **NOT** do what is expected on RISC OS. This 	  cannot be helped, it seems!
+
+### `INFCOLON`
+
+See `COLONMAP`.
 		
 ### `LIBRARY`
 
