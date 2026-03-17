@@ -398,4 +398,4 @@ Suppose your network looks like this:
 
 # TO DO
 
-This page needs updating to deal with AUN broadcasts, and the AUN extended gateway.
+This page needs updating to deal with AUN broadcasts, and the [AUN extended gateway](https://github.com/cr12925/PiEconetBridge/wiki/The-AUN%E2%80%90extended-gateway).
