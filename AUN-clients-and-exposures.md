@@ -8,7 +8,7 @@ Similarly, the bridge needs to know which AUN devices it should communicate with
 
 What follows is a description, first, of how to configure AUN stations, and then dynamic AUN stations. Then, since defining AUN stations is not enough for them to be able to communicate with something in the bridge or beyond it, the subsequent section explains how to configure exposures in a simple system. 
 
-Note that there is a - separate - AUN gateway feature, which obviates the need to expose large numbers of hosts - though at present only the BeebEm emulator actually has an implementation that talks to the gateway, and even then it is (at the time of writing) only in its development branch.
+Note that there is a - separate - [AUN gateway feature](https://github.com/cr12925/PiEconetBridge/wiki/The-AUN%E2%80%90extended-gateway), which obviates the need to expose large numbers of hosts - though at present only the BeebEm emulator actually has an implementation that talks to the gateway, and even then it is (at the time of writing) only in its development branch.
 
 Finally, firewall chains can be applied to AUN clients (including dynamic AUN clients) and those features are explained at the relevant stage in what follows.
 
