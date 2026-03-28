@@ -61,7 +61,7 @@ If you are installing on an operating system other than Pi OS (including on x86/
 
 To install the necessary packages, run this command:
 
-`sudo apt install libexplain51 libexplain-dev libexplain-doc libssl-dev libglib2.0-dev cmake libssh2-1-dev libjson-c-dev`
+`sudo apt install libexplain51 libexplain-dev libexplain-doc libssl-dev libglib2.0-dev cmake libssh2-1-dev libjson-c-dev libsystemd-dev`
 
 If your platform does not have libexplain (some don't), then there is no loss of functionality but a reduction in a small amount of error reporting. You can cause the system to build without libexplain by running the following command from the top level directory:
 
