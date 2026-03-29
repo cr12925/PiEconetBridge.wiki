@@ -28,6 +28,11 @@ If output _was_ produced when you ran `lsmod` then your driver is loaded, but is
 
 ***
 
+# Kernel module
+
+## What is `module-fast` ?
+
+It's experimental and not working is what it is. Don't use it. (No, really.)
 
 # File server
 
