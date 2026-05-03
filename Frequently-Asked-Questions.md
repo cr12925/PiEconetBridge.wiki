@@ -44,20 +44,22 @@ In essence, on a running system you need to compile it up, remove the old module
 
 ```
 cd module-fast
-
 make
-
 sudo systemctl stop econet-hpbridge
-
 sudo rmmod econet-gpio
-
 make
-
 make reload
-
 cd ../utilities
-
 ./econet-hpbridge [put your command line options here]
+```
+
+You should be able to start & stop your bridge (on the command line) in a conventional way. If the module locks up, go back into the `module-fast` directory and do `make reload` again.
+
+To switch back to your old module, either reboot or (if you don't want to reboot), stop your bridge and do the following:
+```
+cd {repo directory}/module
+sudo rmmod econet-fast
+make reload
 ```
 
 # File server
