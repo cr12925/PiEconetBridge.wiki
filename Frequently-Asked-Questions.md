@@ -32,7 +32,11 @@ If output _was_ produced when you ran `lsmod` then your driver is loaded, but is
 
 ## What is `module-fast` ?
 
-It's experimental and not working is what it is. Don't use it. (No, really.)
+It's an experimental new kernel module being developed to assist with porting the IRQ routines to a Pi Pico. It is API-compatible with the old module and is a drop-in replacement, but is /very very/ alpha. On the face of it, it is generally more reliable at flagfilling and so on than the old module, and so under heavy load it already causes fewer problems. However, it is absolutely likely to cause kernel panics and other undesirable stuff. Try it if you like, but please don't ask for support as yet! Some of its advantages are:
+
+* It splits the IRQ routine into two halves /and/ uses a workqueue, so the heavy lifting is all gone out of the IRQ handler. This means it interferes with other IRQs and general system performance a lot less than the old one.
+* As much as possible of the ADLC communications happens in a fast path, hard IRQ handler. This improves its general performance, and means it can run the bridge on a clock of 4/1 or 4.5/1 (i.e. faster than the previous maximum clock speed of 5/1), though even on a Pi 4, a clock of 4.0/1 will be a bit lumpen - though it seems reliable.
+* It has a whole new AUN state machine which detects and resolves problems rather better than the old one.
 
 # File server
 
