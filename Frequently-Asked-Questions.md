@@ -38,6 +38,21 @@ It's an experimental new kernel module being developed to assist with porting th
 * As much as possible of the ADLC communications happens in a fast path, hard IRQ handler. This improves its general performance, and means it can run the bridge on a clock of 4/1 or 4.5/1 (i.e. faster than the previous maximum clock speed of 5/1), though even on a Pi 4, a clock of 4.0/1 will be a bit lumpen - though it seems reliable.
 * It has a whole new AUN state machine which detects and resolves problems rather better than the old one.
 
+## How to I try `module-fast` ?
+
+In essence, on a running system you need to compile it up, remove the old module, load `module-fast` and then (ideally) use your bridge on the command line instead of from a service. The following should achieve that (assuming you are already in the repo top level directory). It is *not* recommended that you install `module-fast` using `make install` - it is not likely to end well (yet).
+
+`
+cd module-fast
+make
+sudo systemctl stop econet-hpbridge
+sudo rmmod econet-gpio
+make
+make reload
+cd ../utilities
+./econet-hpbridge [put your command line options here]
+`
+
 # File server
 
 ## Why do directories show as `DWR/R` (or similar) instead of `D/` like they do on Acorn L3 servers ?
