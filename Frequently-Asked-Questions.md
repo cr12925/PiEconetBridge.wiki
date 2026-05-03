@@ -42,7 +42,7 @@ It's an experimental new kernel module being developed to assist with porting th
 
 In essence, on a running system you need to compile it up, remove the old module, load `module-fast` and then (ideally) use your bridge on the command line instead of from a service. The following should achieve that (assuming you are already in the repo top level directory). It is *not* recommended that you install `module-fast` using `make install` - it is not likely to end well (yet).
 
-`
+```
 cd module-fast
 
 make
@@ -58,7 +58,7 @@ make reload
 cd ../utilities
 
 ./econet-hpbridge [put your command line options here]
-`
+```
 
 # File server
 
