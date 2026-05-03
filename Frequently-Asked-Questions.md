@@ -44,12 +44,19 @@ In essence, on a running system you need to compile it up, remove the old module
 
 `
 cd module-fast
+
 make
+
 sudo systemctl stop econet-hpbridge
+
 sudo rmmod econet-gpio
+
 make
+
 make reload
+
 cd ../utilities
+
 ./econet-hpbridge [put your command line options here]
 `
 
