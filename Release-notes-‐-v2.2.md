@@ -49,6 +49,7 @@
     * &ED - Pi 5 (bridge will run but the hardware is incompatible at present)
     * &EE - Pi 4
     * &EF - Pi 3
+* Bridge will attempt to calculate an approximate network clock speed in kHz based on time taken to transmit packets of more than 500 data bytes in a 4-way transaction. It isn't that accurate, but it's somewhere near.
 
 # Firewalls
 
