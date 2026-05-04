@@ -41,6 +41,7 @@ The intention is that by the time of release of v2.2, it will be reliable enough
 Some of its advantages are:
 
 * It supports a separate `econet-monitor` device which can be used /at the same time/ as the main userspace bridge device
+* It is more reliable on Pi 3-class hardware including Pi Zero2. (It still will not work on original Pi Zero or new Pi 5 hardware; as to the latter, a SPI-based interface is planned.)
 * It splits the IRQ routine into two halves /and/ uses a workqueue, so the heavy lifting is all gone out of the IRQ handler. This means it interferes with other IRQs and general system performance a lot less than the old one.
 * As much as possible of the ADLC communications happens in a fast path, hard IRQ handler. This improves its general performance, and means it can run the bridge on a clock of 4/1 or 4.5/1 (i.e. faster than the previous maximum clock speed of 5/1), though even on a Pi 4, a clock of 4.0/1 will be a bit lumpen - though it seems reliable.
 * It has a whole new AUN state machine which detects and resolves problems rather better than the old one.
