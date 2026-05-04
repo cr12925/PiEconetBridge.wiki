@@ -85,3 +85,11 @@ The `*FAST` server itself remains a little temperamental, specially in terms of 
 # IMPORTANT - Migration of files for RISC OS Users
 
 If you have RISC OS files in your fileserver which have filenames involving a hard space (character &A0) then they will need to be renamed on the linux command line. The old fileserver used the `#` character as a substiute for hard space, unnecessarily. Support for this was removed in 2.2 to facilitate the tape system believe it or not. I will try and come up with a way of doing this 'en masse' for users.
+
+# The TODO list prior to release
+
+* Migrate FS, PS, IPGW and Findserver modules to use the new extensible module interface
+* Alongside that, move FS parameters into a separate block within each virtual station
+* Provide JSON tag in FS parameters which defines which named users have the `bridge` privilege, rather than having to enable it for all `SYST` users on all fileservers
+* Make the bridge (and any compiled in modules) produce JSON schema automatically so that the web interface just 'learns' about new changes
+* Finish the web configuration interface
