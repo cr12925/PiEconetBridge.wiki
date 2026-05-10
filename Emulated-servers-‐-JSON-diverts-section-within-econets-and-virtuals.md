@@ -227,12 +227,14 @@ For the purposes of the configuration in the JSON file, the host filesystem path
 
 ## Configuring the server in the JSON configuration file
 
-Within the station object of the station the teletext server is to run on, including the `teletext-dir` key with the pathname of your top level teletext directory. E.g.:
+Within the station object of the station the teletext server is to run on, including the `teletext` key which is an object containing a `directory` key with the pathname of your top level teletext directory. E.g.:
 
 ```
       {
         "station":1,
-        "teletext-dir":"\/home\/pi\/econetfs\/0FILES\/Teletext",
+        "teletext": {
+          "directory":"\/home\/pi\/econetfs\/0FILES\/Teletext"
+        },
         ...
       }
 ```
@@ -243,13 +245,15 @@ The original Acorn teletext server would broadcast a header line whenever a new 
 
 The HP Bridge's teletext server does just that. Those headers are broadcast on port `&B5`. However, they generate an annoying amount of network traffic, since they are globally broadcast. The HP Bridge's server therefore has a command to turn them off. Disabling those broadcasts doesn't impact a client's ability to request a page - all it does is stop the rolling page number display.
 
-To disable the header broadcasts, including the following key in the JSON configuration in the same place as the `teletext-dir` key:
+To disable the header broadcasts, including the following key in the JSON configuration in the same place as the `directory` key:
 
 ```
       {
         "station":1,
-        "teletext-dir":"\/home\/pi\/econetfs\/0FILES\/Teletext",
-        "teletext-header-broadcast":false,
+        "teletext": {
+          "directory":"\/home\/pi\/econetfs\/0FILES\/Teletext",
+          "header-broadcast":true
+        },
         ...
       }
 ```
