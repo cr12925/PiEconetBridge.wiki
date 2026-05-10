@@ -2,6 +2,13 @@
 
 This documentation pertains to **v2.2** and subsequent releases **only**. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **NB:** This is very much a work in progress and may contain errors. Constructive feedback, and useful suggestions for the FAQ are welcome!
 
+Some important thank-yous:
+
+* @GazzaD on StarDot - thank you for the start your Arduino FS gave me in developing the PiFS
+* @KenLowe - thank you for the faith you showed in this, and your ongoing commitment with the HATs
+* @friesian7, @philpem, @markusher - thank you for your support in testing all this over a considerable period
+* @philpem - likewise, but especially your help (and that of your AI!) with `module-fast`
+
 ## Introduction
 
 The Pi Econet Bridge was originally conceived as a means of "bridging" AUN clients such as BeebEm to real Acorn machines connected on a wired Econet, such as BBC B and Master 128-series computers. Since its original conception its functionality has increased significantly. It now:
