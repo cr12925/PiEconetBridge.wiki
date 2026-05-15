@@ -31,7 +31,9 @@ The essential steps to implementing a module are these:
 
 # Sample code
 
-There is a sample module called `HELLO` which implements a network "Hello, world!" function on port &C0. Any traffic sent to it will generate a data packet reply to the station containing the string `Hello, nnn.sss!` where `nnn` & `sss` are the network and station number from which the handler received the traffic. It is configured on a given divert station by including the key `hello-world` in the JSON configuration for the divert. There are no parameters, and so an empty object suffices. Its inclusion in `econet-hpbridge-modules.h` is by default commented out, however.
+There is a sample module called `HELLOW` in `modules/hello_world.c` which implements a network "Hello, world!" function on port &C0. Any traffic sent to it will generate a data packet reply to the station containing a string defined in the `msg` parameter within the `hellow` key in the diverted station, concatenated with whatever the station sent it in the request packet. The example presently uses port `&DE`. The `econet-hello` pipe utility is an example client. 
+
+# There are a number of macros in `econet-hpbridge.h` which facilitate simple modules for those who do not wish to write their own routines. The `hello_world.c` example uses them, except for `_init()`. More documentation to follow here in due course.
 
 # The core module functions
 
