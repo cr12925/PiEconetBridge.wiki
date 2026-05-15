@@ -310,6 +310,12 @@ Now replaced by `*FSCONFIG FSDEFPERM`
 
 Now replaced by `*FSCONFIG FNLENGTH`
 
+## `*FSSHUTDOWN`
+
+Shut down the local fileserver. There is no `*FSSTARTUP` equivalent for obvious reasons, but you _can_ use `*SRVSTART <station> FS` on another fileserver on the same bridge.
+
+Abbreviatable to `*FSSHUT.`
+
 ## `*LINK <source> <destination>`
 
 Create symlink in the filesystem. <destination> will be the identical file to source from the perspective of Acorn systems.
@@ -413,6 +419,19 @@ Abbreviatable to `*SETOW.`
 Set password for another user.
 
 Abbreviatable to `*SETP.`
+
+## `*SRVSTART [<station>] <service>`
+
+Start the module named `service` on the fileserver station (or on `station` if it is another locally emulated server. Requires bridge privileges as this is not controlling fileserver functions.
+
+Abbreviatable to `*SRVSTA.`
+
+## `*SRVSTOP [<station>] <service>`
+
+Stop the module named `service` on the fileserver station (or on `station` if it is another locally emulated server. Requires bridge privileges as this is not controlling fileserver functions. If you want to stop the local fileserver, use `*FSSHUTDOWN`.
+
+Abbreviatable to `*SRVSTO.`
+
 
 ## `*UNLINK <link>`
 
