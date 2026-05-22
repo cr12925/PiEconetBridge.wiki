@@ -96,4 +96,4 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 ## [Machine types](https://github.com/cr12925/PiEconetBridge/wiki/Machine-types)
 ## [Roadmap to v2.3](https://github.com/cr12925/PiEconetBridge/wiki/Roadmap-to-version-2.3)
 
-See [here](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions#why-did-you-put-quotation-marks-round-bridge-on-the-front-page-of-the-wiki).
+* See [here](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions#why-did-you-put-quotation-marks-round-bridge-on-the-front-page-of-the-wiki).
