@@ -1,4 +1,4 @@
-# Pi Econet "Bridge" *
+# Pi Econet "Bridge" **
 
 This documentation pertains to **v2.2** and subsequent releases **only**. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **NB:** This is very much a work in progress and may contain errors. Constructive feedback, and useful suggestions for the FAQ are welcome!
 
