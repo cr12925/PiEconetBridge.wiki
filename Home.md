@@ -1,4 +1,4 @@
-# Pi Econet "Bridge"
+# Pi Econet "Bridge" *
 
 This documentation pertains to **v2.2** and subsequent releases **only**. Please refer to the docs/ directory inside the repository for v2.1 and earlier. **NB:** This is very much a work in progress and may contain errors. Constructive feedback, and useful suggestions for the FAQ are welcome!
 
@@ -95,3 +95,5 @@ As far as OS compatibility is concerned, anything Linux (whether 32- or 64-bit) 
 ## [Server module extensions](https://github.com/cr12925/PiEconetBridge/wiki/Extension-Modules)
 ## [Machine types](https://github.com/cr12925/PiEconetBridge/wiki/Machine-types)
 ## [Roadmap to v2.3](https://github.com/cr12925/PiEconetBridge/wiki/Roadmap-to-version-2.3)
+
+See [here](https://github.com/cr12925/PiEconetBridge/wiki/Frequently-Asked-Questions#why-did-you-put-quotation-marks-round-bridge-on-the-front-page-of-the-wiki).
