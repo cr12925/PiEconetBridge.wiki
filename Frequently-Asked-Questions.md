@@ -82,3 +82,10 @@ If you want directories to _display_ `D/` or `DL/` when the permissions are real
 
 However, it will still implement the wider set of permissions - until I write a switch that puts makes it do a full Acorn number on the permissions system (which is coming). It will _also_ show you the real permissions on a directory if they are not `(L)WR/R`.
 
+# Miscellaneous
+
+## Why did you put quotation marks round "Bridge" on the front page of the wiki?
+
+Because whilst the project started out as a bridge between AUN stations (such as BeebEm) and wired Econet stations, it rapidly evolved into what was effectively a combination of a router (between Econet networks), a firewall (it can filter traffic), a network address translation device (both 1:1 and by way of 'pools'), and a hoster-of-virtual-Econet-devices (such as fileservers, print servers, teletext servers and sundry other things).
+
+So it's not really a bridge any more. In truth, it didn't spend much time being a bridge at all. But the time for changing its name was years ago, and everyone knows it as the Pi Econet Bridge now, so appeasing my nomenclature-anxiety will just have to fade into history.
