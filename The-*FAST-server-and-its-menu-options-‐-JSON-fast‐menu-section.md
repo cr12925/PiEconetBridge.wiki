@@ -142,13 +142,15 @@ Example:
            "key":"T",
            "type":"MODULESTOP",
            "description":"Stop the teletext server",
-           "module":"Teletext"
+           "module":"Teletext",
+           "priv":"BRIDGE"
          },
          {
            "key":"T",
            "type":"MODULESTART",
            "description":"Start the teletext server",
-           "module":"Teletext"
+           "module":"Teletext",
+           "priv":"BRIDGE"
          }
        ]
     }
