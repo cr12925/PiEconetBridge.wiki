@@ -19,8 +19,10 @@ With v2.2 comes a system by which modules can be added to the HPB to provide ser
 
 Modules can be started and stopped with fileserver commands as follows, but they require bridge privileges for security reasons:
 
-`*SRVSTART [<station>] <service>`
-`*SRVSTOP [<station>] <service>`
+```
+*SRVSTART [<station>] <service>
+*SRVSTOP [<station>] <service>
+```
 
 A bridge privileged user can start and stop services on other locally emulated stations ('diverts') within the same bridge by specifying the optional `<station>` parameter before the service name. The service names are case insensitive.
 
