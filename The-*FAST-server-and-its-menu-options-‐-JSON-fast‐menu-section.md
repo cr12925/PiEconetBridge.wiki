@@ -33,7 +33,7 @@ Each menu item object can contain the following keys.
 | `key` | String | Single character, case-insensitive, key press to activate the menu item. Mandatory. Must not be duplicated with any other item in the same menu. | (None) | `"key":"P"` |
 | `priv` | String | Privilege required of the user before the menu item will be displayed or can be used. The user must be logged into a fileserver _on the same virtual host_ for this to be confirmed. Must be either `SYST` or `BRIDGE`. **Note** if no privilege is given, then the menu option can be used by any user, even if it permits (for example) changing fileserver parameters! | (None) | `"priv":"BRIDGE"` |
 | `timeout` | Integer | Timeout before the menu re-displays after no key is pressed. | (None) | `"timeout":60` |
-| `type` | String | One of `SSH`, `DISCONNECT`, `SCRIPT`, `FSSTOPSTART`, `FSTOGGLEOPTIONS`, `FSPRINTERS`, `LOCALLOGIN`, `TCP`, `SERIAL`, `MENU`, `HOME`, `START`, `BLANKLINE` (or `BLANK`), `HEADING` - as to all of which see below. Mandatory. | (None) | `"type":"TCP"` |
+| `type` | String | One of `SSH`, `DISCONNECT`, `SCRIPT`, `MODULESTOP`, `MODULESTART`, `FSTOGGLEOPTIONS`, `FSPRINTERS`, `LOCALLOGIN`, `TCP`, `SERIAL`, `MENU`, `HOME`, `START`, `BLANKLINE` (or `BLANK`), `HEADING` - as to all of which see below. Mandatory. | (None) | `"type":"TCP"` |
 
 ## Menu item types
 
@@ -58,10 +58,6 @@ Display a list of discs on the fileserver operating on the same virtual station 
 ### FSPRINTERS
 
 Displays a list of printers defined on the fileserver on the same virtual station as the FAST server. No additional keys needed. This should be privielege-restricted to at least SYST privilege.
-
-### FSSTOPSTART
-
-Stops or starts the fileserver as appropriate. Note, there is a known problem with this which causes a seg fault, so please do not use it at the moment. This should be privielege-restricted to at least SYST privilege.
 
 ### FSTOGGLEOPTIONS
 
@@ -114,6 +110,45 @@ Change menu to that specified. For example:
            "type":"MENU",
            "description":"Switch to my sub menu",
            "menu":"MySubMenu"
+         }
+       ]
+    }
+  ],
+  ... other configuration ...
+}
+```
+
+### MODULESTOP, MODULESTART
+
+These are used to start modules within the local virtual host. The default set of modules which comes with the bridge includes the fileserver (`FS`), the printserver (`PS`), the IP Gateway (`IPGW`), the Teletext server (`TELETEXT`), the FindServer responder (`FINDSRVR`) and a demonstration 'hello, world' responder (`HELLOW`).
+
+The two menu types do what they say on the tin. It is *strongly* suggested that you restrict them to bridge-privileged users logged into the local fileserver for security reasons. 
+
+The module to operate on is to be included in the `module` key within the menu item.
+
+A menu item which refers to `MODULESTOP` will not display if the relevant module is already stopped, and vice versa for `MODULESTART`. It is permissible to have the same key to trigger both, since only one can be displayed at any given time.
+
+Example: 
+
+```
+{
+  ... other configuration ...
+  "fast-menu": [
+    {
+       "name":"My menu",
+       "title":"My menu title", 
+       "items": [
+         {
+           "key":"T",
+           "type":"MODULESTOP",
+           "description":"Stop the teletext server",
+           "module":"Teletext"
+         },
+         {
+           "key":"T",
+           "type":"MODULESTART",
+           "description":"Start the teletext server",
+           "module":"Teletext"
          }
        ]
     }
