@@ -77,7 +77,7 @@ The following keys may be used in a print server object - that is, one of the ob
 | Key | Type | Description | Mandatory? | Default | Example |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `acorn-name` | String | Acorn printer name. Maximum 6 characters. Upper case. | Y | (None) | `"acorn-name":"MATRIX"` |
-| `autostart` | Boolean | The last occurrence of this key in a printer definition determines whether the print server automatically starts. (If set to `false`, it can still be started later with the `*SRVSTART PS` fileserver command, or from the `*FAST` menu (if configured). See above.) | N | `true` | `"autostart":false` |
+| `autostart` | Boolean | The last printer definition which includes this key determines whether the print server (as a whole, for all printers) automatically starts (the default being that it does). (If set to `false`, it can still be started later with the `*SRVSTART PS` fileserver command, or from the `*FAST` menu (if configured). See above.) | N | `true` | `"autostart":false` |
 | `default` | Boolean | Set printer as default printer if a user does not select a printer | | (None) | `"default":true` |
 | `handler` | String | Path in the host filesystem to the print handler script. If not defined, then the Print server will use the default, which is `/etc/econet-gpio/pserv.sh` | | (None) | `"handler":"\/etc\/econet-gpio\/myprinthandler.sh"` |
 | `parallel` | Boolean | Sets the printer as a parallel printer and will indicate as much when the Print server is interrogated with MDFS print server queries. | | (None) | `"parallel":true` |
