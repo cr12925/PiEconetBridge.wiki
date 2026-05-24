@@ -9,7 +9,9 @@ With v2.2 comes a system by which modules can be added to the HPB to provide ser
 * Can register a call-back function which the bridge will call when a packet has been successfully transmitted, which is called with timing information on the packet transmission (e.g. how long it took to send the scout, receive the first ack, etc.)
 * Can request, and use, private memory workspace, whose address is stored in the divert's device storage
 
-*** NB: The Fileserver (`FS`) is about to be turned into an extension module, but that has not yet happened. The Print server (`PS`), FindServer responder (`FINDSRVR`), Teletext server (`TELETEXT`), IP Gateway (`IPGW`) and a demonstration "Hello, world!" module (`HELLOW`) have already been modularized. There are no plans to turn the `*FAST` responder into a module which can be started & stopped.
+**NB:** The API below has been extended and is in a state of flux. This page will be re-written in due course. For the time being, please see `econet-hpbridge.h` and the `hellow.c` example code for how to develop a simple module that responds to traffic. 
+
+**NB:** The Fileserver (`FS`) is about to be turned into an extension module, but that has not yet happened. The Print server (`PS`), FindServer responder (`FINDSRVR`), Teletext server (`TELETEXT`), IP Gateway (`IPGW`) and a demonstration "Hello, world!" module (`HELLOW`) have already been modularized. There are no plans to turn the `*FAST` responder into a module which can be started & stopped.
 
 **Note:** This infrastructure is a new innovation and may change (e.g. function prototypes, requirements, etc.), though I will try to keep any changes to a minimum.
 
