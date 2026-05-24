@@ -65,6 +65,10 @@ The configuration of a fileserver requires not only the directory set by `filese
 
 The `printers` key within a diverted station object is an array of printers which are available on the virtual server being defined. Each entry in the array corresponds to a single printer.
 
+The print server can be started and stopped with the service name `PS` using the `*SRVSTART` and `*SRVSTOP` commands from a local fileserver, but the user must have bridge privileges to do so, or from a configured menu item for the `*FAST` server. 
+
+The server automatically starts by default.
+
 ## Printer objects
 
 The following keys may be used in a print server object - that is, one of the objects contained in `{ }` within the array of objects that is the `printers` array.
@@ -73,6 +77,7 @@ The following keys may be used in a print server object - that is, one of the ob
 | Key | Type | Description | Mandatory? | Default | Example |
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `acorn-name` | String | Acorn printer name. Maximum 6 characters. Upper case. | Y | (None) | `"acorn-name":"MATRIX"` |
+| `autostart` | Boolean | The last occurrence of this key in a printer definition determines whether the print server automatically starts. (If set to `false`, it can still be started later with the `*SRVSTART PS` fileserver command, or from the `*FAST` menu (if configured). See above.) | N | `true` | `"autostart":false` |
 | `default` | Boolean | Set printer as default printer if a user does not select a printer | | (None) | `"default":true` |
 | `handler` | String | Path in the host filesystem to the print handler script. If not defined, then the Print server will use the default, which is `/etc/econet-gpio/pserv.sh` | | (None) | `"handler":"\/etc\/econet-gpio\/myprinthandler.sh"` |
 | `parallel` | Boolean | Sets the printer as a parallel printer and will indicate as much when the Print server is interrogated with MDFS print server queries. | | (None) | `"parallel":true` |
@@ -126,6 +131,10 @@ To access the Internet, the HP Bridge's IP servers open a socket to a Linux Tunn
 
 Note, though, that port numbers a user inputs on the command line to the IP ROM on a real BBC are limited to 255(!), and so some destination NAT may have to be configured if you wish to access other ports on devices on the Internet, or your local network.
 
+The IP gateway server can be started and stopped with the service name `IPGW` using the `*SRVSTART` and `*SRVSTOP` commands from a local fileserver, but the user must have bridge privileges to do so, or from a configured menu item for the `*FAST` server. 
+
+The server automatically starts by default.
+
 ### Planning your IP addressing
 
 You will need to decide on an IP subnet which you will use on your Econet. If you have more than one network number, you might wish to choose what used to be called a "Class B" network, such as `172.16.0.0` with a mask of `255.255.0.0` (often abbreviated to `/16` for the number of bits that are 1 in sequence in the network mask). The third octet can then be used for the Econet network number, and the final octet for the host.
@@ -177,6 +186,8 @@ To configure an IP gateway in the HP Bridge, it is necessary to add the `ipserve
 
 The above creates an IP gateway using the `tun0` interface we created in the example, and sets its IP address accordingly.
 
+The server automatically starts, but that can be disabled (so that it has to be manually started with, for example, `*SRVSTART IPGW` by a bridge privileged user on a local fileserver) by including a key `"autostart":false` in any of the interface objects.
+
 ## Configuring the client stations
 
 To use the connection from a client station, the Phil Blundell's IP ROM must be installed in sideways _RAM_ in a _higher priority_ ROM socket to that containing NFS. It will then initialize on an `Ctrl-N-BREAK`. (It might not initialize without holding `N` down.)
@@ -225,6 +236,8 @@ For example, if your fileserver's top level directory is `/home/pi/econetfs` and
 
 For the purposes of the configuration in the JSON file, the host filesystem path to the `Teletext` directory is the one you want - e.g. `/home/pi/econet/0FILES/Teletext`.
 
+The server can be started & stopped using either (i) the `*SRVSTART TELETEXT` or `*SRVSTOP TELETEXT` fileserver commands (both of which require bridge privileges), or (ii) using a `*FAST` menu.
+
 ## Configuring the server in the JSON configuration file
 
 Within the station object of the station the teletext server is to run on, including the `teletext` key which is an object containing a `directory` key with the pathname of your top level teletext directory. E.g.:
@@ -233,11 +246,13 @@ Within the station object of the station the teletext server is to run on, inclu
       {
         "station":1,
         "teletext": {
+          "autostart":false,
           "directory":"\/home\/pi\/econetfs\/0FILES\/Teletext"
         },
         ...
       }
 ```
+Including the `autostart` key will allow you to prevent the teletext server on this station starting automatically, as shown in the example above. The `autostart` key is optional. If not present, the default is that the server will start automatically.
 
 # Teletext header broadcasts
 
@@ -317,7 +332,7 @@ All that is required is to create a *FAST menu (see elsewhere in the Wiki), and 
 
 # Firewalling
 
-Individual station object can have their own firewall rules applied. The relevant keys are:
+Individual station objects can have their own firewall rules applied. The relevant keys are:
 
 | Key name | Type | Description | Default | Example |
 | :---     | :--- | :---        | :---    | :---    |
