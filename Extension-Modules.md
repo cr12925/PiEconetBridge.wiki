@@ -9,11 +9,22 @@ With v2.2 comes a system by which modules can be added to the HPB to provide ser
 * Can register a call-back function which the bridge will call when a packet has been successfully transmitted, which is called with timing information on the packet transmission (e.g. how long it took to send the scout, receive the first ack, etc.)
 * Can request, and use, private memory workspace, whose address is stored in the divert's device storage
 
-**Note:** The main HPB modules (the `FS`, `PS`, `FindServer`, `Teletext`, `FAST` and `IPGW`) are not _yet_ converted to use this infrastructure, but that is intended to happen over time. In other words, don't try looking at the standard server infrastructure to see how all this works!
+*** NB: The Fileserver (`FS`) is about to be turned into an extension module, but that has not yet happened. The Print server (`PS`), FindServer responder (`FINDSRVR`), Teletext server (`TELETEXT`), IP Gateway (`IPGW`) and a demonstration "Hello, world!" module (`HELLOW`) have already been modularized. There are no plans to turn the `*FAST` responder into a module which can be started & stopped.
 
 **Note:** This infrastructure is a new innovation and may change (e.g. function prototypes, requirements, etc.), though I will try to keep any changes to a minimum.
 
 **Note:** Importantly, your module **must not** assume that it can read or modify data in the parent divert device's `struct __eb_device`. Some parameters are safe to read, but nothing will be safe for your module to write. A list of what you can try and read will be added here later.
+
+# Starting and stopping a module
+
+Modules can be started and stopped with fileserver commands as follows, but they require bridge privileges for security reasons:
+
+`*SRVSTART [<station>] <service>`
+`*SRVSTOP [<station>] <service>`
+
+A bridge privileged user can start and stop services on other locally emulated stations ('diverts') within the same bridge by specifying the optional `<station>` parameter before the service name. The service names are case insensitive.
+
+Additionally, a service can be started or stopped using the `MODULESTART` and `MODULESTOP` `*FAST` menu item types.
 
 # Summary
 
