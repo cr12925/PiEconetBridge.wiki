@@ -72,6 +72,18 @@ make reload
 
 # File server
 
+## I've been using v2.2 and all of a sudden my fileserver does not start?
+
+The configuration format has changed. Instead of using the `fileserver-path` key, please insert the following configuration in the diverted station:
+
+```
+   "fileserver": {
+       "directory":"<wherever it was>"
+   }
+```
+
+See the main FS documentation for other keys.
+
 ## Why do directories show as `DWR/R` (or similar) instead of `D/` like they do on Acorn L3 servers ?
 
 Because the bridge's FS implements a wider set of permissions on directories.
