@@ -26,8 +26,11 @@ For example, the following fragment shows the definition of stations `1.254` as 
        "diverts": [
          {
            "station":254,
-           "fileserver-path":"\/home\/pi\/econetfs",
-           ...
+           "fileserver":
+           {
+              "directory":"\/home\/pi\/econetfs",
+              ...
+           },
          },
          {
            "station":235,
@@ -50,14 +53,15 @@ A virtual / diverted station cannot exist without at `station` key which defines
 
 # Configuring a fileserver
 
-Once a station is defined, additional keys can be added in the same object which set the parameters for a fileserver. They are as follows:
+Once a station is defined, a `fileserver` key must be created which is itself an object. The following keys are valid within that object. If the `fileserver` key is not present, the bridge will not start a fileserver on the station in question.
 
 | Key | Type | Description | Mandatory? | Default | Example |
 | :--- | :--- | :--- | :---: | :--- | :--- |
-| `fileserver-path` | String | Path in the host filesystem to the top level of the fileserver's storage space (i.e. the directory in which the virtual disc directories are created). | Y | (None) | `"fileserver-path":"\/home\/pi\/econetfs" |
-| `fileserver-new-user-quota` | Integer | Number of kilobytes of free space to allocate to a new user | | 0 | `"fileserver-new-user-quota":10240` |
-| `fileserver-tapehandler` | String | Path in the host filesystem to the script to handle virtual tape operations. The operation of this script is not yet documented, but please see the default version which installs at `/etc/econet-gpio/tapes.sh`. | | `/etc/econet-gpio/tapes.sh` | `"fileserver-tapehandler":"\/etc\/econet-gpio\/mytapes.sh"` |
-| `fileserver-tape-completion-handler` | String | Path in the host filesystem to the script to be called by the tape handler script after it completes an operation. This is also undocumented. It can be used, for example, to copy a freshly unmounted `tar` archive out of the `Tapes` directory to external storage. | | (Unset) | `"fileserver-tape-completion-handler":"\/etc\/econet-gpio\/my_tape_completion_handler.sh"` |
+| `autostart` | Boolean | Whether the server automatically starts or must be manually started | | | `true` | `"autostart":false` |
+| `default-quota` | Integer | Number of kilobytes of free space to allocate to a new user | | 0 | `"default-quota":10240` |
+| `directory` | String | Path in the host filesystem to the top level of the fileserver's storage space (i.e. the directory in which the virtual disc directories are created). | Y | (None) | `"directory":"\/home\/pi\/econetfs" |
+| `tape-handler` | String | Path in the host filesystem to the script to handle virtual tape operations. The operation of this script is not yet documented, but please see the default version which installs at `/etc/econet-gpio/tapes.sh`. | | `/etc/econet-gpio/tapes.sh` | `"tape-handler":"\/etc\/econet-gpio\/mytapes.sh"` |
+| `tape-completion-handler` | String | Path in the host filesystem to the script to be called by the tape handler script after it completes an operation. This is also undocumented. It can be used, for example, to copy a freshly unmounted `tar` archive out of the `Tapes` directory to external storage. | | (Unset) | `"tape-completion-handler":"\/etc\/econet-gpio\/my_tape_completion_handler.sh"` |
 
 The configuration of a fileserver requires not only the directory set by `fileserver-path` to exist and be writeable by the user running the HP Bridge, it is also necessary to create at least one virtual disc directory thereunder. Such directories have a specific naming convention which is a hexadecimal digit (with letters in upper case) followed by the disc name of up to 16 characters. E.g. `0HOME`. The install routine will create a top level directory in `~/econetfs` and an initial disc. Once a fileserver starts, it will create a configuration file (`Configuration`) and blank password file (`Passwords` - not in Acorn or MDFS format, but a layout unique to the HPB FS) as need be.
 
