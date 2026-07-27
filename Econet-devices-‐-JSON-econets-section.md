@@ -36,6 +36,7 @@ These configuration items are clustered in one object `{ }` per hardware device 
 | `pool-all` | String | Name of address pool to use for all traffic arriving into the bridge from this Econet - See documentation for pools. Note, there is no means by which the pool can be applied for traffic which does not come to the bridge - e.g. traffic which stays within the Econet itself, or arrives over (say) a local Acorn bridge and terminates on the local Econet. For the pool to be applied, the traffic must actually be processed by the Pi Econet Bridge. | `"pool-all":"MYPOOL"` |
 | `pool-assignment` | Array | Array of objects containing a key `"pool-name"` and an array `"nets"` for networks to which that pool is to be applied, although only the first pool is actually activated at present. See documentation for pools. | See elsewhere |
 | `resilience` | Boolean | Whether to enable resilience mode. This is not finished yet. Do not enable this setting | `false` | `"resilience":false` |
+| `state-update` | Integer | Frequency in seconds between debug output with AUN state, chip state and current packet data pointer (experimental; for debugging module-fast) | `false` | `"state-update":5` |
 | `two-byte-mode` | Boolean | Whether to enable two byte transfers to/from the ADLC. This is very experimental, but may improve performance on slower hardware | `false` | `"two-byte-mode":true` |
 
 # Firewalling
