@@ -59,7 +59,7 @@ Once a station is defined, a `fileserver` key must be created which is itself an
 | :--- | :--- | :--- | :---: | :--- | :--- |
 | `autostart` | Boolean | Whether the server automatically starts or must be manually started | | | `true` | `"autostart":false` |
 | `default-quota` | Integer | Number of kilobytes of free space to allocate to a new user | | 0 | `"default-quota":10240` |
-| `drivers` | Array | Array of storage driver objects to instantiate on this server | Y | | | `"drivers": [ { "driver-name":"SYS" } ]` |
+| `drivers` | Array | Array of storage driver objects to instantiate on this server | Y | | `"drivers": [ { "driver-name":"SYS" } ]` |
 | `directory` | String | Path in the host filesystem to the top level of the fileserver's storage space (i.e. the directory in which the virtual disc directories are created). | Y | (None) | `"directory":"\/home\/pi\/econetfs"` |
 | `tape-handler` | String | Path in the host filesystem to the script to handle virtual tape operations. The operation of this script is not yet documented, but please see the default version which installs at `/etc/econet-gpio/tapes.sh`. | | `/etc/econet-gpio/tapes.sh` | `"tape-handler":"\/etc\/econet-gpio\/mytapes.sh"` |
 | `tape-completion-handler` | String | Path in the host filesystem to the script to be called by the tape handler script after it completes an operation. This is also undocumented. It can be used, for example, to copy a freshly unmounted `tar` archive out of the `Tapes` directory to external storage. | | (Unset) | `"tape-completion-handler":"\/etc\/econet-gpio\/my_tape_completion_handler.sh"` |
